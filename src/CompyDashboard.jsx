@@ -4736,7 +4736,43 @@ export default function CompyDashboard() {
             </Section>
 
             {/* ── SECTION 5: New Keywords ── */}
-            <Section title="5 — New Keywords Entering Top 10">
+            <Section title="5 — Search Surfaces">
+              <p style={{ fontSize: 12, color: C.muted, marginBottom: 10 }}>
+                Clicks by Google surface for the latest complete week. Compy counted only
+                plain web search until now, so Lens / Circle-to-Search, Image and Discover
+                were uncounted rather than zero.
+              </p>
+              {(d.gsc?.search_types || []).filter(r => r.impressions > 0).length ? (
+                <Table
+                  headers={["Surface", "Clicks", "Prior", "WoW", "Impressions", "CTR"]}
+                  rows={(d.gsc.search_types || []).filter(r => r.impressions > 0).map(r => [
+                    r.search_type === "webMultimodal" ? "Lens / Circle to Search"
+                      : r.search_type === "web" ? "Web search"
+                      : r.search_type.charAt(0).toUpperCase() + r.search_type.slice(1),
+                    (r.clicks || 0).toLocaleString(),
+                    (r.prior_clicks || 0).toLocaleString(),
+                    r.wow_clicks_pct == null ? "—" : (
+                      <span style={{ color: r.wow_clicks_pct >= 0 ? C.success : C.danger }}>
+                        {r.wow_clicks_pct >= 0 ? "+" : ""}{r.wow_clicks_pct}%
+                      </span>),
+                    (r.impressions || 0).toLocaleString(),
+                    `${r.ctr ?? 0}%`,
+                  ])}
+                />
+              ) : (
+                <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic" }}>
+                  Collected from the next weekly run.
+                </div>
+              )}
+              <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left" }}>
+                Google's Generative AI report (AI Overviews + AI Mode clicks) is interface-only
+                Beta — the Search Analytics API rejects every AI searchAppearance value, and the
+                API reference does not mention it. Compy probes for it weekly and will post to
+                Slack the run it becomes available.
+              </div>
+            </Section>
+
+            <Section title="6 — New Keywords Entering Top 10">
               {(sem.new_top10 || []).length > 0 ? (
                 <>
                   <p style={{ fontSize: 12, color: C.muted, marginBottom: 10 }}>
