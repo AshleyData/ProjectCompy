@@ -1559,11 +1559,56 @@ function SearchAlignmentPanel({ sa }) {
   );
 }
 
+// ── Last week's funnel on the shared Mon-Sun reporting week ────────────────
+// Every tile here covers the SAME seven days (config.report_week): Google
+// search clicks, site visits, sign-ups, demo requests, pipeline created. The
+// quarterly charts below keep their fiscal-quarter weeks, which is right for a
+// target ramp but not for reading one week top to bottom.
+function WeekFunnelStrip({ rw, sa, signups }) {
+  if (!rw || !rw.metrics) return null;
+  const m = rw.metrics;
+  const sameWeek = (a, b) => a === rw.week_start && b === rw.week_end;
+  const saAll = sa && sa.latest && sa.latest.all;
+  const saOk = saAll && sameWeek(saAll.week_start, saAll.week_end);
+  const usd = (v) => v == null ? "—" : (Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v).toLocaleString()}`);
+  const n = (v) => v == null ? "—" : Math.round(v).toLocaleString();
+  const pct = (cur, prev) => (cur == null || !prev) ? undefined : Math.round((cur - prev) / prev * 1000) / 10;
+  const suOk = signups && sameWeek(signups.window_start, signups.window_end);
+  const prevSu = signups && (signups.trend || []).filter(t => !t.overlap);
+  const suPrior = prevSu && prevSu.length > 1 ? prevSu[prevSu.length - 2].total : null;
+  return (
+    <Section title="Last week, top to bottom">
+      <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
+        Week of <b>{saDay(rw.week_start)} – {saDay(rw.week_end)}</b> (Mon–Sun) vs the week before.
+        Every tile covers the same seven days as the GSC vs Plausible tab.
+      </p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+        {saOk && <MetricCard label="Google search clicks" value={n(saAll.current.gsc_clicks)}
+          change={saAll.wow_pct.gsc_clicks ?? undefined} sub="GSC, www + docs" />}
+        {saOk && <MetricCard label="Site visits" value={n(saAll.current.pl_total)}
+          change={saAll.wow_pct.pl_total ?? undefined} sub="Plausible, all channels" />}
+        {signups && <MetricCard label="Sign-ups" value={n(signups.total)}
+          change={suOk ? pct(signups.total, suPrior) : undefined}
+          sub={suOk ? "New organizations" : `${saDay(signups.window_start)} – ${saDay(signups.window_end)} (not yet Mon–Sun)`}
+          hint={suOk ? undefined : "The sign-ups sheet still uses Sunday-Saturday weeks. It switches when the Hex query is updated."} />}
+        <MetricCard label="Demo requests" value={n(m.demo_requests.current)}
+          change={m.demo_requests.wow_pct ?? undefined} sub={`${n(m.demo_requests.prior)} the week before`} />
+        <MetricCard label="Pipeline created" value={usd(m.pipeline_created.current)}
+          change={m.pipeline_created.wow_pct ?? undefined}
+          sub={`${m.pipeline_created.count_current} SAO deals (${m.pipeline_created.count_prior} the week before)`} />
+        {m.mqls && m.mqls.has_data && <MetricCard label="MQLs" value={n(m.mqls.current)}
+          change={m.mqls.wow_pct ?? undefined} />}
+      </div>
+    </Section>
+  );
+}
+
 const PRIMARY_TABS = [
   // id stays `traffic_channels` — it is referenced by the tab body and any
   // bookmarked ?tab= link; only the label changed.
   { id: "conversions", label: "🎯 Conversions" },
   { id: "traffic_channels", label: "📈 Web Traffic" },
+  { id: "search_alignment", label: "🔍 GSC vs Plausible" },
   { id: "seo_scorecard", label: "🏆 SEO Scorecard" },
   { id: "kpi", label: "🎯 KPIs" },
   { id: "summary", label: "📊 Summary" },
@@ -2012,13 +2057,23 @@ export default function CompyDashboard() {
 
         {/* ── STRATEGY (🧭 ACP decision layer) ── */}
         {/* ── KPIs ── */}
+        {tab === "search_alignment" && (
+          d.search_alignment
+            ? <SearchAlignmentPanel sa={d.search_alignment} />
+            : <Section title="Plausible vs Google Search Console">
+                <div style={{ fontSize: 13, color: C.muted, fontStyle: "italic", textAlign: "left" }}>
+                  No comparison for this week. It is produced from the 2026-12-19 run onward;
+                  earlier weeks were reported on different calendars for each source.
+                </div>
+              </Section>
+        )}
         {tab === "traffic_channels" && (() => {
           const tc = d.traffic_channels;
           if (!tc || !(tc.sections || []).length) {
-            return <><SearchAlignmentPanel sa={d.search_alignment} /><Section title="Web Traffic">
+            return <Section title="Web Traffic">
               <div style={{ fontSize: 13, color: C.muted, fontStyle: "italic" }}>
                 No Plausible channel history yet — run plausible_channels.py --backfill.
-              </div></Section></>;
+              </div></Section>;
           }
           const CH_COLORS = {
             "Direct": "#4285F4", "Organic Search": "#F5A15C", "Referral": "#A77BE3",
@@ -2156,7 +2211,6 @@ export default function CompyDashboard() {
                       fontWeight: active ? 700 : 400 }),
           });
           return (<>
-            <SearchAlignmentPanel sa={d.search_alignment} />
             <Section title="Web Traffic">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
                 Plausible visitors by acquisition channel, refreshed daily. Sections are
@@ -2851,10 +2905,11 @@ export default function CompyDashboard() {
           };
 
           return (<>
+            <WeekFunnelStrip rw={k.report_week} sa={d.search_alignment} signups={d.signups} />
             <Section title="Quarterly Pipeline Generate KPIs">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 14, textAlign: "left" }}>
-                Quarter <b>{k.quarter_start}</b> to <b>{k.quarter_end}</b> \u2014 {k.weeks} weeks,
-                Sunday-aligned. The dashed line is the target spread evenly across the quarter \u2014
+                Quarter <b>{k.quarter_start}</b> to <b>{k.quarter_end}</b> — {k.weeks} weeks
+                counted from the quarter's first day (fiscal weeks, not the Mon–Sun week above). The dashed line is the target spread evenly across the quarter —
                 from zero for metrics that accumulate, and from the balance the quarter opened
                 with for those that do not. The solid line is what actually happened, captured
                 weekly so later edits in HubSpot cannot rewrite what an earlier week looked like.
