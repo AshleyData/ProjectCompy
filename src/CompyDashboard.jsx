@@ -1406,10 +1406,17 @@ function SaPct({ p }) {
 function SearchAlignmentPanel({ sa }) {
   const [site, setSite] = useState("all");
   const [showTotal, setShowTotal] = useState(false);
+  const [span, setSpan] = useState("week");   // week | 4w
   if (!sa || !sa.series || !(sa.series.all || []).length) return null;
 
-  const rows = sa.series[site] || [];
-  const diag = (sa.latest || {})[site] || {};
+  // 4-week view: the same comparison over consecutive 28-day periods of whole
+  // Mon-Sun weeks (search_alignment._blocks). Older payloads lack it.
+  const has4w = !!(sa.series_4w && (sa.series_4w.all || []).length);
+  const is4w = span === "4w" && has4w;
+  const per = is4w ? "vs prior 4 wks" : "WoW";
+  const weeklyRows = sa.series[site] || [];
+  const rows = is4w ? (sa.series_4w[site] || []) : weeklyRows;
+  const diag = ((is4w ? sa.latest_4w : sa.latest) || {})[site] || {};
   const v = SA_VERDICTS[diag.verdict] || SA_VERDICTS.incomplete;
   const wow = diag.wow_pct || {};
   const cur = diag.current || {};
@@ -1417,7 +1424,7 @@ function SearchAlignmentPanel({ sa }) {
   const dir = (p) => p == null ? null : Math.abs(p) < flat ? "flat" : p > 0 ? "up" : "down";
   const fmtN = (n) => n == null ? "–" : n.toLocaleString();
 
-  const chart = rows.map(r => ({
+  const chart = weeklyRows.map(r => ({
     week: saDay(r.week_start), gsc: r.gsc_clicks, plg: r.pl_google_organic, plt: r.pl_total,
   }));
   const table = rows.map((r, i) => {
@@ -1447,8 +1454,12 @@ function SearchAlignmentPanel({ sa }) {
         {(sa.sites || []).map(s => (
           <button key={s} style={btn(site === s)} onClick={() => setSite(s)}>{SA_SITE_LABELS[s] || s}</button>
         ))}
+        {has4w && <span style={{ width: 1, height: 20, background: C.border, margin: "0 4px" }} />}
+        {has4w && <button style={btn(span === "week")} onClick={() => setSpan("week")}>Week</button>}
+        {has4w && <button style={btn(span === "4w")} onClick={() => setSpan("4w")}>Last 4 weeks</button>}
         <span style={{ fontSize: 12, color: C.muted, marginLeft: "auto" }}>
-          Both sources: week of <b>{saDay(diag.week_start)} – {saDay(diag.week_end)}</b> (Mon–Sun), vs the week before
+          Both sources: {is4w ? "" : "week of "}<b>{saDay(diag.week_start)} – {saDay(diag.week_end)}</b>
+          {is4w ? " (28 days, Mon–Sun weeks), vs the 28 days before" : " (Mon–Sun), vs the week before"}
         </span>
       </div>
 
@@ -1467,15 +1478,15 @@ function SearchAlignmentPanel({ sa }) {
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
-        <MetricCard label="GSC clicks" value={fmtN(cur.gsc_clicks)} change={wow.gsc_clicks ?? undefined}
+        <MetricCard label="GSC clicks" value={fmtN(cur.gsc_clicks)} change={wow.gsc_clicks ?? undefined} periodLabel={per}
           sub="Google organic, hosts Plausible measures"
           hint="Search Console clicks to www.growthbook.io / docs.growthbook.io pages. Other subdomains (app, linen, status) are excluded because Plausible cannot see them." />
-        <MetricCard label="Plausible · Google organic" value={fmtN(cur.pl_google_organic)} change={wow.pl_google_organic ?? undefined}
+        <MetricCard label="Plausible · Google organic" value={fmtN(cur.pl_google_organic)} change={wow.pl_google_organic ?? undefined} periodLabel={per}
           sub="The like-for-like number"
           hint="Plausible visits in the Organic Search channel whose source is Google. Excludes Google Ads, which Plausible's plain 'Google' source includes." />
-        <MetricCard label="Plausible · all search" value={fmtN(cur.pl_organic_search)} change={wow.pl_organic_search ?? undefined}
+        <MetricCard label="Plausible · all search" value={fmtN(cur.pl_organic_search)} change={wow.pl_organic_search ?? undefined} periodLabel={per}
           sub="Adds Bing, DuckDuckGo, Ecosia…" />
-        <MetricCard label="Plausible · all traffic" value={fmtN(cur.pl_total)} change={wow.pl_total ?? undefined}
+        <MetricCard label="Plausible · all traffic" value={fmtN(cur.pl_total)} change={wow.pl_total ?? undefined} periodLabel={per}
           sub="Every channel: direct, referral, AI, paid…" />
         <MetricCard label="Capture rate" value={diag.capture_pct != null ? `${diag.capture_pct}%` : "–"}
           sub={diag.capture_baseline_pct != null ? `usual ${diag.capture_baseline_pct}%` : "Plausible Google ÷ GSC"}
@@ -1508,7 +1519,7 @@ function SearchAlignmentPanel({ sa }) {
 
         <div style={{ ...card({ padding: "12px 14px" }) }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, marginBottom: 2 }}>What moved Plausible's total</div>
-          <div style={{ fontSize: 11, color: C.muted, marginBottom: 10 }}>Visits by channel, change vs the week before</div>
+          <div style={{ fontSize: 11, color: C.muted, marginBottom: 10 }}>Visits by channel, change vs {is4w ? "the prior 4 weeks" : "the week before"}</div>
           {drivers.length === 0 && <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic" }}>No prior week to compare.</div>}
           {drivers.map(x => {
             const w = Math.abs(x.delta) / dMax * 50;
@@ -1533,10 +1544,12 @@ function SearchAlignmentPanel({ sa }) {
       </div>
 
       <DataTable compact
-        headers={["Week (Mon–Sun)", "GSC clicks", "WoW", "Plausible Google organic", "WoW", "Capture", "Plausible all traffic", "WoW"]}
+        headers={is4w
+          ? ["4 weeks (Mon–Sun)", "GSC clicks", "Change", "Plausible Google organic", "Change", "Capture", "Plausible all traffic", "Change"]
+          : ["Week (Mon–Sun)", "GSC clicks", "WoW", "Plausible Google organic", "WoW", "Capture", "Plausible all traffic", "WoW"]}
         rows={table.map(({ r, wg, wp, wt, split, totalOpp }) => [
           <span style={{ whiteSpace: "nowrap", fontWeight: split ? 700 : 400, color: split ? C.danger : C.primary }}
-                title={split ? "GSC and Plausible Google organic moved in opposite directions this week" : undefined}>
+                title={split ? "GSC and Plausible Google organic moved in opposite directions in this period" : undefined}>
             {saDay(r.week_start)} – {saDay(r.week_end)}{split ? " ⚠" : ""}
           </span>,
           fmtN(r.gsc_clicks), <SaPct p={wg} />,
