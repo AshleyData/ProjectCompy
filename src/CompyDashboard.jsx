@@ -1379,6 +1379,186 @@ function StackTooltip({ active, payload, label }) {
 }
 
 
+// ── Plausible vs Google Search Console ─────────────────────────────────────
+// Both sources on the SAME Mon-Sun weeks (config.report_week). The like-for-
+// like pair is GSC clicks to the hosts Plausible runs on vs Plausible visits
+// in the Organic Search channel from Google. Plausible's "Google" source alone
+// also carries Google Ads clicks, and its headline total carries every channel,
+// which is why "Plausible up, GSC down" usually is not a contradiction.
+const SA_SITE_LABELS = { all: "Both sites", "growthbook.io": "growthbook.io", "docs.growthbook.io": "Docs" };
+const SA_VERDICTS = {
+  agree:        { bg: "#E9F7EF", fg: "#1E8449", label: "Sources agree" },
+  mixed:        { bg: "#FEF9E7", fg: "#9A7D0A", label: "Mixed signal" },
+  disagree:     { bg: "#FDEDEC", fg: "#C0392B", label: "Sources disagree" },
+  incomplete:   { bg: "#F0F2F5", fg: "#6C757D", label: "Incomplete" },
+  insufficient: { bg: "#F0F2F5", fg: "#6C757D", label: "Not enough history" },
+};
+const SA_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const saDay = (iso) => { const [, m, d] = (iso || "").split("-"); return iso ? `${SA_MONTHS[+m - 1]} ${+d}` : ""; };
+const saPct = (cur, prev) => (cur == null || !prev) ? null : Math.round((cur - prev) / prev * 1000) / 10;
+
+function SaPct({ p }) {
+  if (p == null) return <span style={{ color: C.muted }}>–</span>;
+  const col = p > 0 ? C.success : p < 0 ? C.danger : C.muted;
+  return <span style={{ color: col, fontVariantNumeric: "tabular-nums" }}>{p > 0 ? "+" : ""}{p}%</span>;
+}
+
+function SearchAlignmentPanel({ sa }) {
+  const [site, setSite] = useState("all");
+  const [showTotal, setShowTotal] = useState(false);
+  if (!sa || !sa.series || !(sa.series.all || []).length) return null;
+
+  const rows = sa.series[site] || [];
+  const diag = (sa.latest || {})[site] || {};
+  const v = SA_VERDICTS[diag.verdict] || SA_VERDICTS.incomplete;
+  const wow = diag.wow_pct || {};
+  const cur = diag.current || {};
+  const flat = sa.flat_pct || 2;
+  const dir = (p) => p == null ? null : Math.abs(p) < flat ? "flat" : p > 0 ? "up" : "down";
+  const fmtN = (n) => n == null ? "–" : n.toLocaleString();
+
+  const chart = rows.map(r => ({
+    week: saDay(r.week_start), gsc: r.gsc_clicks, plg: r.pl_google_organic, plt: r.pl_total,
+  }));
+  const table = rows.map((r, i) => {
+    const p = rows[i - 1] || {};
+    const wg = saPct(r.gsc_clicks, p.gsc_clicks), wp = saPct(r.pl_google_organic, p.pl_google_organic);
+    const wt = saPct(r.pl_total, p.pl_total);
+    // Same rule as search_alignment._diagnose: opposite directions AND more
+    // than 5 points apart. Smaller gaps are noise, not disagreement.
+    const split = dir(wg) && dir(wp) && dir(wg) !== "flat" && dir(wp) !== "flat"
+      && dir(wg) !== dir(wp) && Math.abs(wg - wp) > 5;
+    const totalOpp = dir(wt) && dir(wg) && dir(wt) !== "flat" && dir(wt) !== dir(wg);
+    return { r, wg, wp, wt, split, totalOpp };
+  }).reverse();
+
+  const drivers = (diag.drivers || []).filter(x => x.delta).slice(0, 6);
+  const dMax = Math.max(1, ...drivers.map(x => Math.abs(x.delta)));
+  const btn = (active) => ({
+    padding: "4px 12px", fontSize: 12, borderRadius: 14, cursor: "pointer",
+    border: `1px solid ${active ? C.accent : C.border}`, background: active ? C.accent : C.white,
+    color: active ? C.white : C.primary, fontWeight: active ? 700 : 400,
+  });
+
+  return (
+    <Section title="Plausible vs Google Search Console">
+     <div style={{ textAlign: "left" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 12 }}>
+        {(sa.sites || []).map(s => (
+          <button key={s} style={btn(site === s)} onClick={() => setSite(s)}>{SA_SITE_LABELS[s] || s}</button>
+        ))}
+        <span style={{ fontSize: 12, color: C.muted, marginLeft: "auto" }}>
+          Both sources: week of <b>{saDay(diag.week_start)} – {saDay(diag.week_end)}</b> (Mon–Sun), vs the week before
+        </span>
+      </div>
+
+      <div style={{ ...card({ padding: "14px 18px", marginBottom: 14, background: v.bg, borderColor: v.fg }) }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: v.fg, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>
+          {v.label}{diag.tracking_flag ? " · possible tracking change" : ""}
+        </div>
+        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: C.primary, lineHeight: 1.55 }}>
+          {(diag.sentences || []).map((s, i) => <li key={i}>{s}</li>)}
+        </ul>
+        {(sa.errors || []).length > 0 && (
+          <div style={{ fontSize: 12, color: C.danger, marginTop: 6 }}>
+            Partial data this run: {sa.errors.join("; ")}
+          </div>
+        )}
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+        <MetricCard label="GSC clicks" value={fmtN(cur.gsc_clicks)} change={wow.gsc_clicks ?? undefined}
+          sub="Google organic, hosts Plausible measures"
+          hint="Search Console clicks to www.growthbook.io / docs.growthbook.io pages. Other subdomains (app, linen, status) are excluded because Plausible cannot see them." />
+        <MetricCard label="Plausible · Google organic" value={fmtN(cur.pl_google_organic)} change={wow.pl_google_organic ?? undefined}
+          sub="The like-for-like number"
+          hint="Plausible visits in the Organic Search channel whose source is Google. Excludes Google Ads, which Plausible's plain 'Google' source includes." />
+        <MetricCard label="Plausible · all search" value={fmtN(cur.pl_organic_search)} change={wow.pl_organic_search ?? undefined}
+          sub="Adds Bing, DuckDuckGo, Ecosia…" />
+        <MetricCard label="Plausible · all traffic" value={fmtN(cur.pl_total)} change={wow.pl_total ?? undefined}
+          sub="Every channel: direct, referral, AI, paid…" />
+        <MetricCard label="Capture rate" value={diag.capture_pct != null ? `${diag.capture_pct}%` : "–"}
+          sub={diag.capture_baseline_pct != null ? `usual ${diag.capture_baseline_pct}%` : "Plausible Google ÷ GSC"}
+          hint="Plausible Google-organic visits as a share of GSC clicks. Ad blockers and repeat clicks keep it below 100%. It should be steady; a sudden move means tracking changed, not traffic." />
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)", gap: 16, marginBottom: 16 }}>
+        <div style={{ ...card({ padding: "12px 12px 4px" }) }}>
+          <div style={{ display: "flex", alignItems: "center", marginBottom: 6 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.primary }}>Weekly: GSC clicks vs Plausible Google organic</div>
+            <label style={{ marginLeft: "auto", fontSize: 12, color: C.muted, cursor: "pointer" }}>
+              <input type="checkbox" checked={showTotal} onChange={e => setShowTotal(e.target.checked)} style={{ marginRight: 4 }} />
+              Plausible all traffic (right axis)
+            </label>
+          </div>
+          <ResponsiveContainer width="100%" height={240}>
+            <LineChart data={chart} margin={{ top: 6, right: showTotal ? 8 : 16, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#EEE" />
+              <XAxis dataKey="week" tick={{ fontSize: 11 }} />
+              <YAxis yAxisId="l" tick={{ fontSize: 11 }} width={48} />
+              {showTotal && <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 11 }} width={52} />}
+              <RTooltip formatter={(val, name) => [val == null ? "–" : val.toLocaleString(), name]} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Line yAxisId="l" type="monotone" dataKey="gsc" name="GSC clicks" stroke="#4285F4" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+              <Line yAxisId="l" type="monotone" dataKey="plg" name="Plausible Google organic" stroke="#F5A15C" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+              {showTotal && <Line yAxisId="r" type="monotone" dataKey="plt" name="Plausible all traffic" stroke="#8E9BAA" strokeDasharray="4 3" strokeWidth={1.5} dot={false} isAnimationActive={false} />}
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div style={{ ...card({ padding: "12px 14px" }) }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, marginBottom: 2 }}>What moved Plausible's total</div>
+          <div style={{ fontSize: 11, color: C.muted, marginBottom: 10 }}>Visits by channel, change vs the week before</div>
+          {drivers.length === 0 && <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic" }}>No prior week to compare.</div>}
+          {drivers.map(x => {
+            const w = Math.abs(x.delta) / dMax * 50;
+            const pos = x.delta > 0;
+            return (
+              <div key={x.channel} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, fontSize: 12 }}>
+                <div style={{ width: 96, textAlign: "right", color: x.channel === "Organic Search" ? C.primary : C.muted,
+                              fontWeight: x.channel === "Organic Search" ? 700 : 400, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{x.channel}</div>
+                <div style={{ flex: 1, position: "relative", height: 16 }}>
+                  <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: C.border }} />
+                  <div style={{ position: "absolute", top: 2, height: 12, borderRadius: 3,
+                                left: pos ? "50%" : `${50 - w}%`, width: `${w}%`,
+                                background: pos ? C.success : C.danger, opacity: 0.8 }} />
+                </div>
+                <div style={{ width: 52, textAlign: "right", fontVariantNumeric: "tabular-nums", color: pos ? C.success : C.danger }}>
+                  {pos ? "+" : ""}{x.delta.toLocaleString()}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <DataTable compact
+        headers={["Week (Mon–Sun)", "GSC clicks", "WoW", "Plausible Google organic", "WoW", "Capture", "Plausible all traffic", "WoW"]}
+        rows={table.map(({ r, wg, wp, wt, split, totalOpp }) => [
+          <span style={{ whiteSpace: "nowrap", fontWeight: split ? 700 : 400, color: split ? C.danger : C.primary }}
+                title={split ? "GSC and Plausible Google organic moved in opposite directions this week" : undefined}>
+            {saDay(r.week_start)} – {saDay(r.week_end)}{split ? " ⚠" : ""}
+          </span>,
+          fmtN(r.gsc_clicks), <SaPct p={wg} />,
+          fmtN(r.pl_google_organic), <SaPct p={wp} />,
+          r.capture_pct != null ? `${r.capture_pct}%` : "–",
+          fmtN(r.pl_total),
+          <span title={totalOpp ? "Plausible's total moved differently from GSC: driven by non-search channels" : undefined}>
+            <SaPct p={wt} />{totalOpp ? " ↔" : ""}
+          </span>,
+        ])} />
+      <p style={{ fontSize: 11, color: C.muted, marginTop: 8, lineHeight: 1.5 }}>
+        ⚠ = GSC and Plausible Google organic moved in opposite directions by more than 5 points.
+        ↔ = Plausible's all-traffic total moved while GSC held flat or moved the other way (a non-search channel drove it).
+        Changes under ±{flat}% count as flat. Plausible normally lands below GSC because ad blockers stop
+        its script and one visit can follow several clicks; the capture rate should hold steady week to week.
+        GSC clicks to subdomains Plausible does not run on (app, linen, status) are left out.
+      </p>
+     </div>
+    </Section>
+  );
+}
+
 const PRIMARY_TABS = [
   // id stays `traffic_channels` — it is referenced by the tab body and any
   // bookmarked ?tab= link; only the label changed.
@@ -1835,10 +2015,10 @@ export default function CompyDashboard() {
         {tab === "traffic_channels" && (() => {
           const tc = d.traffic_channels;
           if (!tc || !(tc.sections || []).length) {
-            return <Section title="Web Traffic">
+            return <><SearchAlignmentPanel sa={d.search_alignment} /><Section title="Web Traffic">
               <div style={{ fontSize: 13, color: C.muted, fontStyle: "italic" }}>
                 No Plausible channel history yet — run plausible_channels.py --backfill.
-              </div></Section>;
+              </div></Section></>;
           }
           const CH_COLORS = {
             "Direct": "#4285F4", "Organic Search": "#F5A15C", "Referral": "#A77BE3",
@@ -1976,6 +2156,7 @@ export default function CompyDashboard() {
                       fontWeight: active ? 700 : 400 }),
           });
           return (<>
+            <SearchAlignmentPanel sa={d.search_alignment} />
             <Section title="Web Traffic">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
                 Plausible visitors by acquisition channel, refreshed daily. Sections are
