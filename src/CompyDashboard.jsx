@@ -1675,6 +1675,190 @@ function CsPage({ r }) {
   );
 }
 
+// Conversion Details: which blog / Insights articles bring in visitors who
+// convert, and whether one TYPE of article converts better than the others.
+// Data: conversion_pages.py. Attribution is by entry page.
+const CD_SALES = ["demo_request", "contact_sales", "live_demo"];
+const cdDay = (s) => s ? new Date(s + "T00:00:00").toLocaleDateString("en-US",
+  { month: "short", day: "numeric", year: "numeric" }) : "";
+const cdRate = (v) => v == null ? "–" : v.toFixed(1);
+
+function ConversionDetailsPanel({ cp }) {
+  const [sec, setSec] = useState("all");
+  const [typ, setTyp] = useState("all");
+  const [showZero, setShowZero] = useState(false);
+  if (!cp || !cp.groups) return null;
+  const P = cp.period || {};
+  const T = cp.totals || {};
+  const groups = cp.groups;
+  const typeLabel = Object.fromEntries(groups.map(g => [g.key, g.label]));
+  const short = (u) => u.replace(/^\/(blog|insights)\//, "");
+
+  // The verdict is computed, not written, so it stays true as data changes.
+  // A type "leads" only if it is still ahead once its single biggest page is
+  // taken out; otherwise the lead is one article, not a pattern.
+  const ranked = [...groups].filter(g => g.per_1k != null).sort((a, b) => b.per_1k - a.per_1k);
+  const lead = ranked[0];
+  const rest = groups.filter(g => g !== lead);
+  const restVis = rest.reduce((n, g) => n + g.visitors, 0);
+  const restConv = rest.reduce((n, g) => n + g.high_intent, 0);
+  const restRate = restVis ? restConv / restVis * 1000 : null;
+  const holds = lead && lead.per_1k_ex_top != null
+    && rest.every(g => (g.per_1k_ex_top ?? 0) <= lead.per_1k_ex_top);
+  const alt = groups.find(g => g.key === "alternatives");
+  const others = groups.filter(g => g.key !== "alternatives");
+  const othVis = others.reduce((n, g) => n + g.visitors, 0);
+  const othRate = othVis ? others.reduce((n, g) => n + g.high_intent, 0) / othVis * 1000 : null;
+
+  const btn = (on) => ({ padding: "4px 10px", borderRadius: 4, cursor: "pointer", fontSize: 11,
+    border: `1px solid ${on ? C.accent : C.border}`, background: on ? C.accent : C.white,
+    color: on ? C.white : C.primary, marginRight: 6, display: "inline-block", marginBottom: 4 });
+  const th = (left) => ({ textAlign: left ? "left" : "right", padding: "6px 8px", color: C.muted,
+    fontWeight: 600, borderBottom: `1px solid ${C.border}`, whiteSpace: "nowrap" });
+  const td = (left, strong) => ({ textAlign: left ? "left" : "right", padding: "5px 8px",
+    borderBottom: `1px solid ${C.border}`, fontVariantNumeric: "tabular-nums",
+    fontWeight: strong ? 700 : 400, color: C.primary });
+  const num = (v) => v ? v.toLocaleString() : <span style={{ color: C.border }}>·</span>;
+  const maxRate = Math.max(...groups.map(g => g.per_1k || 0), 1);
+
+  const pages = (cp.pages || []).filter(p =>
+    (sec === "all" || p.section === sec) && (typ === "all" || p.type === typ)
+    && (showZero || p.high_intent > 0 || p.other_forms > 0));
+  const zeroCount = (cp.pages || []).filter(p => !p.high_intent && !p.other_forms).length;
+
+  return (<>
+    <Section title="Which articles drive conversions?">
+      <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
+        Visitors who <b>landed on</b> a blog or Insights article and then converted, {cdDay(P.start)} –{" "}
+        {cdDay(P.end)} (all of Plausible's history, because a single week gives most articles 0 or 1).
+        A <b>conversion</b> here is a sign-up click, demo request, Contact Sales or live demo
+        registration. Newsletter and download forms are shown separately and left out of the rates.
+      </p>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+        <MetricCard label="Articles with landings" value={(T.pages || 0).toLocaleString()} />
+        <MetricCard label="Visitors who landed on one" value={(T.visitors || 0).toLocaleString()} />
+        <MetricCard label="Conversions" value={(T.high_intent || 0).toLocaleString()}
+          sub={`${cdRate(T.per_1k)} per 1,000 visitors`} />
+      </div>
+      {lead && (
+        <div style={{ ...card({ padding: "12px 14px" }), fontSize: 12, lineHeight: 1.6,
+                      textAlign: "left", color: C.primary, marginBottom: 6 }}>
+          <div><b>{lead.label}</b> convert at <b>{cdRate(lead.per_1k)}</b> per 1,000 visitors
+            {restRate ? <>, {(lead.per_1k / restRate).toFixed(1)}× the {cdRate(restRate)} of all other articles</> : null}.
+            {lead.top_page && <> Without their biggest page (<i>{short(lead.top_page)}</i>,{" "}
+              {lead.top_page_share}% of the type's conversions) the rate is {cdRate(lead.per_1k_ex_top)},{" "}
+              {holds ? "still the highest of any type" : "no longer ahead of every other type, so the lead rests mostly on that one article"}.</>}
+          </div>
+          {alt && othRate != null && (
+            <div style={{ marginTop: 6 }}><b>{alt.label}</b> convert at {cdRate(alt.per_1k)} per 1,000
+              {alt.per_1k > othRate * 1.2 ? " — above" : alt.per_1k < othRate * 0.8 ? " — below" : " — about the same as"}
+              {" "}the {cdRate(othRate)} of every other article, from {alt.high_intent} conversions
+              across {alt.converting_pages} of {alt.pages} articles.
+              {alt.small && " Too few conversions to call it either way yet."}</div>
+          )}
+        </div>
+      )}
+    </Section>
+
+    <Section title="By article type">
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+          <thead><tr>
+            <th style={th(true)}>Type</th><th style={th()}>Articles</th><th style={th()}>Converting</th>
+            <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
+            <th style={th()}>Demo / sales</th><th style={th(true)}>Per 1,000 visitors</th>
+            <th style={th()}>Without top page</th><th style={th(true)}>Top page</th>
+          </tr></thead>
+          <tbody>{groups.map(g => (
+            <tr key={g.key}>
+              <td style={td(true, true)}>{g.label}</td>
+              <td style={td()}>{num(g.pages)}</td>
+              <td style={td()}>{num(g.converting_pages)}</td>
+              <td style={td()}>{num(g.visitors)}</td>
+              <td style={td()}>{num(g.signup_click)}</td>
+              <td style={td()}>{num(g.sales)}</td>
+              <td style={td(true)}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <div style={{ width: 90, height: 8, background: C.bg, borderRadius: 2 }}>
+                    <div style={{ width: `${(g.per_1k || 0) / maxRate * 100}%`, height: 8,
+                                  background: g.small ? C.muted : C.accent, borderRadius: 2 }} />
+                  </div>
+                  <b>{cdRate(g.per_1k)}</b>
+                  {g.small && <span title={`Fewer than ${cp.min_conversions} conversions`}
+                                    style={{ color: C.warning }}>⚠</span>}
+                </div>
+              </td>
+              <td style={td()}>{cdRate(g.per_1k_ex_top)}</td>
+              <td style={{ ...td(true), fontSize: 11 }}>
+                {g.top_page ? <>{short(g.top_page)} <span style={{ color: C.muted }}>({g.top_page_share}%)</span></> : "–"}
+              </td>
+            </tr>))}
+          </tbody>
+        </table>
+      </div>
+      <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
+        Types come from the article's URL. <b>Lists</b>: "best", "top", "free" or "tools" in the
+        slug. <b>Alternatives & vendor comparisons</b>: "alternatives", "migrate from", or "vs" with a
+        vendor name (so "t-test vs z-test" stays an explainer). A slug that is both counts as a
+        comparison. "Without top page" removes the type's single biggest converting article, to show
+        whether the rate is a pattern or one page. ⚠ = fewer than {cp.min_conversions} conversions,
+        too few to compare.
+      </div>
+    </Section>
+
+    <Section title="Article by article">
+      <div style={{ marginBottom: 8, textAlign: "left" }}>
+        {[["all", "All"], ["insights", "Insights"], ["blog", "Blog"]].map(([k, l]) =>
+          <span key={k} style={btn(sec === k)} onClick={() => setSec(k)}>{l}</span>)}
+        <span style={{ display: "inline-block", width: 12 }} />
+        {[["all", "All types"], ...groups.map(g => [g.key, g.label])].map(([k, l]) =>
+          <span key={k} style={btn(typ === k)} onClick={() => setTyp(k)}>{l}</span>)}
+      </div>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+          <thead><tr>
+            <th style={th(true)}>Article</th><th style={th(true)}>Type</th>
+            <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
+            <th style={th()}>Demo / sales</th><th style={th()}>Per 1,000</th>
+            <th style={th()}>Newsletter & other forms</th>
+          </tr></thead>
+          <tbody>{pages.map(p => (
+            <tr key={p.url}>
+              <td style={{ ...td(true), maxWidth: 380 }}>
+                <a href={`https://growthbook.io${p.url}`} target="_blank" rel="noreferrer"
+                   style={{ color: C.accent, textDecoration: "none" }}>{short(p.url)}</a>
+                <span style={{ color: C.muted, fontSize: 10 }}> {p.section}</span>
+              </td>
+              <td style={{ ...td(true), fontSize: 11, color: C.muted }}>{typeLabel[p.type] || p.type}</td>
+              <td style={td()}>{num(p.visitors)}</td>
+              <td style={td()}>{num(p.signup_click)}</td>
+              <td style={td()}>{num(CD_SALES.reduce((n, k) => n + (p[k] || 0), 0))}</td>
+              <td style={td(false, true)}>{p.high_intent ? cdRate(p.per_1k) : "·"}</td>
+              <td style={td()}>{num(p.other_forms)}</td>
+            </tr>))}
+            {!pages.length && <tr><td colSpan={7} style={{ ...td(true), color: C.muted }}>
+              No articles match these filters.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div style={{ marginTop: 8, textAlign: "left" }}>
+        {zeroCount > 0 && <span style={btn(showZero)} onClick={() => setShowZero(!showZero)}>
+          {showZero ? "Hide" : "Show"} {zeroCount} high-traffic articles with no conversions
+        </span>}
+      </div>
+      <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
+        A conversion is credited to the article the visitor <b>entered</b> on, even if they read other
+        pages first. A sign-up click is a click on the sign-up button, not a finished sign-up: the
+        sign-up itself happens on app.growthbook.io, where Plausible can't follow. A per-1,000 rate on
+        an article with 1 or 2 conversions mostly reflects how few visitors it had; read the counts
+        alongside it. Articles with no conversions are listed only with at least{" "}
+        {cp.zero_conv_min_visitors} visitors. Field-event registrations (dinners, conferences) are not
+        counted{T.excluded_forms ? ` (${T.excluded_forms} left out)` : ""}.
+      </div>
+    </Section>
+  </>);
+}
+
 function ContentSummaryPanel({ cs }) {
   if (!cs || !cs.areas) return null;
   const P = cs.period || {};
@@ -1845,6 +2029,7 @@ const PRIMARY_TABS = [
   // id stays `traffic_channels` — it is referenced by the tab body and any
   // bookmarked ?tab= link; only the label changed.
   { id: "conversions", label: "🎯 Conversions" },
+  { id: "conversion_details", label: "🔬 Conversion Details" },
   { id: "traffic_channels", label: "📈 Web Traffic" },
   { id: "search_alignment", label: "🔍 GSC vs Plausible" },
   { id: "seo_scorecard", label: "🏆 SEO Scorecard" },
@@ -2168,6 +2353,10 @@ export default function CompyDashboard() {
         {/* Weeks generated before 2026-12-12 have no content_summary, so they
             keep the old Summary (exec summary, GSC, click breakdown). */}
         {tab === "summary" && d.content_summary && <ContentSummaryPanel cs={d.content_summary} />}
+        {tab === "conversion_details" && (d.conversion_pages
+          ? <ConversionDetailsPanel cp={d.conversion_pages} />
+          : <Section title="Conversion Details"><p style={{ fontSize: 12, color: C.muted }}>
+              Per-article conversions start with the Dec 12, 2026 report; pick a newer week.</p></Section>)}
         {tab === "summary" && !d.content_summary && (<>
 
           {/* Executive Summary — rendered as markdown so the new bulleted format
@@ -2797,14 +2986,24 @@ export default function CompyDashboard() {
           // Matrix: every conversion x every section, summed over the periods
           // shown. The per-period chart is too sparse to read at these volumes,
           // so the table is where the cross-tab actually lives.
-          const matrix = cv.conversions.map(c => {
-            const cells = (cv.sections || []).map(sec => {
-              const sp = (cv.series[sec.key] || {})[cvGrain] || [];
-              return sp.reduce((n, p) => n + Object.values((p.cells || {})[c.key] || {})
-                .reduce((m, v) => m + v, 0), 0);
-            });
-            return { c, cells, total: cells[0] || 0 };
-          });
+          // By Channel turns the rows into channels so the table reads the same
+          // way as the chart above it. Channel rows sum only the conversions the
+          // picker selects, again to match the chart; conversion rows show every
+          // conversion, as before. Hidden channels drop out of both.
+          const tableByChannel = cvStackBy === "channel";
+          const sumSec = (sec, pick) => ((cv.series[sec.key] || {})[cvGrain] || [])
+            .reduce((n, p) => n + pick(p.cells || {}), 0);
+          const matrix = tableByChannel
+            ? visibleChans.map(ch => ({
+                c: { key: ch, label: ch },
+                cells: (cv.sections || []).map(sec => sumSec(sec, cells =>
+                  wanted.reduce((m, ck) => m + ((cells[ck] || {})[ch] || 0), 0))),
+              })).filter(r => r.cells.some(v => v))
+            : cv.conversions.map(c => ({
+                c,
+                cells: (cv.sections || []).map(sec => sumSec(sec, cells =>
+                  Object.values(cells[c.key] || {}).reduce((m, v) => m + v, 0))),
+              }));
 
           return (<>
             <Section title="Conversions">
@@ -2990,7 +3189,9 @@ export default function CompyDashboard() {
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                   <thead><tr>
                     <th style={{ textAlign: "left", padding: "6px 8px", color: C.muted,
-                                 borderBottom: `1px solid ${C.border}` }}>Conversion</th>
+                                 borderBottom: `1px solid ${C.border}` }}>
+                      {tableByChannel ? "Channel" : "Conversion"}
+                    </th>
                     {(cv.sections || []).map(sec =>
                       <th key={sec.key} style={{ textAlign: "right", padding: "6px 8px",
                                                  color: C.muted, fontWeight: 600,
@@ -3037,6 +3238,10 @@ export default function CompyDashboard() {
                 </table>
               </div>
               <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left" }}>
+                {tableByChannel
+                  ? <>Rows are channels, counting {isAll ? "every conversion" : <>only the
+                    conversions picked above ({label})</>}. </>
+                  : null}
                 The total row adds the conversion types together, so one visitor who both
                 requested a demo and subscribed counts twice. "All pages" is Plausible's own
                 figure for the whole site, so it is not the sum of the columns beside it — one
