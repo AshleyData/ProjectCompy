@@ -105,12 +105,12 @@
     }
   },
   "signups": {
-    "total": 141,
+    "total": 175,
     "label": "Total sign-ups",
     "note": "All sources (not organic-only)",
-    "window_start": "2026-12-06",
-    "window_end": "2026-12-12",
-    "aligned": false,
+    "window_start": "2026-11-30",
+    "window_end": "2026-12-06",
+    "aligned": true,
     "source": "Hex / mongo_views.organizations members[1].dateCreated (org founder)",
     "trend": [
       {
@@ -185,12 +185,12 @@
       },
       {
         "week": "2026-06-13",
-        "total": 294,
+        "total": 219,
         "overlap": false
       },
       {
         "week": "2026-06-20",
-        "total": 235,
+        "total": 280,
         "overlap": false
       },
       {
@@ -200,127 +200,127 @@
       },
       {
         "week": "2026-07-04",
-        "total": 244,
+        "total": 296,
         "overlap": false
       },
       {
         "week": "2026-07-11",
-        "total": 240,
+        "total": 256,
         "overlap": false
       },
       {
         "week": "2026-07-18",
-        "total": 219,
+        "total": 245,
         "overlap": false
       },
       {
         "week": "2026-07-25",
-        "total": 226,
+        "total": 249,
         "overlap": false
       },
       {
         "week": "2026-08-01",
-        "total": 212,
+        "total": 217,
         "overlap": false
       },
       {
         "week": "2026-08-08",
-        "total": 203,
+        "total": 215,
         "overlap": false
       },
       {
         "week": "2026-08-15",
-        "total": 220,
+        "total": 193,
         "overlap": false
       },
       {
         "week": "2026-08-22",
-        "total": 184,
+        "total": 199,
         "overlap": false
       },
       {
         "week": "2026-08-29",
-        "total": 227,
+        "total": 169,
         "overlap": false
       },
       {
         "week": "2026-09-05",
-        "total": 205,
+        "total": 198,
         "overlap": false
       },
       {
         "week": "2026-09-12",
-        "total": 195,
+        "total": 208,
         "overlap": false
       },
       {
         "week": "2026-09-19",
-        "total": 171,
+        "total": 176,
         "overlap": false
       },
       {
         "week": "2026-09-26",
-        "total": 170,
+        "total": 178,
         "overlap": false
       },
       {
         "week": "2026-10-03",
-        "total": 169,
+        "total": 174,
         "overlap": false
       },
       {
         "week": "2026-10-10",
-        "total": 172,
-        "overlap": false
-      },
-      {
-        "week": "2026-10-17",
-        "total": 172,
-        "overlap": false
-      },
-      {
-        "week": "2026-10-22",
-        "total": 172,
-        "overlap": true
-      },
-      {
-        "week": "2026-10-24",
-        "total": 162,
-        "overlap": false
-      },
-      {
-        "week": "2026-10-31",
-        "total": 169,
-        "overlap": false
-      },
-      {
-        "week": "2026-11-07",
-        "total": 239,
-        "overlap": false
-      },
-      {
-        "week": "2026-11-14",
-        "total": 177,
-        "overlap": false
-      },
-      {
-        "week": "2026-11-21",
-        "total": 175,
-        "overlap": false
-      },
-      {
-        "week": "2026-11-28",
-        "total": 149,
-        "overlap": false
-      },
-      {
-        "week": "2026-12-05",
         "total": 170,
         "overlap": false
       },
       {
+        "week": "2026-10-17",
+        "total": 178,
+        "overlap": false
+      },
+      {
+        "week": "2026-10-22",
+        "total": 188,
+        "overlap": false
+      },
+      {
+        "week": "2026-10-24",
+        "total": 188,
+        "overlap": true
+      },
+      {
+        "week": "2026-10-31",
+        "total": 165,
+        "overlap": false
+      },
+      {
+        "week": "2026-11-07",
+        "total": 174,
+        "overlap": false
+      },
+      {
+        "week": "2026-11-14",
+        "total": 247,
+        "overlap": false
+      },
+      {
+        "week": "2026-11-21",
+        "total": 183,
+        "overlap": false
+      },
+      {
+        "week": "2026-11-28",
+        "total": 182,
+        "overlap": false
+      },
+      {
+        "week": "2026-12-05",
+        "total": 157,
+        "overlap": false
+      },
+      {
         "week": "2026-12-12",
-        "total": 141,
+        "total": 175,
         "overlap": false
       }
     ]
@@ -57964,15 +57964,15 @@
             "delta": 4
           },
           {
-            "channel": "Email",
-            "current": 79,
-            "prior": 78,
-            "delta": 1
-          },
-          {
             "channel": "Paid Social",
             "current": 20,
             "prior": 19,
+            "delta": 1
+          },
+          {
+            "channel": "Email",
+            "current": 79,
+            "prior": 78,
             "delta": 1
           },
           {
@@ -58136,15 +58136,15 @@
             "delta": 5
           },
           {
-            "channel": "Organic Video",
-            "current": 0,
-            "prior": 2,
-            "delta": -2
-          },
-          {
             "channel": "AI Assistants",
             "current": 20,
             "prior": 22,
+            "delta": -2
+          },
+          {
+            "channel": "Organic Video",
+            "current": 0,
+            "prior": 2,
             "delta": -2
           },
           {
@@ -58770,15 +58770,15 @@
             "delta": -188
           },
           {
-            "channel": "Email",
-            "current": 112,
-            "prior": 33,
-            "delta": 79
-          },
-          {
             "channel": "Direct",
             "current": 4108,
             "prior": 4029,
+            "delta": 79
+          },
+          {
+            "channel": "Email",
+            "current": 112,
+            "prior": 33,
             "delta": 79
           },
           {
@@ -58794,16 +58794,16 @@
             "delta": 14
           },
           {
-            "channel": "Organic Video",
-            "current": 2,
-            "prior": 4,
-            "delta": -2
-          },
-          {
             "channel": "Paid Search",
             "current": 5,
             "prior": 3,
             "delta": 2
+          },
+          {
+            "channel": "Organic Video",
+            "current": 2,
+            "prior": 4,
+            "delta": -2
           }
         ],
         "sentences": [
@@ -75745,68 +75745,20 @@
         }
       },
       "by_category": {
-        "Product long-form": {
+        "Podcast clip": {
           "current": {
-            "engaged_views": 1098,
-            "raw_views": 1627,
-            "watch_minutes": 3485,
-            "subs_gained": 2,
-            "videos": 64
-          },
-          "prior": {
-            "engaged_views": 1209,
-            "raw_views": 1805,
-            "watch_minutes": 3873,
-            "subs_gained": 4,
-            "videos": 66
-          }
-        },
-        "Podcast episode": {
-          "current": {
-            "engaged_views": 474,
-            "raw_views": 766,
-            "watch_minutes": 2510,
-            "subs_gained": 1,
-            "videos": 53
-          },
-          "prior": {
-            "engaged_views": 747,
-            "raw_views": 1094,
-            "watch_minutes": 2234,
-            "subs_gained": 13,
-            "videos": 44
-          }
-        },
-        "Kohavi webinar": {
-          "current": {
-            "engaged_views": 69,
-            "raw_views": 120,
-            "watch_minutes": 437,
-            "subs_gained": 2,
-            "videos": 2
-          },
-          "prior": {
-            "engaged_views": 101,
-            "raw_views": 159,
-            "watch_minutes": 575,
-            "subs_gained": 1,
-            "videos": 2
-          }
-        },
-        "Other webinar": {
-          "current": {
-            "engaged_views": 56,
-            "raw_views": 63,
-            "watch_minutes": 153,
+            "engaged_views": 282,
+            "raw_views": 1194,
+            "watch_minutes": 80,
             "subs_gained": 0,
-            "videos": 7
+            "videos": 60
           },
           "prior": {
-            "engaged_views": 92,
-            "raw_views": 107,
-            "watch_minutes": 674,
+            "engaged_views": 699,
+            "raw_views": 2636,
+            "watch_minutes": 235,
             "subs_gained": 0,
-            "videos": 10
+            "videos": 65
           }
         },
         "Other short": {
@@ -75825,20 +75777,68 @@
             "videos": 10
           }
         },
-        "Podcast clip": {
+        "Kohavi webinar": {
           "current": {
-            "engaged_views": 282,
-            "raw_views": 1194,
-            "watch_minutes": 80,
-            "subs_gained": 0,
-            "videos": 60
+            "engaged_views": 69,
+            "raw_views": 120,
+            "watch_minutes": 437,
+            "subs_gained": 2,
+            "videos": 2
           },
           "prior": {
-            "engaged_views": 699,
-            "raw_views": 2636,
-            "watch_minutes": 235,
+            "engaged_views": 101,
+            "raw_views": 159,
+            "watch_minutes": 575,
+            "subs_gained": 1,
+            "videos": 2
+          }
+        },
+        "Podcast episode": {
+          "current": {
+            "engaged_views": 474,
+            "raw_views": 766,
+            "watch_minutes": 2510,
+            "subs_gained": 1,
+            "videos": 53
+          },
+          "prior": {
+            "engaged_views": 747,
+            "raw_views": 1094,
+            "watch_minutes": 2234,
+            "subs_gained": 13,
+            "videos": 44
+          }
+        },
+        "Other webinar": {
+          "current": {
+            "engaged_views": 56,
+            "raw_views": 63,
+            "watch_minutes": 153,
             "subs_gained": 0,
-            "videos": 65
+            "videos": 7
+          },
+          "prior": {
+            "engaged_views": 92,
+            "raw_views": 107,
+            "watch_minutes": 674,
+            "subs_gained": 0,
+            "videos": 10
+          }
+        },
+        "Product long-form": {
+          "current": {
+            "engaged_views": 1098,
+            "raw_views": 1627,
+            "watch_minutes": 3485,
+            "subs_gained": 2,
+            "videos": 64
+          },
+          "prior": {
+            "engaged_views": 1209,
+            "raw_views": 1805,
+            "watch_minutes": 3873,
+            "subs_gained": 4,
+            "videos": 66
           }
         }
       },
