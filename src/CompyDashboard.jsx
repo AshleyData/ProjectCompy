@@ -410,6 +410,15 @@ function TrendChart({ title, metricKey, allWeekly, allMonthly, byCategory, cat,
     row[UNATTRIBUTED] = isAll ? Math.max(0, channelTotal - total) : 0;
     row.__attributed = total;
     row.__total = isAll ? Math.max(channelTotal, total) : total;
+    // Weekly subscribers in the campaign weeks are left blank. Campaign
+    // subscribers can only be inferred from the country the ads ran in, and
+    // the first week's "organic" estimate (100) is still campaign spill-over
+    // against a 2-16/week baseline; drawn, it flattened every other week.
+    if (isWeek && metricKey === "subs_gained" && r.paid_material) {
+      [...catBands, UNATTRIBUTED].forEach((name) => { row[name] = null; });
+      row.__total = null;
+      row.__hidden = true;
+    }
     return row;
   });
   const hasUnattributed = isAll && rows.some((r) => r[UNATTRIBUTED] > 0);
@@ -465,6 +474,14 @@ function TrendChart({ title, metricKey, allWeekly, allMonthly, byCategory, cat,
             content={({ active, payload, label }) => {
               if (!active || !payload || !payload.length) return null;
               const row = rows.find((r) => r.label === label) || {};
+              if (row.__hidden) {
+                return (
+                  <div style={{ ...card({ padding: 8 }), fontSize: 12, minWidth: 180 }}>
+                    <div style={{ fontWeight: 600, marginBottom: 3 }}>{row.full || label}</div>
+                    <div style={{ color: C.muted }}>Paid campaign week, left blank</div>
+                  </div>
+                );
+              }
               // Reversed so the tooltip order matches the visual stack, top band first.
               const parts = [...payload].reverse().filter((pt) => (pt.value || 0) > 0);
               return (
@@ -517,6 +534,12 @@ function TrendChart({ title, metricKey, allWeekly, allMonthly, byCategory, cat,
           "Unattributed" is the channel total minus what YouTube ties to a specific
           video — largest for subscribers, which often come from the channel page or
           search rather than a video.
+        </div>
+      )}
+      {rows.some((r) => r.__hidden) && (
+        <div style={{ fontSize: 10.5, color: C.muted, marginTop: 4 }}>
+          Weeks of the paid campaign ({rows.filter((r) => r.__hidden).map((r) => r.label.replace("†", "")).join(", ")})
+          are left blank: their subscribers can't be reliably split into organic and paid.
         </div>
       )}
       {rows.some((r) => r.__paidMaterial) && (
@@ -716,7 +739,10 @@ function VideoTab({ video }) {
     // the campaign spike, so every organic week rendered as a flat line.
     engaged_views: [seriesMax(trend, "organic_engaged"), seriesMax(trend_monthly, "organic_engaged")],
     watch_minutes: [seriesMax(trend, "organic_minutes"), seriesMax(trend_monthly, "organic_minutes")],
-    subs_gained: [seriesMax(trend, "organic_subs"), seriesMax(trend_monthly, "organic_subs")],
+    // Campaign weeks are left out of the subscriber chart (see TrendChart), so
+    // they must not set its scale either.
+    subs_gained: [seriesMax(trend.filter((r) => !r.paid_material), "organic_subs"),
+                  seriesMax(trend_monthly, "organic_subs")],
   };
 
   const shownFormats = formatWindow === "recent" ? formats_recent : formats;
