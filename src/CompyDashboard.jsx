@@ -1616,7 +1616,7 @@ function WeekFunnelStrip({ rw, sa, signups }) {
   );
 }
 
-// ── Draft Summary (content-first) ──────────────────────────────────────────
+// ── Summary (content-first) ──────────────────────────────────────────
 // Answers "which content is growing traffic, which isn't, and where are we
 // losing share" over the last 4 whole Mon-Sun weeks vs the 4 before. Data:
 // content_summary.py. Homepage, pricing, product, landing pages and docs sit
@@ -1676,8 +1676,7 @@ function ContentSummaryPanel({ cs }) {
 
   return (
     <div style={{ textAlign: "left" }}>
-      <div style={{ ...card({ padding: "10px 14px" }), background: "#FEF9E7", borderColor: "#F7DC6F", fontSize: 12, color: "#7D6608", marginBottom: 16 }}>
-        <b>Draft.</b> A proposed replacement for the Summary tab, built from live data. The current Summary tab is unchanged.
+      <div style={{ ...card({ padding: "10px 14px" }), fontSize: 12, color: C.muted, marginBottom: 16 }}>
         Period: <b>{saDay(P.start)} – {saDay(P.end)}</b> (last 4 Mon–Sun weeks) vs {saDay(P.prior_start)} – {saDay(P.prior_end)}.
       </div>
 
@@ -1687,7 +1686,6 @@ function ContentSummaryPanel({ cs }) {
             {(cs.headline || []).map((h, i) => <li key={i}>{h}</li>)}
           </ul>
         </div>
-        <CsNote>In production, Claude writes these lines from the numbers on this page and must quote them. The draft shows the plain-number version.</CsNote>
       </Section>
 
       <Section title="2 · Content areas: what's growing and what isn't">
@@ -1826,7 +1824,6 @@ const PRIMARY_TABS = [
   { id: "seo_scorecard", label: "🏆 SEO Scorecard" },
   { id: "kpi", label: "🎯 KPIs" },
   { id: "summary", label: "📊 Summary" },
-  { id: "summary_draft", label: "📝 Summary (draft)" },
   { id: "gb_youtube", label: "🎬 GrowthBook YouTube" },
 ];
 const MORE_TABS = [
@@ -2142,7 +2139,10 @@ export default function CompyDashboard() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px" }}>
 
         {/* ── SUMMARY ── */}
-        {tab === "summary" && (<>
+        {/* Weeks generated before 2026-12-12 have no content_summary, so they
+            keep the old Summary (exec summary, GSC, click breakdown). */}
+        {tab === "summary" && d.content_summary && <ContentSummaryPanel cs={d.content_summary} />}
+        {tab === "summary" && !d.content_summary && (<>
 
           {/* Executive Summary — rendered as markdown so the new bulleted format
               (headers, **bold**, lists) displays correctly. Falls back to plain
@@ -2272,15 +2272,6 @@ export default function CompyDashboard() {
 
         {/* ── STRATEGY (🧭 ACP decision layer) ── */}
         {/* ── KPIs ── */}
-        {tab === "summary_draft" && (
-          d.content_summary
-            ? <ContentSummaryPanel cs={d.content_summary} />
-            : <Section title="Summary (draft)">
-                <div style={{ fontSize: 13, color: C.muted, fontStyle: "italic", textAlign: "left" }}>
-                  No content summary for this week.
-                </div>
-              </Section>
-        )}
         {tab === "search_alignment" && (
           d.search_alignment
             ? <SearchAlignmentPanel sa={d.search_alignment} />
