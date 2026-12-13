@@ -1685,7 +1685,12 @@ const cdDay = (s) => s ? new Date(s + "T00:00:00").toLocaleDateString("en-US",
   { month: "short", day: "numeric", year: "numeric" }) : "";
 const cdRate = (v) => v == null ? "–" : v.toFixed(1);
 
-function ConversionDetailsPanel({ cp }) {
+const CD_PERIODS = [["1w", "Last week", 1], ["4w", "Last 4 weeks", 4], ["all", "Since sign-up tracking began", Infinity]];
+const cdSum = (o) => o ? Object.values(o).reduce((a, b) => a + b, 0) : 0;
+const cdAddDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+function ConversionDetailsPanel({ cp, cv, tc }) {
+  const [per, setPer] = useState("4w");
   const [sec, setSec] = useState("all");
   const [typ, setTyp] = useState("all");
   const [showZero, setShowZero] = useState(false);
@@ -1702,6 +1707,47 @@ function ConversionDetailsPanel({ cp }) {
   const isArticle = (p) => p.article ?? true;
   const pageName = (u) => u === "" ? "(entry page unknown)" : short(u);
   const AT = cp.all_totals;
+
+  // Section figures for the chosen period come from the weekly entry-page
+  // series the Conversions and Web Traffic tabs use, so they match those tabs
+  // and can follow any run of complete weeks. Per-page data (below) is fetched
+  // for the whole history only.
+  const cvS = (cv && cv.series) || {};
+  const tcS = (tc && tc.series) || {};
+  // Sign-up click tracking started on 2026-10-21; demo and sales forms go
+  // back to 2026-09-02. Weeks before the first FULL week of sign-up data
+  // would add visitors with no sign-up clicks to count and understate every
+  // rate, so they are not offered.
+  const totW = (cvS["growthbook.io|total"] || {}).week || [];
+  const firstSu = totW.findIndex(p => cdSum((p.cells || {}).signup_click) > 0);
+  const allWeeks = totW
+    .filter((p, i) => firstSu >= 0 && i > firstSu && !p.partial && cdAddDays(p.period, 6) <= P.end)
+    .map(p => p.period);
+  const nW = (CD_PERIODS.find(x => x[0] === per) || CD_PERIODS[1])[2];
+  const weeks = allWeeks.slice(-Math.min(nW, allWeeks.length));
+  const wset = new Set(weeks);
+  const secSum = (key) => {
+    let signup = 0, sales = 0, visitors = 0;
+    for (const p of (cvS[key] || {}).week || []) if (wset.has(p.period)) {
+      const c = p.cells || {};
+      signup += cdSum(c.signup_click);
+      sales += CD_SALES.reduce((n, k) => n + cdSum(c[k]), 0);
+    }
+    for (const p of (tcS[key] || {}).week || []) if (wset.has(p.period)) visitors += p.total || 0;
+    return { signup, sales, conv: signup + sales, visitors,
+             per_1k: visitors ? (signup + sales) / visitors * 1000 : null };
+  };
+  const perSecs = weeks.length ? (cv.sections || [])
+    .filter(x => x.site === "growthbook.io" && x.section !== "total")
+    .map(x => ({ key: x.section, label: x.label, ...secSum(x.key) }))
+    .filter(x => x.visitors || x.conv) : [];
+  const perTot = weeks.length ? secSum("growthbook.io|total") : null;
+  const perStart = weeks.length ? (weeks[0] < P.start ? P.start : weeks[0]) : null;
+  const perEnd = weeks.length ? cdAddDays(weeks[weeks.length - 1], 6) : null;
+  const byConv = [...perSecs].sort((a, b) => b.conv - a.conv);
+  const share = (n) => perTot && perTot.conv ? Math.round(n / perTot.conv * 100) : 0;
+  const bestRate = perSecs.filter(x => x.conv >= cp.min_conversions && !["conversion_pages", "unknown"].includes(x.key))
+    .sort((a, b) => b.per_1k - a.per_1k)[0];
 
   // The verdict is computed, not written, so it stays true as data changes.
   // A type "leads" only if it is still ahead once its single biggest page is
@@ -1741,24 +1787,105 @@ function ConversionDetailsPanel({ cp }) {
   const pages = (cp.pages || []).filter(p => inScope(p)
     && (showZero || p.high_intent > 0 || p.other_forms > 0));
   const zeroCount = (cp.pages || []).filter(p => inScope(p) && !p.high_intent && !p.other_forms).length;
-  const maxSecRate = Math.max(...sections.map(s => s.per_1k || 0), 1);
+  const maxSecRate = Math.max(...perSecs.filter(x => x.key !== "conversion_pages").map(x => x.per_1k || 0), 1);
 
   return (<>
-    <Section title="Which articles drive conversions?">
-      <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
-        Visitors who <b>landed on</b> a blog or Insights article and then converted, {cdDay(P.start)} –{" "}
-        {cdDay(P.end)} (all of Plausible's history, because a single week gives most articles 0 or 1).
-        A <b>conversion</b> here is a sign-up click, demo request, Contact Sales or live demo
-        registration. Newsletter and download forms are shown separately and left out of the rates.
-        {AT && <> Every other landing page (home, pricing, product, events and the rest) is in the
-          section table and the page-by-page list below.</>}
-      </p>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-        <MetricCard label="Articles with landings" value={(T.pages || 0).toLocaleString()} />
-        <MetricCard label="Visitors who landed on one" value={(T.visitors || 0).toLocaleString()} />
-        <MetricCard label="Conversions" value={(T.high_intent || 0).toLocaleString()}
-          sub={`${cdRate(T.per_1k)} per 1,000 visitors`} />
+    <Section title="Which pages drive conversions?">
+      <div style={{ marginBottom: 10, textAlign: "left" }}>
+        {CD_PERIODS.map(([k, l]) =>
+          <span key={k} style={btn(per === k)} onClick={() => setPer(k)}>{l}</span>)}
+        {perStart && <span style={{ fontSize: 12, color: C.muted, marginLeft: 6 }}>
+          {cdDay(perStart)} – {cdDay(perEnd)} ({weeks.length} Mon–Sun week{weeks.length === 1 ? "" : "s"})</span>}
       </div>
+      <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
+        Every visit to growthbook.io, credited to the page it <b>landed on</b>. A <b>conversion</b> is a
+        sign-up click, demo request, Contact Sales or live demo registration, the same definitions as the
+        Conversions tab. Sign-up clicks have been tracked since Oct 21, 2026, so periods start no earlier
+        than the first full week after that.
+      </p>
+      {perTot ? <>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <MetricCard label="Visitors" value={perTot.visitors.toLocaleString()} />
+          <MetricCard label="Sign-up clicks" value={perTot.signup.toLocaleString()} />
+          <MetricCard label="Demo / sales requests" value={perTot.sales.toLocaleString()} />
+          <MetricCard label="Conversions per 1,000" value={cdRate(perTot.per_1k)}
+            sub={`${perTot.conv.toLocaleString()} conversions`} />
+        </div>
+        {byConv.length > 0 && perTot.conv > 0 && (
+          <div style={{ ...card({ padding: "12px 14px" }), fontSize: 12, lineHeight: 1.6,
+                        textAlign: "left", color: C.primary, marginBottom: 6 }}>
+            <b>{byConv[0].label}</b> landings brought in <b>{share(byConv[0].conv)}%</b> of conversions
+            ({byConv[0].conv.toLocaleString()}){byConv[1] && byConv[1].conv ? <>, then {byConv[1].label}{" "}
+            {share(byConv[1].conv)}%</> : null}{byConv[2] && byConv[2].conv ? <> and {byConv[2].label}{" "}
+            {share(byConv[2].conv)}%</> : null}.
+            {bestRate && <> The highest rate among sections with at least {cp.min_conversions} conversions is{" "}
+              <b>{bestRate.label}</b> at {cdRate(bestRate.per_1k)} per 1,000 visitors (not counting the demo and
+              contact pages, where visitors arrive ready to fill in the form, or visits with no recorded landing page).</>}
+          </div>
+        )}
+      </> : AT && (
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <MetricCard label="Visitors" value={AT.visitors.toLocaleString()} />
+          <MetricCard label="Sign-up clicks" value={AT.signup_click.toLocaleString()} />
+          <MetricCard label="Demo / sales requests" value={AT.sales.toLocaleString()} />
+          <MetricCard label="Conversions per 1,000" value={cdRate(AT.per_1k)} />
+        </div>
+      )}
+    </Section>
+
+    {perSecs.length > 0 && (
+    <Section title="All landing pages, by section">
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+          <thead><tr>
+            <th style={th(true)}>Section</th><th style={th()}>Visitors</th>
+            <th style={th()}>Sign-up clicks</th><th style={th()}>Demo / sales</th>
+            <th style={th()}>Conversions</th><th style={th()}>Share</th>
+            <th style={th(true)}>Per 1,000 visitors</th>
+          </tr></thead>
+          <tbody>{[...perSecs, { key: "_all", label: "All pages", ...perTot }].map(x => {
+            const tot = x.key === "_all";
+            const clickable = !tot && (cp.pages || []).some(p => p.section === x.key);
+            return (
+            <tr key={x.key} style={{ cursor: clickable ? "pointer" : "default" }}
+                onClick={() => { if (clickable) { setSec(x.key); setTyp("all"); } }}>
+              <td style={td(true, true)}>{x.label}</td>
+              <td style={td(false, tot)}>{num(x.visitors)}</td>
+              <td style={td(false, tot)}>{num(x.signup)}</td>
+              <td style={td(false, tot)}>{num(x.sales)}</td>
+              <td style={td(false, true)}>{num(x.conv)}</td>
+              <td style={td()}>{tot ? "100%" : x.conv ? `${share(x.conv)}%` : "·"}</td>
+              <td style={td(true)}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <div style={{ width: 90, height: 8, background: C.bg, borderRadius: 2 }}>
+                    <div style={{ width: `${Math.min((x.per_1k || 0) / maxSecRate, 1) * 100}%`, height: 8,
+                                  background: x.conv < cp.min_conversions ? C.muted : C.accent, borderRadius: 2 }} />
+                  </div>
+                  <b>{cdRate(x.per_1k)}</b>
+                </div>
+              </td>
+            </tr>); })}
+          </tbody>
+        </table>
+      </div>
+      <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
+        By <b>entry page</b>, the same sections and figures as the Conversions and Web Traffic tabs, for the
+        period chosen above. Visitors and conversions are counted per week and added up, so someone who came
+        back in a later week counts again. Grey bars: fewer than {cp.min_conversions} conversions. Click a
+        section to list its pages below. <b>Demo & contact pages</b> are visits that started on the form page
+        itself (mostly Direct: email links and bookmarks), so their rate is high by construction and runs
+        off the bar scale. <b>Entry page unknown</b> is visits Plausible recorded without a landing page.
+      </div>
+    </Section>
+    )}
+
+    <Section title="By article type">
+      <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
+        Blog and Insights articles only, {cdDay(P.start)} – {cdDay(P.end)}: all of Plausible's history,
+        because a single week gives most articles 0 or 1 conversions. {(T.pages || 0).toLocaleString()}{" "}
+        articles, {(T.visitors || 0).toLocaleString()} visitors who landed on one,{" "}
+        {(T.high_intent || 0).toLocaleString()} conversions ({cdRate(T.per_1k)} per 1,000).
+      </p>
       {lead && (
         <div style={{ ...card({ padding: "12px 14px" }), fontSize: 12, lineHeight: 1.6,
                       textAlign: "left", color: C.primary, marginBottom: 6 }}>
@@ -1777,9 +1904,6 @@ function ConversionDetailsPanel({ cp }) {
           )}
         </div>
       )}
-    </Section>
-
-    <Section title="By article type">
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
           <thead><tr>
@@ -1824,48 +1948,6 @@ function ConversionDetailsPanel({ cp }) {
         too few to compare.
       </div>
     </Section>
-
-    {sections.length > 0 && (
-    <Section title="All landing pages, by section">
-      <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
-          <thead><tr>
-            <th style={th(true)}>Section</th><th style={th()}>Pages</th><th style={th()}>Converting</th>
-            <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
-            <th style={th()}>Demo / sales</th><th style={th(true)}>Per 1,000 visitors</th>
-            <th style={th(true)}>Top page</th>
-          </tr></thead>
-          <tbody>{[...sections, ...(AT ? [{ key: "_all", label: "All pages", ...AT }] : [])].map(s => (
-            <tr key={s.key} style={{ cursor: s.key === "_all" ? "default" : "pointer" }}
-                onClick={() => { if (s.key !== "_all") { setSec(s.key); setTyp("all"); } }}>
-              <td style={td(true, true)}>{s.label}</td>
-              <td style={td()}>{num(s.pages)}</td>
-              <td style={td()}>{num(s.converting_pages)}</td>
-              <td style={td(false, s.key === "_all")}>{num(s.visitors)}</td>
-              <td style={td(false, s.key === "_all")}>{num(s.signup_click)}</td>
-              <td style={td(false, s.key === "_all")}>{num(s.sales)}</td>
-              <td style={td(true)}>
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <div style={{ width: 90, height: 8, background: C.bg, borderRadius: 2 }}>
-                    <div style={{ width: `${Math.min((s.per_1k || 0) / maxSecRate, 1) * 100}%`, height: 8,
-                                  background: s.high_intent < cp.min_conversions ? C.muted : C.accent, borderRadius: 2 }} />
-                  </div>
-                  <b>{cdRate(s.per_1k)}</b>
-                </div>
-              </td>
-              <td style={{ ...td(true), fontSize: 11 }}>{s.top_page != null ? pageName(s.top_page) : "–"}</td>
-            </tr>))}
-          </tbody>
-        </table>
-      </div>
-      <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
-        Same sections and entry-page rule as the Conversions tab, over the same period as the rest of
-        this page. Click a section to list its pages below. <b>Demo & contact pages</b> are visits that
-        started on the form page itself (mostly Direct: email links and bookmarks), so their rate is
-        high by construction. <b>Entry page unknown</b> is visits Plausible recorded without a landing page.
-      </div>
-    </Section>
-    )}
 
     <Section title={sections.length ? "Page by page" : "Article by article"}>
       <div style={{ marginBottom: 8, textAlign: "left" }}>
@@ -1912,8 +1994,9 @@ function ConversionDetailsPanel({ cp }) {
         </span>}
       </div>
       <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
-        A conversion is credited to the page the visitor <b>entered</b> on, even if they read other
-        pages first. Type applies only to blog and Insights articles. A sign-up click is a click on the sign-up button, not a finished sign-up: the
+        <b>{cdDay(P.start)} – {cdDay(P.end)}</b>, all of Plausible's history, whatever period is chosen
+        at the top: per-page figures are not split by week. A conversion is credited to the page the
+        visitor <b>entered</b> on, even if they read other pages first. Type applies only to blog and Insights articles. A sign-up click is a click on the sign-up button, not a finished sign-up: the
         sign-up itself happens on app.growthbook.io, where Plausible can't follow. A per-1,000 rate on
         a page with 1 or 2 conversions mostly reflects how few visitors it had; read the counts
         alongside it. Pages with no conversions are listed only with at least{" "}
@@ -2419,7 +2502,7 @@ export default function CompyDashboard() {
             keep the old Summary (exec summary, GSC, click breakdown). */}
         {tab === "summary" && d.content_summary && <ContentSummaryPanel cs={d.content_summary} />}
         {tab === "conversion_details" && (d.conversion_pages
-          ? <ConversionDetailsPanel cp={d.conversion_pages} />
+          ? <ConversionDetailsPanel cp={d.conversion_pages} cv={d.conversions} tc={d.traffic_channels} />
           : <Section title="Conversion Details"><p style={{ fontSize: 12, color: C.muted }}>
               Per-article conversions start with the Dec 12, 2026 report; pick a newer week.</p></Section>)}
         {tab === "summary" && !d.content_summary && (<>
