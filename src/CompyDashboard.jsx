@@ -1693,6 +1693,13 @@ function ConversionDetailsPanel({ cp }) {
   const groups = cp.groups;
   const typeLabel = Object.fromEntries(groups.map(g => [g.key, g.label]));
   const short = (u) => u.replace(/^\/(blog|insights)\//, "");
+  // Reports before every page was fetched have no sections: their pages are
+  // all articles, labelled by the URL's first segment.
+  const sections = cp.sections || [];
+  const secLabel = Object.fromEntries(sections.map(s => [s.key, s.label]));
+  const isArticle = (p) => p.article ?? true;
+  const pageName = (u) => u === "" ? "(entry page unknown)" : short(u);
+  const AT = cp.all_totals;
 
   // The verdict is computed, not written, so it stays true as data changes.
   // A type "leads" only if it is still ahead once its single biggest page is
@@ -1721,10 +1728,18 @@ function ConversionDetailsPanel({ cp }) {
   const num = (v) => v ? v.toLocaleString() : <span style={{ color: C.border }}>·</span>;
   const maxRate = Math.max(...groups.map(g => g.per_1k || 0), 1);
 
-  const pages = (cp.pages || []).filter(p =>
-    (sec === "all" || p.section === sec) && (typ === "all" || p.type === typ)
+  // Type filters only mean something for blog and Insights articles, so they
+  // are offered only when the section filter can include articles.
+  const typesApply = ["all", "blog", "insights"].includes(sec);
+  const secOpts = sections.length
+    ? sections.filter(s => (cp.pages || []).some(p => p.section === s.key)).map(s => [s.key, s.label])
+    : [["insights", "Insights"], ["blog", "Blog"]];
+  const inScope = (p) => (sec === "all" || p.section === sec)
+    && (!typesApply || typ === "all" || p.type === typ);
+  const pages = (cp.pages || []).filter(p => inScope(p)
     && (showZero || p.high_intent > 0 || p.other_forms > 0));
-  const zeroCount = (cp.pages || []).filter(p => !p.high_intent && !p.other_forms).length;
+  const zeroCount = (cp.pages || []).filter(p => inScope(p) && !p.high_intent && !p.other_forms).length;
+  const maxSecRate = Math.max(...sections.map(s => s.per_1k || 0), 1);
 
   return (<>
     <Section title="Which articles drive conversions?">
@@ -1733,6 +1748,8 @@ function ConversionDetailsPanel({ cp }) {
         {cdDay(P.end)} (all of Plausible's history, because a single week gives most articles 0 or 1).
         A <b>conversion</b> here is a sign-up click, demo request, Contact Sales or live demo
         registration. Newsletter and download forms are shown separately and left out of the rates.
+        {AT && <> Every other landing page (home, pricing, product, events and the rest) is in the
+          section table and the page-by-page list below.</>}
       </p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
         <MetricCard label="Articles with landings" value={(T.pages || 0).toLocaleString()} />
@@ -1806,18 +1823,62 @@ function ConversionDetailsPanel({ cp }) {
       </div>
     </Section>
 
-    <Section title="Article by article">
-      <div style={{ marginBottom: 8, textAlign: "left" }}>
-        {[["all", "All"], ["insights", "Insights"], ["blog", "Blog"]].map(([k, l]) =>
-          <span key={k} style={btn(sec === k)} onClick={() => setSec(k)}>{l}</span>)}
-        <span style={{ display: "inline-block", width: 12 }} />
-        {[["all", "All types"], ...groups.map(g => [g.key, g.label])].map(([k, l]) =>
-          <span key={k} style={btn(typ === k)} onClick={() => setTyp(k)}>{l}</span>)}
-      </div>
+    {sections.length > 0 && (
+    <Section title="All landing pages, by section">
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
           <thead><tr>
-            <th style={th(true)}>Article</th><th style={th(true)}>Type</th>
+            <th style={th(true)}>Section</th><th style={th()}>Pages</th><th style={th()}>Converting</th>
+            <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
+            <th style={th()}>Demo / sales</th><th style={th(true)}>Per 1,000 visitors</th>
+            <th style={th(true)}>Top page</th>
+          </tr></thead>
+          <tbody>{[...sections, ...(AT ? [{ key: "_all", label: "All pages", ...AT }] : [])].map(s => (
+            <tr key={s.key} style={{ cursor: s.key === "_all" ? "default" : "pointer" }}
+                onClick={() => { if (s.key !== "_all") { setSec(s.key); setTyp("all"); } }}>
+              <td style={td(true, true)}>{s.label}</td>
+              <td style={td()}>{num(s.pages)}</td>
+              <td style={td()}>{num(s.converting_pages)}</td>
+              <td style={td(false, s.key === "_all")}>{num(s.visitors)}</td>
+              <td style={td(false, s.key === "_all")}>{num(s.signup_click)}</td>
+              <td style={td(false, s.key === "_all")}>{num(s.sales)}</td>
+              <td style={td(true)}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <div style={{ width: 90, height: 8, background: C.bg, borderRadius: 2 }}>
+                    <div style={{ width: `${Math.min((s.per_1k || 0) / maxSecRate, 1) * 100}%`, height: 8,
+                                  background: s.high_intent < cp.min_conversions ? C.muted : C.accent, borderRadius: 2 }} />
+                  </div>
+                  <b>{cdRate(s.per_1k)}</b>
+                </div>
+              </td>
+              <td style={{ ...td(true), fontSize: 11 }}>{s.top_page != null ? pageName(s.top_page) : "–"}</td>
+            </tr>))}
+          </tbody>
+        </table>
+      </div>
+      <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
+        Same sections and entry-page rule as the Conversions tab, over the same period as the rest of
+        this page. Click a section to list its pages below. <b>Demo & contact pages</b> are visits that
+        started on the form page itself (mostly Direct: email links and bookmarks), so their rate is
+        high by construction. <b>Entry page unknown</b> is visits Plausible recorded without a landing page.
+      </div>
+    </Section>
+    )}
+
+    <Section title={sections.length ? "Page by page" : "Article by article"}>
+      <div style={{ marginBottom: 8, textAlign: "left" }}>
+        {[["all", "All"], ...secOpts].map(([k, l]) =>
+          <span key={k} style={btn(sec === k)} onClick={() => setSec(k)}>{l}</span>)}
+      </div>
+      {typesApply && <div style={{ marginBottom: 8, textAlign: "left" }}>
+        <span style={{ fontSize: 11, color: C.muted, marginRight: 6 }}>Article type:</span>
+        {[["all", sections.length ? "Any page" : "All types"], ...groups.map(g => [g.key, g.label])].map(([k, l]) =>
+          <span key={k} style={btn(typ === k)} onClick={() => setTyp(k)}>{l}</span>)}
+      </div>}
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+          <thead><tr>
+            <th style={th(true)}>{sections.length ? "Page" : "Article"}</th><th style={th(true)}>Type</th>
             <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
             <th style={th()}>Demo / sales</th><th style={th()}>Per 1,000</th>
             <th style={th()}>Newsletter & other forms</th>
@@ -1825,11 +1886,13 @@ function ConversionDetailsPanel({ cp }) {
           <tbody>{pages.map(p => (
             <tr key={p.url}>
               <td style={{ ...td(true), maxWidth: 380 }}>
-                <a href={`https://growthbook.io${p.url}`} target="_blank" rel="noreferrer"
-                   style={{ color: C.accent, textDecoration: "none" }}>{short(p.url)}</a>
-                <span style={{ color: C.muted, fontSize: 10 }}> {p.section}</span>
+                {p.url === "" ? <span style={{ color: C.muted }}>{pageName(p.url)}</span>
+                  : <a href={`https://growthbook.io${p.url}`} target="_blank" rel="noreferrer"
+                       style={{ color: C.accent, textDecoration: "none" }}>{pageName(p.url)}</a>}
+                <span style={{ color: C.muted, fontSize: 10 }}> {secLabel[p.section] || p.section}</span>
               </td>
-              <td style={{ ...td(true), fontSize: 11, color: C.muted }}>{typeLabel[p.type] || p.type}</td>
+              <td style={{ ...td(true), fontSize: 11, color: C.muted }}>
+                {isArticle(p) ? (typeLabel[p.type] || p.type) : "–"}</td>
               <td style={td()}>{num(p.visitors)}</td>
               <td style={td()}>{num(p.signup_click)}</td>
               <td style={td()}>{num(CD_SALES.reduce((n, k) => n + (p[k] || 0), 0))}</td>
@@ -1837,21 +1900,21 @@ function ConversionDetailsPanel({ cp }) {
               <td style={td()}>{num(p.other_forms)}</td>
             </tr>))}
             {!pages.length && <tr><td colSpan={7} style={{ ...td(true), color: C.muted }}>
-              No articles match these filters.</td></tr>}
+              No pages match these filters.</td></tr>}
           </tbody>
         </table>
       </div>
       <div style={{ marginTop: 8, textAlign: "left" }}>
         {zeroCount > 0 && <span style={btn(showZero)} onClick={() => setShowZero(!showZero)}>
-          {showZero ? "Hide" : "Show"} {zeroCount} high-traffic articles with no conversions
+          {showZero ? "Hide" : "Show"} {zeroCount} high-traffic {sections.length ? "pages" : "articles"} with no conversions
         </span>}
       </div>
       <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
-        A conversion is credited to the article the visitor <b>entered</b> on, even if they read other
-        pages first. A sign-up click is a click on the sign-up button, not a finished sign-up: the
+        A conversion is credited to the page the visitor <b>entered</b> on, even if they read other
+        pages first. Type applies only to blog and Insights articles. A sign-up click is a click on the sign-up button, not a finished sign-up: the
         sign-up itself happens on app.growthbook.io, where Plausible can't follow. A per-1,000 rate on
-        an article with 1 or 2 conversions mostly reflects how few visitors it had; read the counts
-        alongside it. Articles with no conversions are listed only with at least{" "}
+        a page with 1 or 2 conversions mostly reflects how few visitors it had; read the counts
+        alongside it. Pages with no conversions are listed only with at least{" "}
         {cp.zero_conv_min_visitors} visitors. Field-event registrations (dinners, conferences) are not
         counted{T.excluded_forms ? ` (${T.excluded_forms} left out)` : ""}.
       </div>
