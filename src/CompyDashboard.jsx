@@ -1432,7 +1432,9 @@ function SaPct({ p }) {
 function SearchAlignmentPanel({ sa }) {
   const [site, setSite] = useState("all");
   const [showTotal, setShowTotal] = useState(false);
-  const [span, setSpan] = useState("week");   // week | 4w
+  // Last 4 weeks by default: one week is noisy, four is the comparison worth
+  // reading first. Reports without 4-week data fall back to the week (is4w).
+  const [span, setSpan] = useState("4w");   // week | 4w
   if (!sa || !sa.series || !(sa.series.all || []).length) return null;
 
   // 4-week view: the same comparison over consecutive 28-day periods of whole
