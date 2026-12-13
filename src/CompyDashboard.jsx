@@ -1616,6 +1616,197 @@ function WeekFunnelStrip({ rw, sa, signups }) {
   );
 }
 
+// ── Draft Summary (content-first) ──────────────────────────────────────────
+// Answers "which content is growing traffic, which isn't, and where are we
+// losing share" over the last 4 whole Mon-Sun weeks vs the 4 before. Data:
+// content_summary.py. Homepage, pricing, product, landing pages and docs sit
+// at the bottom as context because their traffic mostly follows things
+// content does not control.
+const CS_FLAG = {
+  new: { label: "New", bg: "#E8F6EF", fg: C.success },
+  declining: { label: "Declining 8 wks", bg: "#FDEDEC", fg: C.danger },
+};
+const csN = (n) => n == null ? "–" : n.toLocaleString();
+const csDelta = (a, b) => {
+  if (a == null || b == null) return <span style={{ color: C.muted }}>–</span>;
+  const d = a - b, col = d > 0 ? C.success : d < 0 ? C.danger : C.muted;
+  return <span style={{ color: col, fontVariantNumeric: "tabular-nums" }}>{d > 0 ? "+" : d < 0 ? "−" : ""}{Math.abs(d).toLocaleString()}</span>;
+};
+const csPts = (p) => p == null ? "–" : `${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)} pts`;
+
+function CsNote({ children }) {
+  return <div style={{ fontSize: 12, color: C.muted, margin: "8px 0 0", lineHeight: 1.5 }}>{children}</div>;
+}
+
+function CsPage({ r }) {
+  const f = CS_FLAG[r.flag];
+  return (
+    <span>
+      <a href={safeHref("www.growthbook.io" + r.path)} target="_blank" rel="noreferrer"
+         style={{ color: C.primary, textDecoration: "none", wordBreak: "break-all" }}>{r.path}</a>
+      {f && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 700, padding: "1px 6px", borderRadius: 8, background: f.bg, color: f.fg, whiteSpace: "nowrap" }}>{f.label}</span>}
+    </span>
+  );
+}
+
+function ContentSummaryPanel({ cs }) {
+  if (!cs || !cs.areas) return null;
+  const P = cs.period || {};
+  const tot = cs.content_total || {};
+  const areaRow = (a, bold) => [
+    bold ? <b>{a.label}</b> : a.label,
+    csN(a.visits), <SaPct p={a.visits_pct} />,
+    csN(a.gsc_clicks), <SaPct p={a.gsc_clicks_pct} />,
+    <SaPct p={a.impressions_pct} />,
+    csN(a.ai), csDelta(a.ai, a.ai_prior),
+    csN(a.sales_conv), csDelta(a.sales_conv, a.sales_conv_prior),
+    csN(a.signup_clicks),
+    a.share_pct == null ? "" : `${a.share_pct}%`,
+  ];
+  const pg = cs.pages || {};
+  const pageRows = (rows) => rows.map(r => [<CsPage r={r} />, csN(r.clicks), csDelta(r.clicks, r.prior), r.position ?? "–"]);
+  const sh = cs.shipped || {};
+  const ai = (cs.share || {}).ai || {};
+  const rk = (cs.share || {}).rankings || {};
+  const pub = (cs.share || {}).publishing || {};
+  const ctx = cs.context || {};
+  const br = ctx.branded || {};
+  const VC = { "Winner": C.success, "Stranded": C.warning, "Surprise": C.accent, "Let it ride": C.muted };
+  const trackName = { "AI Insights": "AI-written (Insights)", "Editorial (human)": "Human-written (editorial)" };
+
+  return (
+    <div style={{ textAlign: "left" }}>
+      <div style={{ ...card({ padding: "10px 14px" }), background: "#FEF9E7", borderColor: "#F7DC6F", fontSize: 12, color: "#7D6608", marginBottom: 16 }}>
+        <b>Draft.</b> A proposed replacement for the Summary tab, built from live data. The current Summary tab is unchanged.
+        Period: <b>{saDay(P.start)} – {saDay(P.end)}</b> (last 4 Mon–Sun weeks) vs {saDay(P.prior_start)} – {saDay(P.prior_end)}.
+      </div>
+
+      <Section title="1 · The answer">
+        <div style={{ ...card({ padding: "14px 20px" }) }}>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, lineHeight: 1.7, color: "#2C3E50" }}>
+            {(cs.headline || []).map((h, i) => <li key={i}>{h}</li>)}
+          </ul>
+        </div>
+        <CsNote>In production, Claude writes these lines from the numbers on this page and must quote them. The draft shows the plain-number version.</CsNote>
+      </Section>
+
+      <Section title="2 · Content areas: what's growing and what isn't">
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <MetricCard label="Content visits" value={csN(tot.visits)} change={tot.visits_pct ?? undefined} periodLabel="vs prior 4 wks" sub="Plausible, landing on content" />
+          <MetricCard label="Google clicks to content" value={csN(tot.gsc_clicks)} change={tot.gsc_clicks_pct ?? undefined} periodLabel="vs prior 4 wks" sub="GSC, same pages" />
+          <MetricCard label="AI-assistant visitors" value={csN(tot.ai)} change={tot.ai_pct ?? undefined} periodLabel="vs prior 4 wks" sub="ChatGPT, Perplexity, Claude…" />
+          <MetricCard label="Demo & sales requests" value={csN(tot.sales_conv)} sub={`${csN(tot.sales_conv_prior)} in the prior 4 wks`} />
+        </div>
+        <DataTable compact
+          headers={["Area", "Visits", "Change", "Google clicks", "Change", "Impr. change", "AI visitors", "Change", "Demo/sales req.", "Change", "Sign-up clicks", "Share"]}
+          rows={[...cs.areas.map(a => areaRow(a)), areaRow(tot, true)]} />
+        <CsNote>
+          Visits = Plausible visits that landed on the area. Google clicks = GSC clicks to the same pages, bucketed by the same path rules.
+          Demo/sales requests = demo, contact-sales and live-demo forms from visits that landed there. Sign-up clicks are clicks on the sign-up button, not completed sign-ups.
+          Small areas swing a lot in percentage terms: read the counts.
+        </CsNote>
+      </Section>
+
+      <Section title="3 · Pages gaining and losing Google clicks">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.success, marginBottom: 6 }}>Gaining</div>
+            <DataTable compact headers={["Page", "Clicks", "Change", "Pos."]} rows={pageRows(pg.gains || [])} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.danger, marginBottom: 6 }}>Losing</div>
+            <DataTable compact headers={["Page", "Clicks", "Change", "Pos."]} rows={pageRows(pg.declines || [])} />
+          </div>
+        </div>
+        <CsNote>
+          Content pages only, last 4 weeks vs the 4 before. <b>New</b> = shipped in the last 90 days, or no Google clicks before this period.
+          <b> Declining 8 wks</b> = fewer clicks in each of the last two periods.
+          {pg.decaying_count ? <> In all, <b>{pg.decaying_count} content pages</b> are declining two periods running, together {csN(pg.decaying_lost_clicks)} clicks a month below 8 weeks ago.</> : null}
+        </CsNote>
+      </Section>
+
+      <Section title="4 · Did what we shipped work?">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          {(sh.tracks || []).map(t => {
+            const coh = (sh.cohorts || []).find(c => (t.track === "AI Insights") === c.track.startsWith("AI")) || {};
+            return (
+              <div key={t.track} style={{ ...card({ padding: "14px 18px" }) }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: C.primary, marginBottom: 8 }}>{trackName[t.track] || t.track}</div>
+                <div style={{ fontSize: 13, lineHeight: 1.8, color: "#2C3E50" }}>
+                  <b>{csN(t.pages_with_traffic)}</b> of {csN(t.pages)} pages got any traffic in the last 28 days<br />
+                  <b>{csN(t.clicks)}</b> Google clicks from {csN(t.impressions)} impressions<br />
+                  <b>{csN(t.entry_visits)}</b> visits landed on them · {t.bounce_rate_pct}% left after one page · {t.went_deeper_pct}% went deeper
+                </div>
+                {coh.verdicts && (
+                  <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap" }}>
+                    {Object.entries(coh.verdicts).map(([k, v]) => (
+                      <span key={k} style={{ fontSize: 11, padding: "2px 8px", borderRadius: 10, border: `1px solid ${VC[k] || C.border}`, color: VC[k] || C.muted }}>{k}: <b>{v}</b></span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <CsNote>
+          Traffic: last 28 days, from the content-quality view. Verdicts: every page shipped since {saDay(sh.since)}, scored on the Strategy tab
+          (Winner = on-strategy and getting traction · Stranded = on-strategy, little traction · Surprise = traction on a lower-priority topic · Let it ride = neither).
+        </CsNote>
+      </Section>
+
+      <Section title="5 · Where we're gaining or losing share">
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <MetricCard label="AI share of voice" value={ai.share_of_voice == null ? "–" : `${ai.share_of_voice}%`} sub={`${csPts(ai.share_of_voice_mom)} vs prior month`} />
+          <MetricCard label="AI mention rate" value={ai.mention_rate == null ? "–" : `${ai.mention_rate}%`} sub={`${csPts(ai.mention_rate_mom)} vs prior month`} />
+          <MetricCard label="Tracked keywords in Google top 10" value={csN(rk.top10_count)} sub={`of ${csN(rk.total_tracked)} · ${rk.top10_mom == null ? "" : (rk.top10_mom > 0 ? "+" : "") + rk.top10_mom + "% since " + saDay(rk.prev_snapshot_date)}`} />
+          <MetricCard label="Tracked keywords in top 3" value={csN(rk.top3_count)} sub={`as of ${saDay(rk.snapshot_date)}`} />
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "3fr 2fr", gap: 16 }}>
+          <div style={{ ...card({ padding: "12px 14px" }) }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, marginBottom: 6 }}>AI answers: share of voice and mention rate (Athena)</div>
+            <ResponsiveContainer width="100%" height={220}>
+              <LineChart data={ai.history || []} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
+                <XAxis dataKey="month" tickFormatter={saDay} tick={{ fontSize: 11 }} />
+                <YAxis tick={{ fontSize: 11 }} unit="%" />
+                <RTooltip labelFormatter={saDay} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                <Line isAnimationActive={false} dataKey="share_of_voice" name="Share of voice" stroke={C.primary} strokeWidth={2} dot={false} />
+                <Line isAnimationActive={false} dataKey="mention_rate" name="Mention rate" stroke={C.accent} strokeWidth={2} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, marginBottom: 6 }}>New pages published, last 4 weeks</div>
+            <DataTable compact headers={["Site", "Pages", "Prior 4 wks"]}
+              rows={[[<b>GrowthBook</b>, <b>{csN(pub.ours)}</b>, csN(pub.ours_prior)],
+                     ...(pub.competitors || []).map(r => [r.competitor, csN(r.pages), csN(r.prior)])]} />
+          </div>
+        </div>
+        <CsNote>
+          Share of voice and mention rate come from Athena's tracked prompts (Google AI Overviews, ChatGPT, Perplexity, Claude). Keyword rankings are
+          DataForSEO's 2,000 tracked keywords. Published pages are new URLs in each site's sitemap. Competitor traffic estimates (ETV) are left out:
+          they swing too much week to week to show share (Statsig's halved in four weeks).
+        </CsNote>
+      </Section>
+
+      <Section title="6 · Brand and demand (context, mostly not driven by content)">
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <MetricCard label="Branded Google clicks" value={csN(br.clicks)} change={br.clicks_pct ?? undefined} periodLabel="vs prior 4 wks" sub="searches containing “growthbook”" />
+          <MetricCard label="Branded impressions" value={csN(br.impressions)} change={br.impressions_pct ?? undefined} periodLabel="vs prior 4 wks" sub="how often people search for us" />
+          <MetricCard label="Direct visits (site-wide)" value={csN((ctx.direct || {}).direct)} change={(ctx.direct || {}).direct_pct ?? undefined} periodLabel="vs prior 4 wks" sub="visitors" />
+        </div>
+        <DataTable compact
+          headers={["Area", "Visits", "Change", "Google clicks", "Change", "AI visitors", "Demo/sales req.", "Sign-up clicks"]}
+          rows={(ctx.areas || []).map(a => [a.label, csN(a.visits), <SaPct p={a.visits_pct} />, csN(a.gsc_clicks), <SaPct p={a.gsc_clicks_pct} />, csN(a.ai), csN(a.sales_conv), csN(a.signup_clicks)])} />
+        <CsNote>
+          Landing, demo &amp; campaign pages = everything outside the named areas: /demo, /contact, /get-started, paid landing pages (/a/…), event promos like /reinvent-giveaway, /roles and /industry pages.
+        </CsNote>
+      </Section>
+    </div>
+  );
+}
+
 const PRIMARY_TABS = [
   // id stays `traffic_channels` — it is referenced by the tab body and any
   // bookmarked ?tab= link; only the label changed.
@@ -1625,6 +1816,7 @@ const PRIMARY_TABS = [
   { id: "seo_scorecard", label: "🏆 SEO Scorecard" },
   { id: "kpi", label: "🎯 KPIs" },
   { id: "summary", label: "📊 Summary" },
+  { id: "summary_draft", label: "📝 Summary (draft)" },
   { id: "gb_youtube", label: "🎬 GrowthBook YouTube" },
 ];
 const MORE_TABS = [
@@ -2070,6 +2262,15 @@ export default function CompyDashboard() {
 
         {/* ── STRATEGY (🧭 ACP decision layer) ── */}
         {/* ── KPIs ── */}
+        {tab === "summary_draft" && (
+          d.content_summary
+            ? <ContentSummaryPanel cs={d.content_summary} />
+            : <Section title="Summary (draft)">
+                <div style={{ fontSize: 13, color: C.muted, fontStyle: "italic", textAlign: "left" }}>
+                  No content summary for this week.
+                </div>
+              </Section>
+        )}
         {tab === "search_alignment" && (
           d.search_alignment
             ? <SearchAlignmentPanel sa={d.search_alignment} />
