@@ -1778,14 +1778,24 @@ function ContentSummaryPanel({ cs }) {
           </div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, marginBottom: 6 }}>New pages published, last 4 weeks</div>
-            <DataTable compact headers={["Site", "Pages", "Prior 4 wks"]}
-              rows={[[<b>GrowthBook</b>, <b>{csN(pub.ours)}</b>, csN(pub.ours_prior)],
-                     ...(pub.competitors || []).map(r => [r.competitor, csN(r.pages), csN(r.prior)])]} />
+            <DataTable compact headers={["Site", "Articles", "Articles, prior 4 wks", "Product pages", "Other pages", "Left out"]}
+              rows={[pub.ours, ...(pub.competitors || [])].filter(Boolean).map(r => {
+                const ours = r === pub.ours;
+                const name = ours ? <b>GrowthBook</b> : r.competitor;
+                return [name, ours ? <b>{csN(r.articles)}</b> : csN(r.articles), csN(r.articles_prior),
+                        csN(r.product), csN(r.other), r.excluded ? csN(r.excluded) : "–"];
+              })} />
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 6 }}>
+              Each new URL counts once, in the 4 weeks its site first listed it, and only if it is still in that site's sitemap.
+              Articles are blog, Insights-style, learning and comparison pages. Product pages are product, feature and release-note pages.
+              Other pages are resources, case studies, webinars and the like. Left out: pages since removed, author bios, tag and
+              category pages, puzzle pages, translated copies and test copies.
+            </div>
           </div>
         </div>
         <CsNote>
           Share of voice and mention rate come from Athena's tracked prompts (Google AI Overviews, ChatGPT, Perplexity, Claude). Keyword rankings are
-          DataForSEO's 2,000 tracked keywords. Published pages are new URLs in each site's sitemap. Competitor traffic estimates (ETV) are left out:
+          DataForSEO's 2,000 tracked keywords. Published pages are new URLs in each site's sitemap, cleaned as described under the table. Competitor traffic estimates (ETV) are left out:
           they swing too much week to week to show share (Statsig's halved in four weeks).
         </CsNote>
       </Section>
