@@ -2516,6 +2516,7 @@ export default function CompyDashboard() {
             "growthbook.io|blog": "#A77BE3", "growthbook.io|compare": "#1FBFC4",
             "growthbook.io|events": "#D9739B", "growthbook.io|podcast": "#5B8DEF",
             "growthbook.io|company": "#6B8E6B", "growthbook.io|unknown": "#B0B7BF",
+            "growthbook.io|conversion_pages": "#C0392B", "growthbook.io|campaign": "#E0B43A",
             "growthbook.io|other": "#8E9BAA", "docs.growthbook.io|total": "#2E9E83",
           };
           const series = tc.series[tcSection] || {};
@@ -2851,6 +2852,7 @@ export default function CompyDashboard() {
             "growthbook.io|compare": "#1FBFC4",
             "growthbook.io|events": "#D9739B", "growthbook.io|podcast": "#5B8DEF",
             "growthbook.io|company": "#6B8E6B", "growthbook.io|unknown": "#B0B7BF",
+            "growthbook.io|conversion_pages": "#C0392B", "growthbook.io|campaign": "#E0B43A",
             "growthbook.io|other": "#8E9BAA", "docs.growthbook.io|total": "#2E9E83",
           };
           const CV_COLORS = {
