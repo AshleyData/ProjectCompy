@@ -110,6 +110,7 @@
     "note": "All sources (not organic-only)",
     "window_start": "2026-12-06",
     "window_end": "2026-12-12",
+    "aligned": false,
     "source": "Hex / mongo_views.organizations members[1].dateCreated (org founder)",
     "trend": [
       {
@@ -37414,7 +37415,41 @@
         "has_data": true
       }
     ],
-    "run_date": "2026-12-12"
+    "run_date": "2026-12-12",
+    "report_week": {
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "prior_start": "2026-11-23",
+      "prior_end": "2026-11-29",
+      "metrics": {
+        "demo_requests": {
+          "current": 26.0,
+          "prior": 5.0,
+          "wow_pct": 420.0,
+          "label": "Demo requests",
+          "unit": "count",
+          "has_data": true
+        },
+        "pipeline_created": {
+          "current": 371375.0,
+          "prior": 300000.0,
+          "wow_pct": 23.8,
+          "count_current": 7,
+          "count_prior": 5,
+          "label": "Pipeline created",
+          "unit": "usd",
+          "has_data": true
+        },
+        "mqls": {
+          "current": 0.0,
+          "prior": 0.0,
+          "wow_pct": null,
+          "label": "MQLs",
+          "unit": "count",
+          "has_data": false
+        }
+      }
+    }
   },
   "traffic_channels": {
     "channels": [
@@ -57142,6 +57177,1646 @@
     },
     "updated_at": "2026-12-12T14:20:38+00:00"
   },
+  "search_alignment": {
+    "report_week": {
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    },
+    "sites": [
+      "all",
+      "growthbook.io",
+      "docs.growthbook.io"
+    ],
+    "series": {
+      "all": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-09-20",
+          "channels": {
+            "Direct": 4465,
+            "Organic Search": 3242,
+            "Referral": 967,
+            "Paid Search": 265,
+            "Organic Social": 145,
+            "AI Assistants": 92,
+            "Paid Social": 59,
+            "Email": 14,
+            "Organic Video": 5,
+            "Organic Shopping": 3
+          },
+          "gsc_clicks": 3708,
+          "pl_google_organic": 3091,
+          "pl_organic_search": 3242,
+          "pl_total": 9257,
+          "capture_pct": 83.4
+        },
+        {
+          "week_start": "2026-09-21",
+          "week_end": "2026-09-27",
+          "channels": {
+            "Direct": 4860,
+            "Organic Search": 3400,
+            "Referral": 952,
+            "Email": 240,
+            "Paid Search": 188,
+            "Organic Social": 143,
+            "AI Assistants": 108,
+            "Paid Social": 16,
+            "Organic Video": 2,
+            "Organic Shopping": 1
+          },
+          "gsc_clicks": 3860,
+          "pl_google_organic": 3231,
+          "pl_organic_search": 3400,
+          "pl_total": 9910,
+          "capture_pct": 83.7
+        },
+        {
+          "week_start": "2026-09-28",
+          "week_end": "2026-10-04",
+          "channels": {
+            "Direct": 4829,
+            "Organic Search": 3249,
+            "Referral": 1027,
+            "Paid Search": 246,
+            "AI Assistants": 94,
+            "Email": 74,
+            "Organic Social": 125,
+            "Paid Social": 20,
+            "Organic Video": 3
+          },
+          "gsc_clicks": 3632,
+          "pl_google_organic": 3091,
+          "pl_organic_search": 3249,
+          "pl_total": 9667,
+          "capture_pct": 85.1
+        },
+        {
+          "week_start": "2026-10-05",
+          "week_end": "2026-10-11",
+          "channels": {
+            "Direct": 4610,
+            "Organic Search": 3133,
+            "Referral": 895,
+            "Paid Search": 504,
+            "Organic Social": 117,
+            "AI Assistants": 53,
+            "Paid Social": 34,
+            "Email": 31,
+            "Organic Video": 4
+          },
+          "gsc_clicks": 3394,
+          "pl_google_organic": 2929,
+          "pl_organic_search": 3133,
+          "pl_total": 9381,
+          "capture_pct": 86.3
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-10-18",
+          "channels": {
+            "Direct": 4747,
+            "Organic Search": 3125,
+            "Referral": 1204,
+            "Paid Search": 453,
+            "Organic Social": 105,
+            "AI Assistants": 53,
+            "Paid Social": 24,
+            "Email": 11,
+            "Organic Video": 4
+          },
+          "gsc_clicks": 3446,
+          "pl_google_organic": 2989,
+          "pl_organic_search": 3125,
+          "pl_total": 9726,
+          "capture_pct": 86.7
+        },
+        {
+          "week_start": "2026-10-19",
+          "week_end": "2026-10-25",
+          "channels": {
+            "Direct": 4908,
+            "Organic Search": 3108,
+            "Referral": 1405,
+            "Paid Search": 528,
+            "AI Assistants": 90,
+            "Organic Social": 96,
+            "Paid Social": 25,
+            "Email": 26,
+            "Organic Video": 5
+          },
+          "gsc_clicks": 3542,
+          "pl_google_organic": 2979,
+          "pl_organic_search": 3108,
+          "pl_total": 10191,
+          "capture_pct": 84.1
+        },
+        {
+          "week_start": "2026-10-26",
+          "week_end": "2026-11-01",
+          "channels": {
+            "Direct": 4842,
+            "Organic Search": 3126,
+            "Referral": 1200,
+            "Paid Search": 450,
+            "AI Assistants": 86,
+            "Organic Social": 136,
+            "Paid Social": 21,
+            "Email": 31,
+            "Organic Video": 7
+          },
+          "gsc_clicks": 3468,
+          "pl_google_organic": 2965,
+          "pl_organic_search": 3126,
+          "pl_total": 9899,
+          "capture_pct": 85.5
+        },
+        {
+          "week_start": "2026-11-02",
+          "week_end": "2026-11-08",
+          "channels": {
+            "Direct": 4745,
+            "Organic Search": 3310,
+            "Referral": 1181,
+            "Paid Search": 452,
+            "Email": 189,
+            "Organic Social": 161,
+            "AI Assistants": 97,
+            "Paid Social": 28,
+            "Organic Video": 11
+          },
+          "gsc_clicks": 3644,
+          "pl_google_organic": 3144,
+          "pl_organic_search": 3310,
+          "pl_total": 10174,
+          "capture_pct": 86.3
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-11-15",
+          "channels": {
+            "Direct": 4776,
+            "Organic Search": 3262,
+            "Referral": 1256,
+            "Paid Search": 408,
+            "AI Assistants": 104,
+            "Organic Social": 114,
+            "Email": 70,
+            "Paid Social": 27,
+            "Organic Video": 5
+          },
+          "gsc_clicks": 3566,
+          "pl_google_organic": 3089,
+          "pl_organic_search": 3262,
+          "pl_total": 10022,
+          "capture_pct": 86.6
+        },
+        {
+          "week_start": "2026-11-16",
+          "week_end": "2026-11-22",
+          "channels": {
+            "Direct": 5273,
+            "Organic Search": 3540,
+            "Referral": 1137,
+            "Paid Search": 463,
+            "Organic Social": 152,
+            "AI Assistants": 96,
+            "Paid Social": 31,
+            "Email": 40,
+            "Organic Video": 4
+          },
+          "gsc_clicks": 3789,
+          "pl_google_organic": 3376,
+          "pl_organic_search": 3540,
+          "pl_total": 10736,
+          "capture_pct": 89.1
+        },
+        {
+          "week_start": "2026-11-23",
+          "week_end": "2026-11-29",
+          "channels": {
+            "Direct": 4885,
+            "Organic Search": 3255,
+            "Referral": 933,
+            "Paid Search": 376,
+            "Organic Social": 133,
+            "AI Assistants": 84,
+            "Email": 78,
+            "Paid Social": 19,
+            "Organic Video": 5
+          },
+          "gsc_clicks": 3430,
+          "pl_google_organic": 3112,
+          "pl_organic_search": 3255,
+          "pl_total": 9768,
+          "capture_pct": 90.7
+        },
+        {
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "channels": {
+            "Direct": 5427,
+            "Organic Search": 3248,
+            "Referral": 958,
+            "Paid Search": 483,
+            "Organic Social": 169,
+            "AI Assistants": 97,
+            "Email": 79,
+            "Paid Social": 20,
+            "Organic Video": 5,
+            "Paid Other": 4
+          },
+          "gsc_clicks": 3539,
+          "pl_google_organic": 3064,
+          "pl_organic_search": 3248,
+          "pl_total": 10490,
+          "capture_pct": 86.6
+        }
+      ],
+      "growthbook.io": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-09-20",
+          "gsc_clicks": 2795,
+          "pl_google_organic": 2387,
+          "pl_organic_search": 2503,
+          "pl_total": 7105,
+          "channels": {
+            "Direct": 3482,
+            "Organic Search": 2503,
+            "Referral": 617,
+            "Paid Search": 265,
+            "Organic Social": 89,
+            "AI Assistants": 70,
+            "Paid Social": 59,
+            "Email": 13,
+            "Organic Video": 4,
+            "Organic Shopping": 3
+          },
+          "capture_pct": 85.4
+        },
+        {
+          "week_start": "2026-09-21",
+          "week_end": "2026-09-27",
+          "gsc_clicks": 2830,
+          "pl_google_organic": 2424,
+          "pl_organic_search": 2557,
+          "pl_total": 7608,
+          "channels": {
+            "Direct": 3823,
+            "Organic Search": 2557,
+            "Referral": 598,
+            "Email": 240,
+            "Paid Search": 187,
+            "Organic Social": 92,
+            "AI Assistants": 93,
+            "Paid Social": 16,
+            "Organic Video": 1,
+            "Organic Shopping": 1
+          },
+          "capture_pct": 85.7
+        },
+        {
+          "week_start": "2026-09-28",
+          "week_end": "2026-10-04",
+          "gsc_clicks": 2694,
+          "pl_google_organic": 2339,
+          "pl_organic_search": 2467,
+          "pl_total": 7575,
+          "channels": {
+            "Direct": 3945,
+            "Organic Search": 2467,
+            "Referral": 683,
+            "Paid Search": 246,
+            "AI Assistants": 78,
+            "Email": 74,
+            "Organic Social": 59,
+            "Paid Social": 20,
+            "Organic Video": 3
+          },
+          "capture_pct": 86.8
+        },
+        {
+          "week_start": "2026-10-05",
+          "week_end": "2026-10-11",
+          "gsc_clicks": 2508,
+          "pl_google_organic": 2254,
+          "pl_organic_search": 2418,
+          "pl_total": 7345,
+          "channels": {
+            "Direct": 3655,
+            "Organic Search": 2418,
+            "Referral": 592,
+            "Paid Search": 503,
+            "Organic Social": 66,
+            "AI Assistants": 42,
+            "Paid Social": 34,
+            "Email": 31,
+            "Organic Video": 4
+          },
+          "capture_pct": 89.9
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-10-18",
+          "gsc_clicks": 2593,
+          "pl_google_organic": 2306,
+          "pl_organic_search": 2416,
+          "pl_total": 7562,
+          "channels": {
+            "Direct": 3682,
+            "Organic Search": 2416,
+            "Referral": 887,
+            "Paid Search": 452,
+            "Organic Social": 55,
+            "AI Assistants": 34,
+            "Paid Social": 24,
+            "Email": 9,
+            "Organic Video": 3
+          },
+          "capture_pct": 88.9
+        },
+        {
+          "week_start": "2026-10-19",
+          "week_end": "2026-10-25",
+          "gsc_clicks": 2698,
+          "pl_google_organic": 2324,
+          "pl_organic_search": 2425,
+          "pl_total": 8100,
+          "channels": {
+            "Direct": 3917,
+            "Organic Search": 2425,
+            "Referral": 1060,
+            "Paid Search": 528,
+            "AI Assistants": 70,
+            "Organic Social": 52,
+            "Paid Social": 25,
+            "Email": 19,
+            "Organic Video": 4
+          },
+          "capture_pct": 86.1
+        },
+        {
+          "week_start": "2026-10-26",
+          "week_end": "2026-11-01",
+          "gsc_clicks": 2669,
+          "pl_google_organic": 2290,
+          "pl_organic_search": 2423,
+          "pl_total": 7800,
+          "channels": {
+            "Direct": 3861,
+            "Organic Search": 2423,
+            "Referral": 880,
+            "Paid Search": 448,
+            "AI Assistants": 69,
+            "Organic Social": 72,
+            "Paid Social": 21,
+            "Email": 21,
+            "Organic Video": 5
+          },
+          "capture_pct": 85.8
+        },
+        {
+          "week_start": "2026-11-02",
+          "week_end": "2026-11-08",
+          "gsc_clicks": 2821,
+          "pl_google_organic": 2453,
+          "pl_organic_search": 2587,
+          "pl_total": 8067,
+          "channels": {
+            "Direct": 3753,
+            "Organic Search": 2587,
+            "Referral": 868,
+            "Paid Search": 452,
+            "Email": 175,
+            "Organic Social": 108,
+            "AI Assistants": 85,
+            "Paid Social": 28,
+            "Organic Video": 11
+          },
+          "capture_pct": 87.0
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-11-15",
+          "gsc_clicks": 2791,
+          "pl_google_organic": 2440,
+          "pl_organic_search": 2576,
+          "pl_total": 7927,
+          "channels": {
+            "Direct": 3757,
+            "Organic Search": 2576,
+            "Referral": 950,
+            "Paid Search": 407,
+            "AI Assistants": 85,
+            "Organic Social": 65,
+            "Email": 55,
+            "Paid Social": 27,
+            "Organic Video": 5
+          },
+          "capture_pct": 87.4
+        },
+        {
+          "week_start": "2026-11-16",
+          "week_end": "2026-11-22",
+          "gsc_clicks": 3009,
+          "pl_google_organic": 2720,
+          "pl_organic_search": 2854,
+          "pl_total": 8454,
+          "channels": {
+            "Direct": 4077,
+            "Organic Search": 2854,
+            "Referral": 836,
+            "Paid Search": 460,
+            "Organic Social": 96,
+            "AI Assistants": 75,
+            "Paid Social": 31,
+            "Email": 21,
+            "Organic Video": 4
+          },
+          "capture_pct": 90.4
+        },
+        {
+          "week_start": "2026-11-23",
+          "week_end": "2026-11-29",
+          "gsc_clicks": 2806,
+          "pl_google_organic": 2595,
+          "pl_organic_search": 2710,
+          "pl_total": 7929,
+          "channels": {
+            "Direct": 3963,
+            "Organic Search": 2710,
+            "Referral": 669,
+            "Paid Search": 376,
+            "Organic Social": 97,
+            "AI Assistants": 62,
+            "Email": 30,
+            "Paid Social": 19,
+            "Organic Video": 3
+          },
+          "capture_pct": 92.5
+        },
+        {
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "gsc_clicks": 2813,
+          "pl_google_organic": 2493,
+          "pl_organic_search": 2651,
+          "pl_total": 8594,
+          "channels": {
+            "Direct": 4456,
+            "Organic Search": 2651,
+            "Referral": 722,
+            "Paid Search": 482,
+            "Organic Social": 128,
+            "AI Assistants": 77,
+            "Email": 49,
+            "Paid Social": 20,
+            "Organic Video": 5,
+            "Paid Other": 4
+          },
+          "capture_pct": 88.6
+        }
+      ],
+      "docs.growthbook.io": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-09-20",
+          "gsc_clicks": 913,
+          "pl_google_organic": 704,
+          "pl_organic_search": 739,
+          "pl_total": 2152,
+          "channels": {
+            "Direct": 983,
+            "Organic Search": 739,
+            "Referral": 350,
+            "Organic Social": 56,
+            "AI Assistants": 22,
+            "Email": 1,
+            "Organic Video": 1
+          },
+          "capture_pct": 77.1
+        },
+        {
+          "week_start": "2026-09-21",
+          "week_end": "2026-09-27",
+          "gsc_clicks": 1030,
+          "pl_google_organic": 807,
+          "pl_organic_search": 843,
+          "pl_total": 2302,
+          "channels": {
+            "Direct": 1037,
+            "Organic Search": 843,
+            "Referral": 354,
+            "Organic Social": 51,
+            "AI Assistants": 15,
+            "Organic Video": 1,
+            "Paid Search": 1
+          },
+          "capture_pct": 78.3
+        },
+        {
+          "week_start": "2026-09-28",
+          "week_end": "2026-10-04",
+          "gsc_clicks": 938,
+          "pl_google_organic": 752,
+          "pl_organic_search": 782,
+          "pl_total": 2092,
+          "channels": {
+            "Direct": 884,
+            "Organic Search": 782,
+            "Referral": 344,
+            "Organic Social": 66,
+            "AI Assistants": 16
+          },
+          "capture_pct": 80.2
+        },
+        {
+          "week_start": "2026-10-05",
+          "week_end": "2026-10-11",
+          "gsc_clicks": 886,
+          "pl_google_organic": 675,
+          "pl_organic_search": 715,
+          "pl_total": 2036,
+          "channels": {
+            "Direct": 955,
+            "Organic Search": 715,
+            "Referral": 303,
+            "Organic Social": 51,
+            "AI Assistants": 11,
+            "Paid Search": 1
+          },
+          "capture_pct": 76.2
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-10-18",
+          "gsc_clicks": 853,
+          "pl_google_organic": 683,
+          "pl_organic_search": 709,
+          "pl_total": 2164,
+          "channels": {
+            "Direct": 1065,
+            "Organic Search": 709,
+            "Referral": 317,
+            "Organic Social": 50,
+            "AI Assistants": 19,
+            "Email": 2,
+            "Paid Search": 1,
+            "Organic Video": 1
+          },
+          "capture_pct": 80.1
+        },
+        {
+          "week_start": "2026-10-19",
+          "week_end": "2026-10-25",
+          "gsc_clicks": 844,
+          "pl_google_organic": 655,
+          "pl_organic_search": 683,
+          "pl_total": 2091,
+          "channels": {
+            "Direct": 991,
+            "Organic Search": 683,
+            "Referral": 345,
+            "Organic Social": 44,
+            "AI Assistants": 20,
+            "Email": 7,
+            "Organic Video": 1
+          },
+          "capture_pct": 77.6
+        },
+        {
+          "week_start": "2026-10-26",
+          "week_end": "2026-11-01",
+          "gsc_clicks": 799,
+          "pl_google_organic": 675,
+          "pl_organic_search": 703,
+          "pl_total": 2099,
+          "channels": {
+            "Direct": 981,
+            "Organic Search": 703,
+            "Referral": 320,
+            "Organic Social": 64,
+            "AI Assistants": 17,
+            "Email": 10,
+            "Organic Video": 2,
+            "Paid Search": 2
+          },
+          "capture_pct": 84.5
+        },
+        {
+          "week_start": "2026-11-02",
+          "week_end": "2026-11-08",
+          "gsc_clicks": 823,
+          "pl_google_organic": 691,
+          "pl_organic_search": 723,
+          "pl_total": 2107,
+          "channels": {
+            "Direct": 992,
+            "Organic Search": 723,
+            "Referral": 313,
+            "Organic Social": 53,
+            "Email": 14,
+            "AI Assistants": 12
+          },
+          "capture_pct": 84.0
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-11-15",
+          "gsc_clicks": 775,
+          "pl_google_organic": 649,
+          "pl_organic_search": 686,
+          "pl_total": 2095,
+          "channels": {
+            "Direct": 1019,
+            "Organic Search": 686,
+            "Referral": 306,
+            "Organic Social": 49,
+            "AI Assistants": 19,
+            "Email": 15,
+            "Paid Search": 1
+          },
+          "capture_pct": 83.7
+        },
+        {
+          "week_start": "2026-11-16",
+          "week_end": "2026-11-22",
+          "gsc_clicks": 780,
+          "pl_google_organic": 656,
+          "pl_organic_search": 686,
+          "pl_total": 2282,
+          "channels": {
+            "Direct": 1196,
+            "Organic Search": 686,
+            "Referral": 301,
+            "Organic Social": 56,
+            "AI Assistants": 21,
+            "Email": 19,
+            "Paid Search": 3
+          },
+          "capture_pct": 84.1
+        },
+        {
+          "week_start": "2026-11-23",
+          "week_end": "2026-11-29",
+          "gsc_clicks": 624,
+          "pl_google_organic": 517,
+          "pl_organic_search": 545,
+          "pl_total": 1839,
+          "channels": {
+            "Direct": 922,
+            "Organic Search": 545,
+            "Referral": 264,
+            "Email": 48,
+            "Organic Social": 36,
+            "AI Assistants": 22,
+            "Organic Video": 2
+          },
+          "capture_pct": 82.9
+        },
+        {
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "gsc_clicks": 726,
+          "pl_google_organic": 571,
+          "pl_organic_search": 597,
+          "pl_total": 1896,
+          "channels": {
+            "Direct": 971,
+            "Organic Search": 597,
+            "Referral": 236,
+            "Organic Social": 41,
+            "Email": 30,
+            "AI Assistants": 20,
+            "Paid Search": 1
+          },
+          "capture_pct": 78.7
+        }
+      ]
+    },
+    "latest": {
+      "all": {
+        "week_start": "2026-11-30",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 3539,
+          "pl_google_organic": 3064,
+          "pl_organic_search": 3248,
+          "pl_total": 10490
+        },
+        "prior": {
+          "gsc_clicks": 3430,
+          "pl_google_organic": 3112,
+          "pl_organic_search": 3255,
+          "pl_total": 9768
+        },
+        "wow_pct": {
+          "gsc_clicks": 3.2,
+          "pl_google_organic": -1.5,
+          "pl_organic_search": -0.2,
+          "pl_total": 7.4
+        },
+        "capture_pct": 86.6,
+        "capture_baseline_pct": 86.4,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Direct",
+            "current": 5427,
+            "prior": 4885,
+            "delta": 542
+          },
+          {
+            "channel": "Paid Search",
+            "current": 483,
+            "prior": 376,
+            "delta": 107
+          },
+          {
+            "channel": "Organic Social",
+            "current": 169,
+            "prior": 133,
+            "delta": 36
+          },
+          {
+            "channel": "Referral",
+            "current": 958,
+            "prior": 933,
+            "delta": 25
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 97,
+            "prior": 84,
+            "delta": 13
+          },
+          {
+            "channel": "Organic Search",
+            "current": 3248,
+            "prior": 3255,
+            "delta": -7
+          },
+          {
+            "channel": "Paid Other",
+            "current": 4,
+            "prior": 0,
+            "delta": 4
+          },
+          {
+            "channel": "Email",
+            "current": 79,
+            "prior": 78,
+            "delta": 1
+          },
+          {
+            "channel": "Paid Social",
+            "current": 20,
+            "prior": 19,
+            "delta": 1
+          },
+          {
+            "channel": "Organic Video",
+            "current": 5,
+            "prior": 5,
+            "delta": 0
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks +3.2%, Plausible Google organic visits -1.5%.",
+          "106 GSC clicks went to subdomains Plausible does not measure (app, linen, status); they are left out of the comparison."
+        ],
+        "verdict": "agree"
+      },
+      "growthbook.io": {
+        "week_start": "2026-11-30",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 2813,
+          "pl_google_organic": 2493,
+          "pl_organic_search": 2651,
+          "pl_total": 8594
+        },
+        "prior": {
+          "gsc_clicks": 2806,
+          "pl_google_organic": 2595,
+          "pl_organic_search": 2710,
+          "pl_total": 7929
+        },
+        "wow_pct": {
+          "gsc_clicks": 0.2,
+          "pl_google_organic": -3.9,
+          "pl_organic_search": -2.2,
+          "pl_total": 8.4
+        },
+        "capture_pct": 88.6,
+        "capture_baseline_pct": 88.2,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Direct",
+            "current": 4456,
+            "prior": 3963,
+            "delta": 493
+          },
+          {
+            "channel": "Paid Search",
+            "current": 482,
+            "prior": 376,
+            "delta": 106
+          },
+          {
+            "channel": "Organic Search",
+            "current": 2651,
+            "prior": 2710,
+            "delta": -59
+          },
+          {
+            "channel": "Referral",
+            "current": 722,
+            "prior": 669,
+            "delta": 53
+          },
+          {
+            "channel": "Organic Social",
+            "current": 128,
+            "prior": 97,
+            "delta": 31
+          },
+          {
+            "channel": "Email",
+            "current": 49,
+            "prior": 30,
+            "delta": 19
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 77,
+            "prior": 62,
+            "delta": 15
+          },
+          {
+            "channel": "Paid Other",
+            "current": 4,
+            "prior": 0,
+            "delta": 4
+          },
+          {
+            "channel": "Organic Video",
+            "current": 5,
+            "prior": 3,
+            "delta": 2
+          },
+          {
+            "channel": "Paid Social",
+            "current": 20,
+            "prior": 19,
+            "delta": 1
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks +0.2%, Plausible Google organic visits -3.9%.",
+          "Plausible's all-traffic total rose 8.4% while GSC was flat. The difference is other channels: Direct +493, Paid Search +106, Referral +53 visits."
+        ],
+        "verdict": "agree"
+      },
+      "docs.growthbook.io": {
+        "week_start": "2026-11-30",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 726,
+          "pl_google_organic": 571,
+          "pl_organic_search": 597,
+          "pl_total": 1896
+        },
+        "prior": {
+          "gsc_clicks": 624,
+          "pl_google_organic": 517,
+          "pl_organic_search": 545,
+          "pl_total": 1839
+        },
+        "wow_pct": {
+          "gsc_clicks": 16.3,
+          "pl_google_organic": 10.4,
+          "pl_organic_search": 9.5,
+          "pl_total": 3.1
+        },
+        "capture_pct": 78.7,
+        "capture_baseline_pct": 83.3,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Organic Search",
+            "current": 597,
+            "prior": 545,
+            "delta": 52
+          },
+          {
+            "channel": "Direct",
+            "current": 971,
+            "prior": 922,
+            "delta": 49
+          },
+          {
+            "channel": "Referral",
+            "current": 236,
+            "prior": 264,
+            "delta": -28
+          },
+          {
+            "channel": "Email",
+            "current": 30,
+            "prior": 48,
+            "delta": -18
+          },
+          {
+            "channel": "Organic Social",
+            "current": 41,
+            "prior": 36,
+            "delta": 5
+          },
+          {
+            "channel": "Organic Video",
+            "current": 0,
+            "prior": 2,
+            "delta": -2
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 20,
+            "prior": 22,
+            "delta": -2
+          },
+          {
+            "channel": "Paid Search",
+            "current": 1,
+            "prior": 0,
+            "delta": 1
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks +16.3%, Plausible Google organic visits +10.4%."
+        ],
+        "verdict": "agree"
+      }
+    },
+    "gsc_property_clicks": [
+      {
+        "week_start": "2026-09-14",
+        "clicks": 3641
+      },
+      {
+        "week_start": "2026-09-21",
+        "clicks": 3787
+      },
+      {
+        "week_start": "2026-09-28",
+        "clicks": 3565
+      },
+      {
+        "week_start": "2026-10-05",
+        "clicks": 3331
+      },
+      {
+        "week_start": "2026-10-12",
+        "clicks": 3417
+      },
+      {
+        "week_start": "2026-10-19",
+        "clicks": 3483
+      },
+      {
+        "week_start": "2026-10-26",
+        "clicks": 3455
+      },
+      {
+        "week_start": "2026-11-02",
+        "clicks": 3624
+      },
+      {
+        "week_start": "2026-11-09",
+        "clicks": 3505
+      },
+      {
+        "week_start": "2026-11-16",
+        "clicks": 3779
+      },
+      {
+        "week_start": "2026-11-23",
+        "clicks": 3432
+      },
+      {
+        "week_start": "2026-11-30",
+        "clicks": 3543
+      }
+    ],
+    "untracked": [
+      {
+        "week_start": "2026-09-14",
+        "clicks": 75,
+        "hosts": {
+          "app.growthbook.io": 30,
+          "status.growthbook.io": 11,
+          "linen.growthbook.io": 25,
+          "shop.growthbook.io": 5,
+          "status2.growthbook.io": 2,
+          "trust.growthbook.io": 2
+        }
+      },
+      {
+        "week_start": "2026-09-21",
+        "clicks": 91,
+        "hosts": {
+          "app.growthbook.io": 48,
+          "status.growthbook.io": 7,
+          "linen.growthbook.io": 29,
+          "shop.growthbook.io": 4,
+          "slack.growthbook.io": 2,
+          "trust.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-09-28",
+        "clicks": 78,
+        "hosts": {
+          "app.growthbook.io": 38,
+          "status.growthbook.io": 14,
+          "linen.growthbook.io": 21,
+          "shop.growthbook.io": 4,
+          "trust.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-10-05",
+        "clicks": 64,
+        "hosts": {
+          "app.growthbook.io": 21,
+          "status.growthbook.io": 12,
+          "shop.growthbook.io": 5,
+          "linen.growthbook.io": 25,
+          "trust.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-10-12",
+        "clicks": 80,
+        "hosts": {
+          "app.growthbook.io": 41,
+          "status.growthbook.io": 15,
+          "shop.growthbook.io": 3,
+          "linen.growthbook.io": 20,
+          "trust.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-10-19",
+        "clicks": 78,
+        "hosts": {
+          "app.growthbook.io": 36,
+          "status.growthbook.io": 16,
+          "linen.growthbook.io": 23,
+          "trust.growthbook.io": 2,
+          "shop.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-10-26",
+        "clicks": 100,
+        "hosts": {
+          "app.growthbook.io": 48,
+          "status.growthbook.io": 12,
+          "linen.growthbook.io": 33,
+          "shop.growthbook.io": 4,
+          "trust.growthbook.io": 3
+        }
+      },
+      {
+        "week_start": "2026-11-02",
+        "clicks": 88,
+        "hosts": {
+          "app.growthbook.io": 39,
+          "status.growthbook.io": 12,
+          "linen.growthbook.io": 32,
+          "shop.growthbook.io": 2,
+          "slack.growthbook.io": 1,
+          "status2.growthbook.io": 1,
+          "trust.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-11-09",
+        "clicks": 91,
+        "hosts": {
+          "app.growthbook.io": 44,
+          "status.growthbook.io": 14,
+          "linen.growthbook.io": 31,
+          "slack.growthbook.io": 2
+        }
+      },
+      {
+        "week_start": "2026-11-16",
+        "clicks": 94,
+        "hosts": {
+          "app.growthbook.io": 53,
+          "status.growthbook.io": 13,
+          "trust.growthbook.io": 4,
+          "linen.growthbook.io": 19,
+          "shop.growthbook.io": 4,
+          "status2.growthbook.io": 1
+        }
+      },
+      {
+        "week_start": "2026-11-23",
+        "clicks": 84,
+        "hosts": {
+          "app.growthbook.io": 47,
+          "status.growthbook.io": 13,
+          "shop.growthbook.io": 5,
+          "trust.growthbook.io": 2,
+          "linen.growthbook.io": 17
+        }
+      },
+      {
+        "week_start": "2026-11-30",
+        "clicks": 106,
+        "hosts": {
+          "app.growthbook.io": 54,
+          "status.growthbook.io": 19,
+          "trust.growthbook.io": 2,
+          "linen.growthbook.io": 29,
+          "shop.growthbook.io": 1,
+          "status2.growthbook.io": 1
+        }
+      }
+    ],
+    "series_4w": {
+      "all": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-10-11",
+          "weeks": 4,
+          "channels": {
+            "Direct": 18764,
+            "Organic Search": 13024,
+            "Referral": 3841,
+            "Paid Search": 1203,
+            "Organic Social": 530,
+            "AI Assistants": 347,
+            "Paid Social": 129,
+            "Email": 359,
+            "Organic Video": 14,
+            "Organic Shopping": 4
+          },
+          "gsc_clicks": 14594,
+          "pl_google_organic": 12342,
+          "pl_organic_search": 13024,
+          "pl_total": 38215,
+          "capture_pct": 84.6
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-11-08",
+          "weeks": 4,
+          "channels": {
+            "Direct": 19242,
+            "Organic Search": 12669,
+            "Referral": 4990,
+            "Paid Search": 1883,
+            "Organic Social": 498,
+            "AI Assistants": 326,
+            "Paid Social": 98,
+            "Email": 257,
+            "Organic Video": 27
+          },
+          "gsc_clicks": 14100,
+          "pl_google_organic": 12077,
+          "pl_organic_search": 12669,
+          "pl_total": 39990,
+          "capture_pct": 85.7
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-12-06",
+          "weeks": 4,
+          "channels": {
+            "Direct": 20361,
+            "Organic Search": 13305,
+            "Referral": 4284,
+            "Paid Search": 1730,
+            "AI Assistants": 381,
+            "Organic Social": 568,
+            "Email": 267,
+            "Paid Social": 97,
+            "Organic Video": 19,
+            "Paid Other": 4
+          },
+          "gsc_clicks": 14324,
+          "pl_google_organic": 12641,
+          "pl_organic_search": 13305,
+          "pl_total": 41016,
+          "capture_pct": 88.3
+        }
+      ],
+      "growthbook.io": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-10-11",
+          "weeks": 4,
+          "channels": {
+            "Direct": 14905,
+            "Organic Search": 9945,
+            "Referral": 2490,
+            "Paid Search": 1201,
+            "Organic Social": 306,
+            "AI Assistants": 283,
+            "Paid Social": 129,
+            "Email": 358,
+            "Organic Video": 12,
+            "Organic Shopping": 4
+          },
+          "gsc_clicks": 10827,
+          "pl_google_organic": 9404,
+          "pl_organic_search": 9945,
+          "pl_total": 29633,
+          "capture_pct": 86.9
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-11-08",
+          "weeks": 4,
+          "channels": {
+            "Direct": 15213,
+            "Organic Search": 9851,
+            "Referral": 3695,
+            "Paid Search": 1880,
+            "Organic Social": 287,
+            "AI Assistants": 258,
+            "Paid Social": 98,
+            "Email": 224,
+            "Organic Video": 23
+          },
+          "gsc_clicks": 10781,
+          "pl_google_organic": 9373,
+          "pl_organic_search": 9851,
+          "pl_total": 31529,
+          "capture_pct": 86.9
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-12-06",
+          "weeks": 4,
+          "channels": {
+            "Direct": 16253,
+            "Organic Search": 10791,
+            "Referral": 3177,
+            "Paid Search": 1725,
+            "AI Assistants": 299,
+            "Organic Social": 386,
+            "Email": 155,
+            "Paid Social": 97,
+            "Organic Video": 17,
+            "Paid Other": 4
+          },
+          "gsc_clicks": 11419,
+          "pl_google_organic": 10248,
+          "pl_organic_search": 10791,
+          "pl_total": 32904,
+          "capture_pct": 89.7
+        }
+      ],
+      "docs.growthbook.io": [
+        {
+          "week_start": "2026-09-14",
+          "week_end": "2026-10-11",
+          "weeks": 4,
+          "channels": {
+            "Direct": 3859,
+            "Organic Search": 3079,
+            "Referral": 1351,
+            "Organic Social": 224,
+            "AI Assistants": 64,
+            "Email": 1,
+            "Organic Video": 2,
+            "Paid Search": 2
+          },
+          "gsc_clicks": 3767,
+          "pl_google_organic": 2938,
+          "pl_organic_search": 3079,
+          "pl_total": 8582,
+          "capture_pct": 78.0
+        },
+        {
+          "week_start": "2026-10-12",
+          "week_end": "2026-11-08",
+          "weeks": 4,
+          "channels": {
+            "Direct": 4029,
+            "Organic Search": 2818,
+            "Referral": 1295,
+            "Organic Social": 211,
+            "AI Assistants": 68,
+            "Email": 33,
+            "Paid Search": 3,
+            "Organic Video": 4
+          },
+          "gsc_clicks": 3319,
+          "pl_google_organic": 2704,
+          "pl_organic_search": 2818,
+          "pl_total": 8461,
+          "capture_pct": 81.5
+        },
+        {
+          "week_start": "2026-11-09",
+          "week_end": "2026-12-06",
+          "weeks": 4,
+          "channels": {
+            "Direct": 4108,
+            "Organic Search": 2514,
+            "Referral": 1107,
+            "Organic Social": 182,
+            "AI Assistants": 82,
+            "Email": 112,
+            "Paid Search": 5,
+            "Organic Video": 2
+          },
+          "gsc_clicks": 2905,
+          "pl_google_organic": 2393,
+          "pl_organic_search": 2514,
+          "pl_total": 8112,
+          "capture_pct": 82.4
+        }
+      ]
+    },
+    "latest_4w": {
+      "all": {
+        "week_start": "2026-11-09",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 14324,
+          "pl_google_organic": 12641,
+          "pl_organic_search": 13305,
+          "pl_total": 41016
+        },
+        "prior": {
+          "gsc_clicks": 14100,
+          "pl_google_organic": 12077,
+          "pl_organic_search": 12669,
+          "pl_total": 39990
+        },
+        "wow_pct": {
+          "gsc_clicks": 1.6,
+          "pl_google_organic": 4.7,
+          "pl_organic_search": 5.0,
+          "pl_total": 2.6
+        },
+        "capture_pct": 88.3,
+        "capture_baseline_pct": null,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Direct",
+            "current": 20361,
+            "prior": 19242,
+            "delta": 1119
+          },
+          {
+            "channel": "Referral",
+            "current": 4284,
+            "prior": 4990,
+            "delta": -706
+          },
+          {
+            "channel": "Organic Search",
+            "current": 13305,
+            "prior": 12669,
+            "delta": 636
+          },
+          {
+            "channel": "Paid Search",
+            "current": 1730,
+            "prior": 1883,
+            "delta": -153
+          },
+          {
+            "channel": "Organic Social",
+            "current": 568,
+            "prior": 498,
+            "delta": 70
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 381,
+            "prior": 326,
+            "delta": 55
+          },
+          {
+            "channel": "Email",
+            "current": 267,
+            "prior": 257,
+            "delta": 10
+          },
+          {
+            "channel": "Organic Video",
+            "current": 19,
+            "prior": 27,
+            "delta": -8
+          },
+          {
+            "channel": "Paid Other",
+            "current": 4,
+            "prior": 0,
+            "delta": 4
+          },
+          {
+            "channel": "Paid Social",
+            "current": 97,
+            "prior": 98,
+            "delta": -1
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks +1.6%, Plausible Google organic visits +4.7%.",
+          "Plausible's all-traffic total rose 2.6% while GSC was flat. The difference is other channels: Direct +1,119, Organic Social +70, AI Assistants +55 visits.",
+          "375 GSC clicks went to subdomains Plausible does not measure (app, linen, status); they are left out of the comparison."
+        ],
+        "verdict": "agree"
+      },
+      "growthbook.io": {
+        "week_start": "2026-11-09",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 11419,
+          "pl_google_organic": 10248,
+          "pl_organic_search": 10791,
+          "pl_total": 32904
+        },
+        "prior": {
+          "gsc_clicks": 10781,
+          "pl_google_organic": 9373,
+          "pl_organic_search": 9851,
+          "pl_total": 31529
+        },
+        "wow_pct": {
+          "gsc_clicks": 5.9,
+          "pl_google_organic": 9.3,
+          "pl_organic_search": 9.5,
+          "pl_total": 4.4
+        },
+        "capture_pct": 89.7,
+        "capture_baseline_pct": null,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Direct",
+            "current": 16253,
+            "prior": 15213,
+            "delta": 1040
+          },
+          {
+            "channel": "Organic Search",
+            "current": 10791,
+            "prior": 9851,
+            "delta": 940
+          },
+          {
+            "channel": "Referral",
+            "current": 3177,
+            "prior": 3695,
+            "delta": -518
+          },
+          {
+            "channel": "Paid Search",
+            "current": 1725,
+            "prior": 1880,
+            "delta": -155
+          },
+          {
+            "channel": "Organic Social",
+            "current": 386,
+            "prior": 287,
+            "delta": 99
+          },
+          {
+            "channel": "Email",
+            "current": 155,
+            "prior": 224,
+            "delta": -69
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 299,
+            "prior": 258,
+            "delta": 41
+          },
+          {
+            "channel": "Organic Video",
+            "current": 17,
+            "prior": 23,
+            "delta": -6
+          },
+          {
+            "channel": "Paid Other",
+            "current": 4,
+            "prior": 0,
+            "delta": 4
+          },
+          {
+            "channel": "Paid Social",
+            "current": 97,
+            "prior": 98,
+            "delta": -1
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks +5.9%, Plausible Google organic visits +9.3%."
+        ],
+        "verdict": "agree"
+      },
+      "docs.growthbook.io": {
+        "week_start": "2026-11-09",
+        "week_end": "2026-12-06",
+        "current": {
+          "gsc_clicks": 2905,
+          "pl_google_organic": 2393,
+          "pl_organic_search": 2514,
+          "pl_total": 8112
+        },
+        "prior": {
+          "gsc_clicks": 3319,
+          "pl_google_organic": 2704,
+          "pl_organic_search": 2818,
+          "pl_total": 8461
+        },
+        "wow_pct": {
+          "gsc_clicks": -12.5,
+          "pl_google_organic": -11.5,
+          "pl_organic_search": -10.8,
+          "pl_total": -4.1
+        },
+        "capture_pct": 82.4,
+        "capture_baseline_pct": null,
+        "tracking_flag": false,
+        "drivers": [
+          {
+            "channel": "Organic Search",
+            "current": 2514,
+            "prior": 2818,
+            "delta": -304
+          },
+          {
+            "channel": "Referral",
+            "current": 1107,
+            "prior": 1295,
+            "delta": -188
+          },
+          {
+            "channel": "Email",
+            "current": 112,
+            "prior": 33,
+            "delta": 79
+          },
+          {
+            "channel": "Direct",
+            "current": 4108,
+            "prior": 4029,
+            "delta": 79
+          },
+          {
+            "channel": "Organic Social",
+            "current": 182,
+            "prior": 211,
+            "delta": -29
+          },
+          {
+            "channel": "AI Assistants",
+            "current": 82,
+            "prior": 68,
+            "delta": 14
+          },
+          {
+            "channel": "Organic Video",
+            "current": 2,
+            "prior": 4,
+            "delta": -2
+          },
+          {
+            "channel": "Paid Search",
+            "current": 5,
+            "prior": 3,
+            "delta": 2
+          }
+        ],
+        "sentences": [
+          "Google search agrees: GSC clicks -12.5%, Plausible Google organic visits -11.5%."
+        ],
+        "verdict": "agree"
+      }
+    },
+    "block_weeks": 4,
+    "flat_pct": 2.0,
+    "errors": [],
+    "fetched_at": "2026-12-12T18:53:17+00:00"
+  },
   "conversions": {
     "conversions": [
       {
@@ -74070,22 +75745,6 @@
         }
       },
       "by_category": {
-        "Other short": {
-          "current": {
-            "engaged_views": 11,
-            "raw_views": 28,
-            "watch_minutes": 1,
-            "subs_gained": 0,
-            "videos": 10
-          },
-          "prior": {
-            "engaged_views": 57,
-            "raw_views": 187,
-            "watch_minutes": 37,
-            "subs_gained": 0,
-            "videos": 10
-          }
-        },
         "Product long-form": {
           "current": {
             "engaged_views": 1098,
@@ -74100,22 +75759,6 @@
             "watch_minutes": 3873,
             "subs_gained": 4,
             "videos": 66
-          }
-        },
-        "Kohavi webinar": {
-          "current": {
-            "engaged_views": 69,
-            "raw_views": 120,
-            "watch_minutes": 437,
-            "subs_gained": 2,
-            "videos": 2
-          },
-          "prior": {
-            "engaged_views": 101,
-            "raw_views": 159,
-            "watch_minutes": 575,
-            "subs_gained": 1,
-            "videos": 2
           }
         },
         "Podcast episode": {
@@ -74134,6 +75777,22 @@
             "videos": 44
           }
         },
+        "Kohavi webinar": {
+          "current": {
+            "engaged_views": 69,
+            "raw_views": 120,
+            "watch_minutes": 437,
+            "subs_gained": 2,
+            "videos": 2
+          },
+          "prior": {
+            "engaged_views": 101,
+            "raw_views": 159,
+            "watch_minutes": 575,
+            "subs_gained": 1,
+            "videos": 2
+          }
+        },
         "Other webinar": {
           "current": {
             "engaged_views": 56,
@@ -74146,6 +75805,22 @@
             "engaged_views": 92,
             "raw_views": 107,
             "watch_minutes": 674,
+            "subs_gained": 0,
+            "videos": 10
+          }
+        },
+        "Other short": {
+          "current": {
+            "engaged_views": 11,
+            "raw_views": 28,
+            "watch_minutes": 1,
+            "subs_gained": 0,
+            "videos": 10
+          },
+          "prior": {
+            "engaged_views": 57,
+            "raw_views": 187,
+            "watch_minutes": 37,
             "subs_gained": 0,
             "videos": 10
           }
@@ -191257,5 +192932,973 @@
     "period_start": "2026-11-07",
     "period_end": "2026-12-12",
     "snapshot_date": "2026-12-12"
+  },
+  "content_summary": {
+    "period": {
+      "start": "2026-11-09",
+      "end": "2026-12-06",
+      "prior_start": "2026-10-12",
+      "prior_end": "2026-11-08",
+      "days": 28
+    },
+    "headline": [
+      "Content pages drew 7,781 visits, +21.4% vs the prior 4 weeks; Google clicks to content +26.2%; AI-assistant visitors +1.8%.",
+      "Growing: Insights +1,041 visits (+27.1%), Blog +402 visits (+21.3%).",
+      "Shrinking: Events \u2212106 visits (\u221236.8%), Compare pages \u221217 visits (\u22129.6%).",
+      "35 content pages have lost Google clicks two periods running (319 clicks a month lower than 8 weeks ago).",
+      "AI answers: GrowthBook's share of voice is 20% (\u22120.7 pts), mentioned in 66.2% of responses (\u22125.4 pts) vs the month before."
+    ],
+    "areas": [
+      {
+        "key": "insights",
+        "label": "Insights",
+        "visits": 4879,
+        "ai": 31,
+        "search": 3851,
+        "direct": 854,
+        "gsc_clicks": 4226,
+        "impressions": 2132202,
+        "sales_conv": 6,
+        "signup_clicks": 41,
+        "visits_prior": 3838,
+        "ai_prior": 43,
+        "search_prior": 2950,
+        "direct_prior": 714,
+        "gsc_clicks_prior": 3296,
+        "impressions_prior": 1086270,
+        "sales_conv_prior": 3,
+        "signup_clicks_prior": 14,
+        "visits_pct": 27.1,
+        "ai_pct": -27.9,
+        "search_pct": 30.5,
+        "gsc_clicks_pct": 28.2,
+        "impressions_pct": 96.3,
+        "sales_conv_pct": 100.0,
+        "signup_clicks_pct": 192.9,
+        "share_pct": 62.7
+      },
+      {
+        "key": "blog",
+        "label": "Blog",
+        "visits": 2293,
+        "ai": 56,
+        "search": 841,
+        "direct": 968,
+        "gsc_clicks": 922,
+        "impressions": 282145,
+        "sales_conv": 0,
+        "signup_clicks": 6,
+        "visits_prior": 1891,
+        "ai_prior": 45,
+        "search_prior": 611,
+        "direct_prior": 788,
+        "gsc_clicks_prior": 743,
+        "impressions_prior": 217944,
+        "sales_conv_prior": 2,
+        "signup_clicks_prior": 5,
+        "visits_pct": 21.3,
+        "ai_pct": 24.4,
+        "search_pct": 37.6,
+        "gsc_clicks_pct": 24.1,
+        "impressions_pct": 29.5,
+        "sales_conv_pct": -100.0,
+        "signup_clicks_pct": 20.0,
+        "share_pct": 29.5
+      },
+      {
+        "key": "compare",
+        "label": "Compare pages",
+        "visits": 160,
+        "ai": 1,
+        "search": 24,
+        "direct": 103,
+        "gsc_clicks": 51,
+        "impressions": 12472,
+        "sales_conv": 1,
+        "signup_clicks": 5,
+        "visits_prior": 177,
+        "ai_prior": 0,
+        "search_prior": 25,
+        "direct_prior": 102,
+        "gsc_clicks_prior": 39,
+        "impressions_prior": 11297,
+        "sales_conv_prior": 0,
+        "signup_clicks_prior": 7,
+        "visits_pct": -9.6,
+        "ai_pct": null,
+        "search_pct": -4.0,
+        "gsc_clicks_pct": 30.8,
+        "impressions_pct": 10.4,
+        "sales_conv_pct": null,
+        "signup_clicks_pct": -28.6,
+        "share_pct": 2.1
+      },
+      {
+        "key": "podcast",
+        "label": "Podcast",
+        "visits": 267,
+        "ai": 17,
+        "search": 44,
+        "direct": 185,
+        "gsc_clicks": 47,
+        "impressions": 4424,
+        "sales_conv": 0,
+        "signup_clicks": 0,
+        "visits_prior": 218,
+        "ai_prior": 17,
+        "search_prior": 78,
+        "direct_prior": 84,
+        "gsc_clicks_prior": 71,
+        "impressions_prior": 5308,
+        "sales_conv_prior": 1,
+        "signup_clicks_prior": 0,
+        "visits_pct": 22.5,
+        "ai_pct": 0.0,
+        "search_pct": -43.6,
+        "gsc_clicks_pct": -33.8,
+        "impressions_pct": -16.7,
+        "sales_conv_pct": -100.0,
+        "signup_clicks_pct": null,
+        "share_pct": 3.4
+      },
+      {
+        "key": "events",
+        "label": "Events",
+        "visits": 182,
+        "ai": 6,
+        "search": 16,
+        "direct": 43,
+        "gsc_clicks": 22,
+        "impressions": 1358,
+        "sales_conv": 12,
+        "signup_clicks": 4,
+        "visits_prior": 288,
+        "ai_prior": 4,
+        "search_prior": 22,
+        "direct_prior": 67,
+        "gsc_clicks_prior": 26,
+        "impressions_prior": 1586,
+        "sales_conv_prior": 7,
+        "signup_clicks_prior": 1,
+        "visits_pct": -36.8,
+        "ai_pct": 50.0,
+        "search_pct": -27.3,
+        "gsc_clicks_pct": -15.4,
+        "impressions_pct": -14.4,
+        "sales_conv_pct": 71.4,
+        "signup_clicks_pct": 300.0,
+        "share_pct": 2.3
+      }
+    ],
+    "content_total": {
+      "key": "content_total",
+      "label": "All content",
+      "visits": 7781,
+      "visits_prior": 6412,
+      "visits_pct": 21.4,
+      "ai": 111,
+      "ai_prior": 109,
+      "ai_pct": 1.8,
+      "search": 4776,
+      "search_prior": 3686,
+      "search_pct": 29.6,
+      "direct": 2153,
+      "direct_prior": 1755,
+      "direct_pct": 22.7,
+      "gsc_clicks": 5268,
+      "gsc_clicks_prior": 4175,
+      "gsc_clicks_pct": 26.2,
+      "impressions": 2432601,
+      "impressions_prior": 1322405,
+      "impressions_pct": 84.0,
+      "sales_conv": 19,
+      "sales_conv_prior": 13,
+      "sales_conv_pct": 46.2,
+      "signup_clicks": 56,
+      "signup_clicks_prior": 27,
+      "signup_clicks_pct": 107.4
+    },
+    "pages": {
+      "gains": [
+        {
+          "path": "/insights/http-error-explained-causes-how-fix",
+          "area": "insights",
+          "clicks": 822,
+          "prior": 544,
+          "prior2": 450,
+          "delta": 278,
+          "pct": 51.1,
+          "position": 3.9,
+          "impressions": 221386,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/95-confidence-interval",
+          "area": "insights",
+          "clicks": 717,
+          "prior": 534,
+          "prior2": 175,
+          "delta": 183,
+          "pct": 34.3,
+          "position": 4.1,
+          "impressions": 63514,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/p-value-in-t-test",
+          "area": "insights",
+          "clicks": 212,
+          "prior": 57,
+          "prior2": 17,
+          "delta": 155,
+          "pct": 271.9,
+          "position": 5.4,
+          "impressions": 20604,
+          "flag": "new",
+          "shipped": "2026-09-16"
+        },
+        {
+          "path": "/blog/what-the-optimizely-attack-says-about-the-software-we-trust",
+          "area": "blog",
+          "clicks": 79,
+          "prior": 0,
+          "prior2": 0,
+          "delta": 79,
+          "pct": null,
+          "position": 9.0,
+          "impressions": 10223,
+          "flag": "new",
+          "shipped": "2026-11-16"
+        },
+        {
+          "path": "/blog/the-optimizely-hack-and-experimentation-platform-security",
+          "area": "blog",
+          "clicks": 72,
+          "prior": 0,
+          "prior2": 0,
+          "delta": 72,
+          "pct": null,
+          "position": 8.7,
+          "impressions": 5042,
+          "flag": "new",
+          "shipped": "2026-11-18"
+        },
+        {
+          "path": "/insights/how-to-design-an-ab-test",
+          "area": "insights",
+          "clicks": 98,
+          "prior": 32,
+          "prior2": 5,
+          "delta": 66,
+          "pct": 206.2,
+          "position": 18.1,
+          "impressions": 9558,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/t-test-vs-chi-square-key-differences-explained",
+          "area": "insights",
+          "clicks": 139,
+          "prior": 81,
+          "prior2": 69,
+          "delta": 58,
+          "pct": 71.6,
+          "position": 4.8,
+          "impressions": 15810,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/one-tailed-vs-two-tailed-test",
+          "area": "insights",
+          "clicks": 59,
+          "prior": 18,
+          "prior2": 8,
+          "delta": 41,
+          "pct": 227.8,
+          "position": 6.9,
+          "impressions": 34176,
+          "flag": "new",
+          "shipped": "2026-09-16"
+        },
+        {
+          "path": "/insights/z-test-vs-t-test-vs-chi-square-vs-anova",
+          "area": "insights",
+          "clicks": 84,
+          "prior": 54,
+          "prior2": 16,
+          "delta": 30,
+          "pct": 55.6,
+          "position": 5.7,
+          "impressions": 18561,
+          "flag": "new",
+          "shipped": "2026-09-22"
+        },
+        {
+          "path": "/insights/z-test",
+          "area": "insights",
+          "clicks": 34,
+          "prior": 5,
+          "prior2": 11,
+          "delta": 29,
+          "pct": 580.0,
+          "position": 8.2,
+          "impressions": 11043,
+          "flag": null,
+          "shipped": null
+        }
+      ],
+      "declines": [
+        {
+          "path": "/insights/matched-pairs-design-explained-definition-benefits",
+          "area": "insights",
+          "clicks": 114,
+          "prior": 166,
+          "prior2": 190,
+          "delta": -52,
+          "pct": -31.3,
+          "position": 3.8,
+          "impressions": 18040,
+          "flag": "declining",
+          "shipped": null
+        },
+        {
+          "path": "/insights/experimental-probability-examples-explained-simply",
+          "area": "insights",
+          "clicks": 51,
+          "prior": 102,
+          "prior2": 71,
+          "delta": -51,
+          "pct": -50.0,
+          "position": 5.7,
+          "impressions": 26186,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/how-interpret-confidence-interval-step-by-step",
+          "area": "insights",
+          "clicks": 331,
+          "prior": 354,
+          "prior2": 293,
+          "delta": -23,
+          "pct": -6.5,
+          "position": 5.5,
+          "impressions": 25765,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/podcast",
+          "area": "podcast",
+          "clicks": 10,
+          "prior": 29,
+          "prior2": 5,
+          "delta": -19,
+          "pct": -65.5,
+          "position": 8.6,
+          "impressions": 491,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/blog",
+          "area": "blog",
+          "clicks": 13,
+          "prior": 31,
+          "prior2": 37,
+          "delta": -18,
+          "pct": -58.1,
+          "position": 29.4,
+          "impressions": 2113,
+          "flag": "declining",
+          "shipped": null
+        },
+        {
+          "path": "/insights/matched-pairs-experiment-definition-examples",
+          "area": "insights",
+          "clicks": 19,
+          "prior": 36,
+          "prior2": 28,
+          "delta": -17,
+          "pct": -47.2,
+          "position": 8.5,
+          "impressions": 3708,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/t-test",
+          "area": "insights",
+          "clicks": 36,
+          "prior": 52,
+          "prior2": 12,
+          "delta": -16,
+          "pct": -30.8,
+          "position": 11.3,
+          "impressions": 11985,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/blog/growthbook-version-5-1",
+          "area": "blog",
+          "clicks": 0,
+          "prior": 14,
+          "prior2": 33,
+          "delta": -14,
+          "pct": -100.0,
+          "position": 9.6,
+          "impressions": 567,
+          "flag": "new",
+          "shipped": "2026-09-22"
+        },
+        {
+          "path": "/insights/p-value-interpretation",
+          "area": "insights",
+          "clicks": 60,
+          "prior": 71,
+          "prior2": 21,
+          "delta": -11,
+          "pct": -15.5,
+          "position": 7.4,
+          "impressions": 12302,
+          "flag": null,
+          "shipped": null
+        },
+        {
+          "path": "/insights/understanding-false-causality-examples",
+          "area": "insights",
+          "clicks": 28,
+          "prior": 39,
+          "prior2": 27,
+          "delta": -11,
+          "pct": -28.2,
+          "position": 7.0,
+          "impressions": 11328,
+          "flag": null,
+          "shipped": null
+        }
+      ],
+      "decaying_count": 35,
+      "decaying_lost_clicks": 319
+    },
+    "shipped": {
+      "window": {
+        "start": "2026-11-14",
+        "end": "2026-12-11",
+        "days": 28
+      },
+      "tracks": [
+        {
+          "track": "Editorial (human)",
+          "pages": 291,
+          "pages_with_traffic": 243,
+          "thin_pages": 242,
+          "impressions": 340092,
+          "clicks": 1097,
+          "entry_visits": 2103,
+          "bounce_rate_pct": 79,
+          "went_deeper_pct": 21
+        },
+        {
+          "track": "AI Insights",
+          "pages": 317,
+          "pages_with_traffic": 274,
+          "thin_pages": 234,
+          "impressions": 2552282,
+          "clicks": 5286,
+          "entry_visits": 4842,
+          "bounce_rate_pct": 90,
+          "went_deeper_pct": 10
+        }
+      ],
+      "cohorts": [
+        {
+          "track": "AI (Insights)",
+          "count": 300,
+          "impressions": 2552266,
+          "clicks": 5286,
+          "avgPosition": 11.4,
+          "avgStrategicValue": 2.8,
+          "verdicts": {
+            "Winner": 75,
+            "Stranded": 12,
+            "Surprise": 144,
+            "Let it ride": 69
+          }
+        },
+        {
+          "track": "Editorial",
+          "count": 320,
+          "impressions": 194812,
+          "clicks": 928,
+          "avgPosition": 10.4,
+          "avgStrategicValue": 2.4,
+          "verdicts": {
+            "Winner": 24,
+            "Stranded": 29,
+            "Surprise": 139,
+            "Let it ride": 128
+          }
+        }
+      ],
+      "since": "2026-03-01"
+    },
+    "share": {
+      "ai": {
+        "share_of_voice": 20,
+        "share_of_voice_mom": -0.7,
+        "mention_rate": 66.2,
+        "mention_rate_mom": -5.4,
+        "citation_rate": 57,
+        "citation_rate_mom": -0.3,
+        "period_start": "2026-11-07",
+        "period_end": "2026-12-12",
+        "is_sample": false,
+        "history": [
+          {
+            "month": "2026-04-17",
+            "share_of_voice": 11.9,
+            "mention_rate": 36.1,
+            "citation_rate": 11.7
+          },
+          {
+            "month": "2026-05-01",
+            "share_of_voice": 13.9,
+            "mention_rate": 44.5,
+            "citation_rate": 15
+          },
+          {
+            "month": "2026-06-01",
+            "share_of_voice": 15.7,
+            "mention_rate": 48.6,
+            "citation_rate": 34.1
+          },
+          {
+            "month": "2026-06-18",
+            "share_of_voice": 15.8,
+            "mention_rate": 46.4,
+            "citation_rate": 29.6
+          },
+          {
+            "month": "2026-06-22",
+            "share_of_voice": 16.3,
+            "mention_rate": 46.7,
+            "citation_rate": 43.7
+          },
+          {
+            "month": "2026-06-24",
+            "share_of_voice": 19.3,
+            "mention_rate": 61.8,
+            "citation_rate": 55.4
+          },
+          {
+            "month": "2026-06-28",
+            "share_of_voice": 18.7,
+            "mention_rate": 57.7,
+            "citation_rate": 49
+          },
+          {
+            "month": "2026-07-05",
+            "share_of_voice": 19.2,
+            "mention_rate": 60.5,
+            "citation_rate": 53.8
+          },
+          {
+            "month": "2026-07-12",
+            "share_of_voice": 20.2,
+            "mention_rate": 64.3,
+            "citation_rate": 58.1
+          },
+          {
+            "month": "2026-07-19",
+            "share_of_voice": 20.7,
+            "mention_rate": 62.6,
+            "citation_rate": 64.5
+          },
+          {
+            "month": "2026-07-26",
+            "share_of_voice": 20.1,
+            "mention_rate": 63.9,
+            "citation_rate": 59.9
+          },
+          {
+            "month": "2026-08-09",
+            "share_of_voice": 20.9,
+            "mention_rate": 59.4,
+            "citation_rate": 61.6
+          },
+          {
+            "month": "2026-08-16",
+            "share_of_voice": 20.8,
+            "mention_rate": 62.8,
+            "citation_rate": 65
+          },
+          {
+            "month": "2026-08-23",
+            "share_of_voice": 22,
+            "mention_rate": 62.9,
+            "citation_rate": 64.3
+          },
+          {
+            "month": "2026-09-06",
+            "share_of_voice": 20.4,
+            "mention_rate": 63.8,
+            "citation_rate": 62.4
+          },
+          {
+            "month": "2026-09-13",
+            "share_of_voice": 21,
+            "mention_rate": 64,
+            "citation_rate": 64.3
+          },
+          {
+            "month": "2026-09-20",
+            "share_of_voice": 19.2,
+            "mention_rate": 63.6,
+            "citation_rate": 63.6
+          },
+          {
+            "month": "2026-10-04",
+            "share_of_voice": 21.1,
+            "mention_rate": 60.7,
+            "citation_rate": 50.5
+          },
+          {
+            "month": "2026-10-11",
+            "share_of_voice": 20.7,
+            "mention_rate": 63.5,
+            "citation_rate": 57.5
+          },
+          {
+            "month": "2026-10-18",
+            "share_of_voice": 21.6,
+            "mention_rate": 66.5,
+            "citation_rate": 66
+          },
+          {
+            "month": "2026-11-08",
+            "share_of_voice": 20.4,
+            "mention_rate": 68.3,
+            "citation_rate": 59.3
+          },
+          {
+            "month": "2026-11-15",
+            "share_of_voice": 20,
+            "mention_rate": 67.7,
+            "citation_rate": 55.2
+          },
+          {
+            "month": "2026-11-22",
+            "share_of_voice": 20.2,
+            "mention_rate": 67.6,
+            "citation_rate": 56.9
+          },
+          {
+            "month": "2026-12-06",
+            "share_of_voice": 19.5,
+            "mention_rate": 62.2,
+            "citation_rate": 56.6
+          }
+        ]
+      },
+      "rankings": {
+        "top3_count": 214,
+        "top10_count": 713,
+        "top20_count": 1169,
+        "total_tracked": 2000,
+        "top10_mom": 22.9,
+        "snapshot_date": "2026-12-12",
+        "prev_snapshot_date": "2026-11-21"
+      },
+      "publishing": {
+        "ours": {
+          "competitor": "GrowthBook",
+          "articles": 67,
+          "product": 19,
+          "other": 0,
+          "excluded": 26,
+          "articles_prior": 58,
+          "pages": 86,
+          "prior": 93
+        },
+        "competitors": [
+          {
+            "competitor": "Datadog",
+            "articles": 58,
+            "product": 0,
+            "other": 5,
+            "excluded": 0,
+            "articles_prior": 31,
+            "pages": 63,
+            "prior": 36
+          },
+          {
+            "competitor": "Harness",
+            "articles": 42,
+            "product": 0,
+            "other": 9,
+            "excluded": 71,
+            "articles_prior": 33,
+            "pages": 51,
+            "prior": 42
+          },
+          {
+            "competitor": "PostHog",
+            "articles": 20,
+            "product": 0,
+            "other": 9,
+            "excluded": 0,
+            "articles_prior": 82,
+            "pages": 29,
+            "prior": 91
+          },
+          {
+            "competitor": "LaunchDarkly",
+            "articles": 16,
+            "product": 4,
+            "other": 0,
+            "excluded": 0,
+            "articles_prior": 9,
+            "pages": 20,
+            "prior": 14
+          },
+          {
+            "competitor": "Amplitude Exp",
+            "articles": 11,
+            "product": 0,
+            "other": 8,
+            "excluded": 0,
+            "articles_prior": 13,
+            "pages": 19,
+            "prior": 19
+          },
+          {
+            "competitor": "Optimizely",
+            "articles": 10,
+            "product": 1,
+            "other": 2,
+            "excluded": 0,
+            "articles_prior": 10,
+            "pages": 13,
+            "prior": 11
+          },
+          {
+            "competitor": "Unleash",
+            "articles": 10,
+            "product": 0,
+            "other": 0,
+            "excluded": 0,
+            "articles_prior": 13,
+            "pages": 10,
+            "prior": 13
+          },
+          {
+            "competitor": "Kameleoon",
+            "articles": 8,
+            "product": 0,
+            "other": 0,
+            "excluded": 28,
+            "articles_prior": 4,
+            "pages": 8,
+            "prior": 4
+          },
+          {
+            "competitor": "Flagsmith",
+            "articles": 1,
+            "product": 0,
+            "other": 0,
+            "excluded": 0,
+            "articles_prior": 2,
+            "pages": 1,
+            "prior": 2
+          }
+        ]
+      }
+    },
+    "context": {
+      "areas": [
+        {
+          "key": "home",
+          "label": "Homepage",
+          "visits": 20480,
+          "ai": 114,
+          "search": 5013,
+          "direct": 9299,
+          "gsc_clicks": 5367,
+          "impressions": 80421,
+          "sales_conv": 46,
+          "signup_clicks": 586,
+          "visits_prior": 21272,
+          "ai_prior": 83,
+          "search_prior": 5181,
+          "direct_prior": 9471,
+          "gsc_clicks_prior": 5776,
+          "impressions_prior": 66951,
+          "sales_conv_prior": 57,
+          "signup_clicks_prior": 357,
+          "visits_pct": -3.7,
+          "ai_pct": 37.3,
+          "search_pct": -3.2,
+          "gsc_clicks_pct": -7.1,
+          "impressions_pct": 20.1,
+          "sales_conv_pct": -19.3,
+          "signup_clicks_pct": 64.1
+        },
+        {
+          "key": "pricing",
+          "label": "Pricing",
+          "visits": 1087,
+          "ai": 27,
+          "search": 256,
+          "direct": 695,
+          "gsc_clicks": 294,
+          "impressions": 21848,
+          "sales_conv": 8,
+          "signup_clicks": 56,
+          "visits_prior": 1125,
+          "ai_prior": 21,
+          "search_prior": 295,
+          "direct_prior": 682,
+          "gsc_clicks_prior": 359,
+          "impressions_prior": 21890,
+          "sales_conv_prior": 10,
+          "signup_clicks_prior": 26,
+          "visits_pct": -3.4,
+          "ai_pct": 28.6,
+          "search_pct": -13.2,
+          "gsc_clicks_pct": -18.1,
+          "impressions_pct": -0.2,
+          "sales_conv_pct": -20.0,
+          "signup_clicks_pct": 115.4
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "visits": 1126,
+          "ai": 22,
+          "search": 180,
+          "direct": 646,
+          "gsc_clicks": 231,
+          "impressions": 39223,
+          "sales_conv": 2,
+          "signup_clicks": 34,
+          "visits_prior": 1142,
+          "ai_prior": 25,
+          "search_prior": 186,
+          "direct_prior": 572,
+          "gsc_clicks_prior": 241,
+          "impressions_prior": 24402,
+          "sales_conv_prior": 1,
+          "signup_clicks_prior": 22,
+          "visits_pct": -1.4,
+          "ai_pct": -12.0,
+          "search_pct": -3.2,
+          "gsc_clicks_pct": -4.1,
+          "impressions_pct": 60.7,
+          "sales_conv_pct": 100.0,
+          "signup_clicks_pct": 54.5
+        },
+        {
+          "key": "other",
+          "label": "Landing, demo & campaign pages",
+          "visits": 1482,
+          "ai": 8,
+          "search": 97,
+          "direct": 1114,
+          "gsc_clicks": 119,
+          "impressions": 31585,
+          "sales_conv": 38,
+          "signup_clicks": 23,
+          "visits_prior": 662,
+          "ai_prior": 7,
+          "search_prior": 71,
+          "direct_prior": 393,
+          "gsc_clicks_prior": 105,
+          "impressions_prior": 28442,
+          "sales_conv_prior": 16,
+          "signup_clicks_prior": 12,
+          "visits_pct": 123.9,
+          "ai_pct": 14.3,
+          "search_pct": 36.6,
+          "gsc_clicks_pct": 13.3,
+          "impressions_pct": 11.1,
+          "sales_conv_pct": 137.5,
+          "signup_clicks_pct": 91.7
+        },
+        {
+          "key": "company",
+          "label": "Company",
+          "visits": 585,
+          "ai": 11,
+          "search": 130,
+          "direct": 419,
+          "gsc_clicks": 140,
+          "impressions": 14151,
+          "sales_conv": 0,
+          "signup_clicks": 1,
+          "visits_prior": 539,
+          "ai_prior": 6,
+          "search_prior": 106,
+          "direct_prior": 376,
+          "gsc_clicks_prior": 125,
+          "impressions_prior": 23979,
+          "sales_conv_prior": 1,
+          "signup_clicks_prior": 0,
+          "visits_pct": 8.5,
+          "ai_pct": 83.3,
+          "search_pct": 22.6,
+          "gsc_clicks_pct": 12.0,
+          "impressions_pct": -41.0,
+          "sales_conv_pct": -100.0,
+          "signup_clicks_pct": null
+        },
+        {
+          "key": "docs",
+          "label": "Docs",
+          "visits": 8122,
+          "ai": 81,
+          "search": 2357,
+          "direct": 3753,
+          "gsc_clicks": 2905,
+          "impressions": 179608,
+          "sales_conv": 0,
+          "signup_clicks": 0,
+          "visits_prior": 8482,
+          "ai_prior": 68,
+          "search_prior": 2630,
+          "direct_prior": 3657,
+          "gsc_clicks_prior": 3319,
+          "impressions_prior": 177421,
+          "sales_conv_prior": 0,
+          "signup_clicks_prior": 0,
+          "visits_pct": -4.2,
+          "ai_pct": 19.1,
+          "search_pct": -10.4,
+          "gsc_clicks_pct": -12.5,
+          "impressions_pct": 1.2,
+          "sales_conv_pct": null,
+          "signup_clicks_pct": null
+        }
+      ],
+      "branded": {
+        "clicks": 5195,
+        "clicks_prior": 5769,
+        "impressions": 22753,
+        "impressions_prior": 23380,
+        "clicks_pct": -9.9,
+        "impressions_pct": -2.7
+      },
+      "direct": {
+        "direct": 14253,
+        "direct_prior": 13184,
+        "direct_pct": 8.1
+      }
+    },
+    "errors": []
   }
 }
