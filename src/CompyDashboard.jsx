@@ -1689,6 +1689,24 @@ const CD_PERIODS = [["1w", "Last week", 1], ["4w", "Last 4 weeks", 4], ["all", "
 const cdSum = (o) => o ? Object.values(o).reduce((a, b) => a + b, 0) : 0;
 const cdAddDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
+// How the self-host conversion works, shown where its numbers are: it is
+// new, counted in every total, and a click rather than an install.
+function SelfHostNote() {
+  return (
+    <div style={{ ...card({ padding: "9px 12px", background: "#F3F8F9" }), fontSize: 11,
+                  lineHeight: 1.55, textAlign: "left", color: C.primary, marginBottom: 8 }}>
+      <b>Self-host clicks</b> are clicks on a "self-host" button (most are on the pricing page) that
+      send people to the instructions for installing open-source GrowthBook on their own servers.
+      Plausible records them as the <b>Self-host Click</b> goal, tracked since <b>Dec 4, 2026</b>.
+      They count as a conversion in every total and rate here and on the Conversions tab, credited to
+      the page the visitor <b>landed on</b> (a click on /pricing by someone who came in on the home page
+      counts for the home page). Like a sign-up click, it is a click, not a finished install: Plausible
+      can't see what happens after it. Totals from the week of Nov 30 onward include about 20 self-host
+      clicks a week that earlier weeks had no way to record, so a small rise from that week is partly
+      the new tracking.
+    </div>);
+}
+
 function ConversionDetailsPanel({ cp, cv, tc }) {
   const [per, setPer] = useState("4w");
   const [sec, setSec] = useState("all");
@@ -1727,15 +1745,17 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
   const weeks = allWeeks.slice(-Math.min(nW, allWeeks.length));
   const wset = new Set(weeks);
   const secSum = (key) => {
-    let signup = 0, sales = 0, visitors = 0;
+    let signup = 0, selfhost = 0, sales = 0, visitors = 0;
     for (const p of (cvS[key] || {}).week || []) if (wset.has(p.period)) {
       const c = p.cells || {};
       signup += cdSum(c.signup_click);
+      selfhost += cdSum(c.self_host_click);
       sales += CD_SALES.reduce((n, k) => n + cdSum(c[k]), 0);
     }
     for (const p of (tcS[key] || {}).week || []) if (wset.has(p.period)) visitors += p.total || 0;
-    return { signup, sales, conv: signup + sales, visitors,
-             per_1k: visitors ? (signup + sales) / visitors * 1000 : null };
+    const conv = signup + selfhost + sales;
+    return { signup, selfhost, sales, conv, visitors,
+             per_1k: visitors ? conv / visitors * 1000 : null };
   };
   const perSecs = weeks.length ? (cv.sections || [])
     .filter(x => x.site === "growthbook.io" && x.section !== "total")
@@ -1799,18 +1819,20 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
       </div>
       <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
         Every visit to growthbook.io, credited to the page it <b>landed on</b>. A <b>conversion</b> is a
-        sign-up click, demo request, Contact Sales or live demo registration, the same definitions as the
-        Conversions tab. Sign-up clicks have been tracked since Oct 21, 2026, so periods start no earlier
+        sign-up click, self-host click, demo request, Contact Sales or live demo registration, the same
+        definitions as the Conversions tab. Sign-up clicks have been tracked since Oct 21, 2026, so periods start no earlier
         than the first full week after that.
       </p>
       {perTot ? <>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
           <MetricCard label="Visitors" value={perTot.visitors.toLocaleString()} />
           <MetricCard label="Sign-up clicks" value={perTot.signup.toLocaleString()} />
+          <MetricCard label="Self-host clicks" value={perTot.selfhost.toLocaleString()} />
           <MetricCard label="Demo / sales requests" value={perTot.sales.toLocaleString()} />
           <MetricCard label="Conversions per 1,000" value={cdRate(perTot.per_1k)}
             sub={`${perTot.conv.toLocaleString()} conversions`} />
         </div>
+        <SelfHostNote />
         {byConv.length > 0 && perTot.conv > 0 && (
           <div style={{ ...card({ padding: "12px 14px" }), fontSize: 12, lineHeight: 1.6,
                         textAlign: "left", color: C.primary, marginBottom: 6 }}>
@@ -1827,6 +1849,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
           <MetricCard label="Visitors" value={AT.visitors.toLocaleString()} />
           <MetricCard label="Sign-up clicks" value={AT.signup_click.toLocaleString()} />
+          <MetricCard label="Self-host clicks" value={(AT.self_host_click || 0).toLocaleString()} />
           <MetricCard label="Demo / sales requests" value={AT.sales.toLocaleString()} />
           <MetricCard label="Conversions per 1,000" value={cdRate(AT.per_1k)} />
         </div>
@@ -1839,7 +1862,8 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
           <thead><tr>
             <th style={th(true)}>Section</th><th style={th()}>Visitors</th>
-            <th style={th()}>Sign-up clicks</th><th style={th()}>Demo / sales</th>
+            <th style={th()}>Sign-up clicks</th><th style={th()}>Self-host clicks</th>
+            <th style={th()}>Demo / sales</th>
             <th style={th()}>Conversions</th><th style={th()}>Share</th>
             <th style={th(true)}>Per 1,000 visitors</th>
           </tr></thead>
@@ -1852,6 +1876,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
               <td style={td(true, true)}>{x.label}</td>
               <td style={td(false, tot)}>{num(x.visitors)}</td>
               <td style={td(false, tot)}>{num(x.signup)}</td>
+              <td style={td(false, tot)}>{num(x.selfhost)}</td>
               <td style={td(false, tot)}>{num(x.sales)}</td>
               <td style={td(false, true)}>{num(x.conv)}</td>
               <td style={td()}>{tot ? "100%" : x.conv ? `${share(x.conv)}%` : "·"}</td>
@@ -1874,7 +1899,9 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
         back in a later week counts again. Grey bars: fewer than {cp.min_conversions} conversions. Click a
         section to list its pages below. <b>Demo & contact pages</b> are visits that started on the form page
         itself (mostly Direct: email links and bookmarks), so their rate is high by construction and runs
-        off the bar scale. <b>Entry page unknown</b> is visits Plausible recorded without a landing page.
+        off the bar scale. <b>Entry page unknown</b> is visits Plausible recorded without a landing page.{" "}
+        <b>Product</b> combines /products, /platform and every page under it, and /product-updates
+        (/platform-walkthrough is not under /platform/, so it is in All other).
       </div>
     </Section>
     )}
@@ -1909,6 +1936,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
           <thead><tr>
             <th style={th(true)}>Type</th><th style={th()}>Articles</th><th style={th()}>Converting</th>
             <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
+            <th style={th()}>Self-host clicks</th>
             <th style={th()}>Demo / sales</th><th style={th(true)}>Per 1,000 visitors</th>
             <th style={th()}>Without top page</th><th style={th(true)}>Top page</th>
           </tr></thead>
@@ -1919,6 +1947,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
               <td style={td()}>{num(g.converting_pages)}</td>
               <td style={td()}>{num(g.visitors)}</td>
               <td style={td()}>{num(g.signup_click)}</td>
+              <td style={td()}>{num(g.self_host_click)}</td>
               <td style={td()}>{num(g.sales)}</td>
               <td style={td(true)}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -1964,6 +1993,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
           <thead><tr>
             <th style={th(true)}>{sections.length ? "Page" : "Article"}</th><th style={th(true)}>Type</th>
             <th style={th()}>Visitors</th><th style={th()}>Sign-up clicks</th>
+            <th style={th()}>Self-host clicks</th>
             <th style={th()}>Demo / sales</th><th style={th()}>Per 1,000</th>
             <th style={th()}>Newsletter & other forms</th>
           </tr></thead>
@@ -1979,11 +2009,12 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
                 {isArticle(p) ? (typeLabel[p.type] || p.type) : "–"}</td>
               <td style={td()}>{num(p.visitors)}</td>
               <td style={td()}>{num(p.signup_click)}</td>
+              <td style={td()}>{num(p.self_host_click)}</td>
               <td style={td()}>{num(CD_SALES.reduce((n, k) => n + (p[k] || 0), 0))}</td>
               <td style={td(false, true)}>{p.high_intent ? cdRate(p.per_1k) : "·"}</td>
               <td style={td()}>{num(p.other_forms)}</td>
             </tr>))}
-            {!pages.length && <tr><td colSpan={7} style={{ ...td(true), color: C.muted }}>
+            {!pages.length && <tr><td colSpan={8} style={{ ...td(true), color: C.muted }}>
               No pages match these filters.</td></tr>}
           </tbody>
         </table>
@@ -3006,7 +3037,7 @@ export default function CompyDashboard() {
           const CV_COLORS = {
             demo_request: "#2E6FD6", contact_sales: "#C2553D", live_demo: "#7E57C2",
             asset_download: "#2E9E83", newsletter: "#D99A1E", other_form: "#8E9BAA",
-            signup_click: "#B0457B",
+            signup_click: "#B0457B", self_host_click: "#3E8E9E",
           };
           const btn = (active, disabled) => ({
             ...card({ padding: "5px 11px", marginRight: 6, marginBottom: 5,
@@ -3398,6 +3429,7 @@ export default function CompyDashboard() {
                 visitor can start two visits on different pages in the same period. ⚠ marks a
                 conversion whose definition carries a caveat; hover it.
               </div>
+              <div style={{ marginTop: 10 }}><SelfHostNote /></div>
             </Section>
           </>);
         })()}

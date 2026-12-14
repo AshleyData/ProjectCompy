@@ -37580,23 +37580,6 @@
       "growthbook.io|total": {
         "day": [
           {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 557,
-              "Organic Search": 484,
-              "Referral": 120,
-              "Paid Search": 42,
-              "AI Assistants": 12,
-              "Organic Social": 10,
-              "Email": 2,
-              "Paid Social": 2
-            },
-            "total": 1201,
-            "visits": 1365,
-            "pageviews": 2067
-          },
-          {
             "period": "2026-09-16",
             "partial": false,
             "by_channel": {
@@ -39126,17 +39109,36 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 262,
+              "Organic Search": 224,
+              "Referral": 42,
+              "AI Assistants": 8,
+              "Paid Social": 5,
+              "Organic Social": 4,
+              "Paid Search": 2
+            },
+            "total": 542,
+            "visits": 573,
+            "pageviews": 750
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 116,
-              "Organic Search": 67,
-              "Referral": 10,
-              "AI Assistants": 4,
+              "Direct": 494,
+              "Organic Search": 325,
+              "Referral": 129,
+              "Paid Search": 61,
+              "AI Assistants": 10,
+              "Organic Social": 19,
+              "Email": 59,
               "Paid Social": 2
             },
-            "total": 197,
-            "visits": 207,
-            "pageviews": 251
+            "total": 1070,
+            "visits": 1208,
+            "pageviews": 1710
           }
         ],
         "week": [
@@ -39397,22 +39399,39 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 3048,
-              "Organic Search": 2158,
-              "Referral": 606,
-              "Paid Search": 442,
-              "AI Assistants": 88,
-              "Organic Social": 36,
-              "Paid Social": 35,
+              "Direct": 3194,
+              "Organic Search": 2315,
+              "Referral": 638,
+              "Paid Search": 444,
+              "AI Assistants": 92,
+              "Organic Social": 40,
+              "Paid Social": 38,
               "Email": 13,
               "Organic Video": 23,
               "Organic Shopping": 1
             },
-            "total": 6324,
-            "visits": 7122,
-            "pageviews": 10171
+            "total": 6669,
+            "visits": 7488,
+            "pageviews": 10670
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 494,
+              "Organic Search": 325,
+              "Referral": 129,
+              "Paid Search": 61,
+              "AI Assistants": 10,
+              "Organic Social": 19,
+              "Email": 59,
+              "Paid Social": 2
+            },
+            "total": 1070,
+            "visits": 1208,
+            "pageviews": 1711
           }
         ],
         "month": [
@@ -39476,42 +39495,26 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 6214,
-              "Organic Search": 4237,
-              "Referral": 1114,
-              "Paid Search": 808,
-              "Organic Social": 150,
-              "AI Assistants": 156,
-              "Email": 53,
-              "Paid Social": 54,
+              "Direct": 6842,
+              "Organic Search": 4714,
+              "Referral": 1274,
+              "Paid Search": 871,
+              "Organic Social": 173,
+              "AI Assistants": 170,
+              "Email": 112,
+              "Paid Social": 59,
               "Organic Video": 27,
               "Paid Other": 3,
               "Organic Shopping": 1
             },
-            "total": 12563,
-            "visits": 14192,
-            "pageviews": 19967
+            "total": 13954,
+            "visits": 15765,
+            "pageviews": 22178
           }
         ]
       },
       "growthbook.io|home": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 445,
-              "Organic Search": 323,
-              "Referral": 95,
-              "Paid Search": 17,
-              "Organic Social": 7,
-              "AI Assistants": 1,
-              "Email": 1
-            },
-            "total": 870,
-            "visits": 1003,
-            "pageviews": 1506
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -40890,17 +40893,35 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 144,
+              "Organic Search": 112,
+              "Referral": 38,
+              "AI Assistants": 3,
+              "Paid Social": 1,
+              "Organic Social": 4,
+              "Paid Search": 2
+            },
+            "total": 301,
+            "visits": 323,
+            "pageviews": 444
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 37,
-              "Organic Search": 28,
-              "Referral": 10,
-              "AI Assistants": 1,
-              "Paid Social": 1
+              "Direct": 353,
+              "Organic Search": 183,
+              "Referral": 111,
+              "Paid Search": 55,
+              "AI Assistants": 5,
+              "Organic Social": 3,
+              "Email": 1
             },
-            "total": 77,
-            "visits": 84,
-            "pageviews": 108
+            "total": 696,
+            "visits": 781,
+            "pageviews": 1125
           }
         ],
         "week": [
@@ -41151,21 +41172,37 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 2014,
-              "Organic Search": 1102,
-              "Referral": 483,
-              "Paid Search": 351,
-              "Organic Social": 24,
-              "AI Assistants": 30,
+              "Direct": 2121,
+              "Organic Search": 1186,
+              "Referral": 511,
+              "Paid Search": 353,
+              "Organic Social": 28,
+              "AI Assistants": 32,
               "Paid Social": 2,
               "Email": 4,
               "Organic Video": 1
             },
-            "total": 3951,
-            "visits": 4473,
-            "pageviews": 6477
+            "total": 4175,
+            "visits": 4712,
+            "pageviews": 6813
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 353,
+              "Organic Search": 183,
+              "Referral": 111,
+              "Paid Search": 55,
+              "AI Assistants": 5,
+              "Organic Social": 3,
+              "Email": 1
+            },
+            "total": 696,
+            "visits": 781,
+            "pageviews": 1126
           }
         ],
         "month": [
@@ -41227,38 +41264,24 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 3772,
-              "Organic Search": 2070,
-              "Referral": 891,
-              "Paid Search": 661,
-              "AI Assistants": 59,
-              "Organic Social": 51,
+              "Direct": 4224,
+              "Organic Search": 2334,
+              "Referral": 1029,
+              "Paid Search": 718,
+              "AI Assistants": 66,
+              "Organic Social": 58,
               "Organic Video": 3,
-              "Email": 4,
+              "Email": 5,
               "Paid Social": 2
             },
-            "total": 7382,
-            "visits": 8462,
-            "pageviews": 12186
+            "total": 8284,
+            "visits": 9481,
+            "pageviews": 13649
           }
         ]
       },
       "growthbook.io|product": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Paid Search": 19,
-              "Direct": 14,
-              "Organic Search": 8,
-              "AI Assistants": 1,
-              "Referral": 1
-            },
-            "total": 43,
-            "visits": 43,
-            "pageviews": 60
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -42443,13 +42466,29 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 13,
+              "Organic Search": 3,
+              "Paid Social": 2
+            },
+            "total": 18,
+            "visits": 19,
+            "pageviews": 20
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 7
+              "Direct": 14,
+              "Organic Search": 4,
+              "AI Assistants": 1,
+              "Paid Search": 1,
+              "Paid Social": 1
             },
-            "total": 7,
-            "visits": 7,
-            "pageviews": 8
+            "total": 21,
+            "visits": 22,
+            "pageviews": 34
           }
         ],
         "week": [
@@ -42672,19 +42711,33 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 164,
-              "Organic Search": 40,
+              "Direct": 170,
+              "Organic Search": 43,
               "AI Assistants": 11,
-              "Paid Social": 13,
+              "Paid Social": 15,
               "Paid Search": 51,
               "Referral": 19,
               "Organic Video": 3
             },
-            "total": 300,
-            "visits": 314,
-            "pageviews": 517
+            "total": 311,
+            "visits": 326,
+            "pageviews": 529
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Organic Search": 4,
+              "Direct": 14,
+              "AI Assistants": 1,
+              "Paid Search": 1,
+              "Paid Social": 1
+            },
+            "total": 21,
+            "visits": 22,
+            "pageviews": 34
           }
         ],
         "month": [
@@ -42741,37 +42794,23 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 283,
-              "Paid Search": 81,
-              "Organic Search": 74,
+              "Direct": 302,
+              "Paid Search": 82,
+              "Organic Search": 81,
               "Referral": 23,
               "Organic Social": 1,
-              "Paid Social": 20,
-              "AI Assistants": 12,
+              "Paid Social": 23,
+              "AI Assistants": 13,
               "Organic Video": 3
             },
-            "total": 495,
-            "visits": 523,
-            "pageviews": 807
+            "total": 526,
+            "visits": 557,
+            "pageviews": 853
           }
         ]
       },
       "growthbook.io|pricing": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 25,
-              "Organic Search": 15,
-              "AI Assistants": 3,
-              "Paid Search": 1,
-              "Referral": 1
-            },
-            "total": 45,
-            "visits": 48,
-            "pageviews": 78
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -43903,15 +43942,28 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 11,
+              "Organic Search": 3,
+              "AI Assistants": 1,
+              "Referral": 1
+            },
+            "total": 16,
+            "visits": 16,
+            "pageviews": 22
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 7,
-              "Organic Search": 2,
-              "AI Assistants": 1
+              "Direct": 22,
+              "Organic Search": 13,
+              "Paid Search": 1
             },
-            "total": 10,
-            "visits": 10,
-            "pageviews": 16
+            "total": 36,
+            "visits": 36,
+            "pageviews": 64
           }
         ],
         "week": [
@@ -44120,17 +44172,29 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 162,
-              "Organic Search": 64,
+              "Direct": 166,
+              "Organic Search": 65,
               "Paid Search": 9,
               "AI Assistants": 5,
-              "Referral": 7
+              "Referral": 8
             },
-            "total": 247,
-            "visits": 267,
-            "pageviews": 424
+            "total": 253,
+            "visits": 273,
+            "pageviews": 430
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 22,
+              "Organic Search": 13,
+              "Paid Search": 1
+            },
+            "total": 36,
+            "visits": 36,
+            "pageviews": 64
           }
         ],
         "month": [
@@ -44184,33 +44248,20 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 303,
-              "Organic Search": 108,
-              "Referral": 9,
+              "Direct": 329,
+              "Organic Search": 122,
+              "Referral": 10,
               "AI Assistants": 14,
-              "Paid Search": 16
+              "Paid Search": 17
             },
-            "total": 450,
-            "visits": 482,
-            "pageviews": 732
+            "total": 492,
+            "visits": 524,
+            "pageviews": 802
           }
         ]
       },
       "growthbook.io|insights": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Organic Search": 92,
-              "Direct": 15,
-              "Referral": 4,
-              "AI Assistants": 1
-            },
-            "total": 112,
-            "visits": 112,
-            "pageviews": 183
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -45358,15 +45409,26 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 35,
+              "Organic Search": 89,
+              "AI Assistants": 2
+            },
+            "total": 126,
+            "visits": 127,
+            "pageviews": 147
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 27,
-              "Organic Search": 31,
-              "AI Assistants": 1
+              "Organic Search": 86,
+              "Direct": 27
             },
-            "total": 59,
-            "visits": 59,
-            "pageviews": 66
+            "total": 113,
+            "visits": 119,
+            "pageviews": 159
           }
         ],
         "week": [
@@ -45583,18 +45645,29 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Organic Search": 722,
-              "Direct": 200,
+              "Organic Search": 780,
+              "Direct": 208,
               "Referral": 11,
               "Organic Shopping": 1,
               "Organic Video": 7,
-              "AI Assistants": 7
+              "AI Assistants": 8
             },
-            "total": 947,
-            "visits": 961,
-            "pageviews": 1098
+            "total": 1014,
+            "visits": 1029,
+            "pageviews": 1179
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Organic Search": 86,
+              "Direct": 27
+            },
+            "total": 113,
+            "visits": 119,
+            "pageviews": 159
           }
         ],
         "month": [
@@ -45651,36 +45724,22 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Organic Search": 1538,
-              "Direct": 376,
+              "Organic Search": 1681,
+              "Direct": 411,
               "Referral": 28,
               "Organic Social": 1,
-              "AI Assistants": 11,
+              "AI Assistants": 12,
               "Organic Video": 8,
               "Organic Shopping": 1
             },
-            "total": 1960,
-            "visits": 1995,
-            "pageviews": 2272
+            "total": 2139,
+            "visits": 2182,
+            "pageviews": 2512
           }
         ]
       },
       "growthbook.io|blog": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Organic Search": 34,
-              "Direct": 21,
-              "AI Assistants": 5,
-              "Referral": 4,
-              "Organic Social": 1
-            },
-            "total": 64,
-            "visits": 67,
-            "pageviews": 91
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -46956,15 +47015,31 @@
           },
           {
             "period": "2026-12-13",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 17,
-              "Organic Search": 4,
+              "Direct": 23,
+              "Organic Search": 10,
               "AI Assistants": 1
             },
-            "total": 22,
-            "visits": 22,
-            "pageviews": 25
+            "total": 34,
+            "visits": 34,
+            "pageviews": 38
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 40,
+              "Organic Search": 28,
+              "Referral": 4,
+              "AI Assistants": 3,
+              "Organic Social": 14,
+              "Email": 3,
+              "Paid Search": 1
+            },
+            "total": 91,
+            "visits": 97,
+            "pageviews": 152
           }
         ],
         "week": [
@@ -47197,10 +47272,10 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 241,
-              "Organic Search": 155,
+              "Direct": 247,
+              "Organic Search": 161,
               "Organic Social": 7,
               "Referral": 30,
               "AI Assistants": 9,
@@ -47209,9 +47284,25 @@
               "Paid Social": 1,
               "Organic Video": 1
             },
-            "total": 441,
-            "visits": 462,
-            "pageviews": 732
+            "total": 453,
+            "visits": 474,
+            "pageviews": 745
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 40,
+              "Organic Search": 28,
+              "Referral": 4,
+              "AI Assistants": 3,
+              "Organic Social": 14,
+              "Email": 3,
+              "Paid Search": 1
+            },
+            "total": 91,
+            "visits": 97,
+            "pageviews": 152
           }
         ],
         "month": [
@@ -47272,34 +47363,24 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Organic Social": 86,
-              "Direct": 476,
-              "Organic Search": 294,
-              "AI Assistants": 22,
-              "Referral": 44,
+              "Organic Social": 100,
+              "Direct": 521,
+              "Organic Search": 328,
+              "AI Assistants": 25,
+              "Referral": 48,
               "Paid Social": 6,
-              "Email": 35,
+              "Email": 38,
               "Organic Video": 2,
-              "Paid Search": 1
+              "Paid Search": 2
             },
-            "total": 954,
-            "visits": 1001,
-            "pageviews": 1480
+            "total": 1056,
+            "visits": 1110,
+            "pageviews": 1645
           }
         ]
       },
       "growthbook.io|compare": {
         "day": [
-          {
-            "period": "2026-09-13",
-            "partial": false,
-            "by_channel": {
-              "Organic Search": 1
-            },
-            "total": 1,
-            "visits": 1,
-            "pageviews": 1
-          },
           {
             "period": "2026-09-14",
             "partial": false,
@@ -48310,13 +48391,25 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 7
+            },
+            "total": 7,
+            "visits": 7,
+            "pageviews": 8
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 4
+              "Direct": 4,
+              "Organic Search": 1,
+              "Paid Search": 1
             },
-            "total": 4,
-            "visits": 4,
-            "pageviews": 4
+            "total": 6,
+            "visits": 6,
+            "pageviews": 9
           }
         ],
         "week": [
@@ -48508,17 +48601,29 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 54,
+              "Direct": 57,
               "Referral": 6,
               "Organic Search": 8,
               "Paid Search": 16,
               "Organic Video": 1
             },
-            "total": 85,
-            "visits": 90,
-            "pageviews": 279
+            "total": 88,
+            "visits": 93,
+            "pageviews": 283
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 4,
+              "Paid Search": 1,
+              "Organic Search": 1
+            },
+            "total": 6,
+            "visits": 6,
+            "pageviews": 9
           }
         ],
         "month": [
@@ -48569,47 +48674,20 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Paid Search": 23,
-              "Direct": 75,
-              "Organic Search": 14,
+              "Paid Search": 24,
+              "Direct": 82,
+              "Organic Search": 15,
               "Referral": 13,
               "Organic Video": 1
             },
-            "total": 125,
-            "visits": 132,
-            "pageviews": 482
+            "total": 134,
+            "visits": 141,
+            "pageviews": 495
           }
         ]
       },
       "growthbook.io|events": {
         "day": [
-          {
-            "period": "2026-09-08",
-            "partial": false,
-            "by_channel": {
-              "Paid Search": 28,
-              "Referral": 16,
-              "Email": 9,
-              "Direct": 3,
-              "AI Assistants": 1
-            },
-            "total": 56,
-            "visits": 58,
-            "pageviews": 77
-          },
-          {
-            "period": "2026-09-09",
-            "partial": false,
-            "by_channel": {
-              "Direct": 17,
-              "Email": 11,
-              "Referral": 8,
-              "Organic Social": 5
-            },
-            "total": 41,
-            "visits": 42,
-            "pageviews": 46
-          },
           {
             "period": "2026-09-10",
             "partial": false,
@@ -49681,6 +49759,30 @@
             "total": 2,
             "visits": 2,
             "pageviews": 2
+          },
+          {
+            "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Referral": 1
+            },
+            "total": 1,
+            "visits": 1,
+            "pageviews": 1
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Referral": 6,
+              "Direct": 10,
+              "Email": 55,
+              "Organic Search": 2,
+              "Organic Social": 2
+            },
+            "total": 75,
+            "visits": 76,
+            "pageviews": 95
           }
         ],
         "week": [
@@ -49891,16 +49993,30 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Referral": 10,
+              "Referral": 11,
               "Organic Search": 2,
               "Direct": 12,
               "AI Assistants": 1
             },
-            "total": 25,
-            "visits": 26,
-            "pageviews": 39
+            "total": 26,
+            "visits": 27,
+            "pageviews": 40
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Referral": 6,
+              "Direct": 10,
+              "Email": 55,
+              "Organic Search": 2,
+              "Organic Social": 2
+            },
+            "total": 75,
+            "visits": 76,
+            "pageviews": 95
           }
         ],
         "month": [
@@ -49955,40 +50071,21 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Referral": 25,
-              "Direct": 26,
-              "Email": 2,
-              "Organic Search": 6,
-              "AI Assistants": 1
+              "Referral": 32,
+              "Direct": 36,
+              "Email": 57,
+              "Organic Search": 8,
+              "AI Assistants": 1,
+              "Organic Social": 2
             },
-            "total": 60,
-            "visits": 61,
-            "pageviews": 78
+            "total": 136,
+            "visits": 138,
+            "pageviews": 174
           }
         ]
       },
       "growthbook.io|podcast": {
         "day": [
-          {
-            "period": "2026-09-12",
-            "partial": false,
-            "by_channel": {
-              "Direct": 2
-            },
-            "total": 2,
-            "visits": 2,
-            "pageviews": 2
-          },
-          {
-            "period": "2026-09-13",
-            "partial": false,
-            "by_channel": {
-              "Direct": 3
-            },
-            "total": 3,
-            "visits": 3,
-            "pageviews": 3
-          },
           {
             "period": "2026-09-14",
             "partial": false,
@@ -51020,6 +51117,28 @@
             "total": 8,
             "visits": 8,
             "pageviews": 11
+          },
+          {
+            "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Organic Search": 2,
+              "AI Assistants": 1,
+              "Direct": 1
+            },
+            "total": 4,
+            "visits": 5,
+            "pageviews": 22
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 3
+            },
+            "total": 3,
+            "visits": 3,
+            "pageviews": 3
           }
         ],
         "week": [
@@ -51219,18 +51338,28 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Organic Search": 17,
-              "Direct": 17,
-              "AI Assistants": 11,
+              "Organic Search": 19,
+              "Direct": 18,
+              "AI Assistants": 12,
               "Organic Social": 2,
               "Referral": 3,
               "Organic Video": 1
             },
-            "total": 51,
-            "visits": 54,
-            "pageviews": 81
+            "total": 55,
+            "visits": 59,
+            "pageviews": 103
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 3
+            },
+            "total": 3,
+            "visits": 3,
+            "pageviews": 3
           }
         ],
         "month": [
@@ -51284,33 +51413,21 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 46,
-              "Organic Search": 27,
+              "Direct": 50,
+              "Organic Search": 29,
               "Referral": 6,
-              "AI Assistants": 13,
+              "AI Assistants": 14,
               "Organic Social": 3,
               "Organic Video": 1
             },
-            "total": 95,
-            "visits": 99,
-            "pageviews": 157
+            "total": 102,
+            "visits": 107,
+            "pageviews": 182
           }
         ]
       },
       "growthbook.io|company": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 10,
-              "Organic Search": 4,
-              "Referral": 4
-            },
-            "total": 18,
-            "visits": 18,
-            "pageviews": 27
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -52361,13 +52478,29 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 6,
+              "Organic Search": 3,
+              "Referral": 1
+            },
+            "total": 10,
+            "visits": 10,
+            "pageviews": 12
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 3
+              "Direct": 12,
+              "Organic Search": 6,
+              "AI Assistants": 1,
+              "Referral": 1,
+              "Paid Search": 1
             },
-            "total": 3,
-            "visits": 3,
-            "pageviews": 3
+            "total": 21,
+            "visits": 21,
+            "pageviews": 36
           }
         ],
         "week": [
@@ -52569,18 +52702,32 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 101,
+              "Direct": 104,
               "Email": 1,
-              "Organic Search": 21,
-              "Referral": 10,
+              "Organic Search": 24,
+              "Referral": 11,
               "AI Assistants": 9,
               "Organic Video": 4
             },
-            "total": 146,
-            "visits": 147,
-            "pageviews": 202
+            "total": 153,
+            "visits": 154,
+            "pageviews": 211
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Organic Search": 6,
+              "Direct": 12,
+              "AI Assistants": 1,
+              "Paid Search": 1,
+              "Referral": 1
+            },
+            "total": 21,
+            "visits": 21,
+            "pageviews": 36
           }
         ],
         "month": [
@@ -52633,33 +52780,22 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 187,
-              "AI Assistants": 15,
-              "Organic Search": 45,
-              "Paid Search": 1,
-              "Referral": 12,
+              "Direct": 202,
+              "AI Assistants": 16,
+              "Organic Search": 54,
+              "Paid Search": 2,
+              "Referral": 14,
               "Email": 1,
               "Organic Video": 4
             },
-            "total": 265,
-            "visits": 270,
-            "pageviews": 431
+            "total": 293,
+            "visits": 298,
+            "pageviews": 476
           }
         ]
       },
       "growthbook.io|conversion_pages": {
         "day": [
-          {
-            "period": "2026-09-11",
-            "partial": false,
-            "by_channel": {
-              "Direct": 3,
-              "AI Assistants": 2
-            },
-            "total": 5,
-            "visits": 5,
-            "pageviews": 17
-          },
           {
             "period": "2026-09-14",
             "partial": false,
@@ -53649,13 +53785,26 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 5,
+              "Paid Social": 1
+            },
+            "total": 6,
+            "visits": 6,
+            "pageviews": 9
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
-              "Direct": 3
+              "Direct": 4,
+              "Organic Search": 2,
+              "Paid Social": 1
             },
-            "total": 3,
-            "visits": 3,
-            "pageviews": 3
+            "total": 7,
+            "visits": 7,
+            "pageviews": 8
           }
         ],
         "week": [
@@ -53848,19 +53997,31 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 32,
+              "Direct": 34,
               "Organic Search": 17,
               "Referral": 6,
-              "Paid Social": 4,
+              "Paid Social": 5,
               "AI Assistants": 3,
               "Organic Social": 2,
               "Email": 1
             },
-            "total": 65,
-            "visits": 66,
-            "pageviews": 101
+            "total": 68,
+            "visits": 69,
+            "pageviews": 107
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 4,
+              "Organic Search": 2,
+              "Paid Social": 1
+            },
+            "total": 7,
+            "visits": 7,
+            "pageviews": 8
           }
         ],
         "month": [
@@ -53915,34 +54076,22 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 75,
-              "Organic Search": 23,
+              "Direct": 81,
+              "Organic Search": 25,
               "Referral": 7,
               "AI Assistants": 5,
-              "Paid Social": 4,
+              "Paid Social": 6,
               "Organic Social": 2,
               "Email": 1
             },
-            "total": 117,
-            "visits": 121,
-            "pageviews": 200
+            "total": 127,
+            "visits": 131,
+            "pageviews": 214
           }
         ]
       },
       "growthbook.io|campaign": {
         "day": [
-          {
-            "period": "2026-09-02",
-            "partial": false,
-            "by_channel": {
-              "Paid Search": 9,
-              "Direct": 2,
-              "Organic Search": 1
-            },
-            "total": 12,
-            "visits": 12,
-            "pageviews": 15
-          },
           {
             "period": "2026-09-03",
             "partial": false,
@@ -54894,9 +55043,19 @@
           },
           {
             "period": "2026-12-13",
-            "partial": true,
+            "partial": false,
             "by_channel": {
               "Paid Social": 1
+            },
+            "total": 1,
+            "visits": 1,
+            "pageviews": 1
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Paid Search": 1
             },
             "total": 1,
             "visits": 1,
@@ -55077,7 +55236,7 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
               "Paid Social": 15,
               "Paid Search": 11,
@@ -55086,6 +55245,16 @@
             "total": 27,
             "visits": 27,
             "pageviews": 29
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Paid Search": 1
+            },
+            "total": 1,
+            "visits": 1,
+            "pageviews": 1
           }
         ],
         "month": [
@@ -55135,41 +55304,17 @@
             "partial": true,
             "by_channel": {
               "Paid Social": 22,
-              "Paid Search": 18,
+              "Paid Search": 19,
               "Direct": 4
             },
-            "total": 44,
-            "visits": 44,
-            "pageviews": 47
+            "total": 45,
+            "visits": 45,
+            "pageviews": 48
           }
         ]
       },
       "growthbook.io|unknown": {
         "day": [
-          {
-            "period": "2026-09-14",
-            "partial": false,
-            "by_channel": {
-              "Direct": 14,
-              "Organic Search": 5,
-              "Referral": 2
-            },
-            "total": 21,
-            "visits": 21,
-            "pageviews": 0
-          },
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 6,
-              "Organic Search": 3,
-              "Referral": 1
-            },
-            "total": 10,
-            "visits": 10,
-            "pageviews": 0
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -56218,6 +56363,29 @@
             "total": 2,
             "visits": 2,
             "pageviews": 0
+          },
+          {
+            "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 1
+            },
+            "total": 1,
+            "visits": 1,
+            "pageviews": 0
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 11,
+              "Referral": 6,
+              "Organic Search": 4,
+              "Paid Search": 1
+            },
+            "total": 22,
+            "visits": 24,
+            "pageviews": 1
           }
         ],
         "week": [
@@ -56416,16 +56584,29 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 76,
+              "Direct": 77,
               "Referral": 11,
               "Organic Search": 6,
               "Paid Search": 5
             },
-            "total": 98,
-            "visits": 106,
+            "total": 99,
+            "visits": 107,
             "pageviews": 0
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 11,
+              "Referral": 6,
+              "Organic Search": 4,
+              "Paid Search": 1
+            },
+            "total": 22,
+            "visits": 24,
+            "pageviews": 1
           }
         ],
         "month": [
@@ -56480,35 +56661,21 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Referral": 18,
-              "Direct": 132,
-              "Organic Search": 21,
-              "Paid Search": 8,
+              "Referral": 24,
+              "Direct": 144,
+              "Organic Search": 25,
+              "Paid Search": 9,
               "AI Assistants": 1,
               "Organic Social": 1
             },
-            "total": 181,
-            "visits": 189,
-            "pageviews": 0
+            "total": 204,
+            "visits": 214,
+            "pageviews": 1
           }
         ]
       },
       "growthbook.io|other": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Direct": 7,
-              "Organic Search": 1,
-              "Email": 1,
-              "Paid Search": 1,
-              "Referral": 1
-            },
-            "total": 11,
-            "visits": 12,
-            "pageviews": 31
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -57581,14 +57748,27 @@
           },
           {
             "period": "2026-12-13",
+            "partial": false,
+            "by_channel": {
+              "Direct": 19,
+              "Organic Search": 2,
+              "Referral": 1
+            },
+            "total": 22,
+            "visits": 23,
+            "pageviews": 26
+          },
+          {
+            "period": "2026-12-14",
             "partial": true,
             "by_channel": {
               "Direct": 12,
-              "Organic Search": 2
+              "Organic Search": 3,
+              "Referral": 2
             },
-            "total": 14,
-            "visits": 14,
-            "pageviews": 17
+            "total": 17,
+            "visits": 17,
+            "pageviews": 25
           }
         ],
         "week": [
@@ -57805,10 +57985,10 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 84,
-              "Referral": 17,
+              "Direct": 91,
+              "Referral": 18,
               "Organic Search": 17,
               "Organic Video": 5,
               "Email": 5,
@@ -57816,9 +57996,21 @@
               "Paid Search": 1,
               "Organic Social": 1
             },
-            "total": 132,
-            "visits": 135,
-            "pageviews": 198
+            "total": 140,
+            "visits": 144,
+            "pageviews": 207
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 12,
+              "Organic Search": 3,
+              "Referral": 2
+            },
+            "total": 17,
+            "visits": 17,
+            "pageviews": 25
           }
         ],
         "month": [
@@ -57877,9 +58069,9 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 663,
-              "Organic Search": 48,
-              "Referral": 46,
+              "Direct": 682,
+              "Organic Search": 51,
+              "Referral": 49,
               "Email": 10,
               "Organic Social": 6,
               "Organic Video": 5,
@@ -57887,29 +58079,14 @@
               "Paid Other": 3,
               "Paid Search": 2
             },
-            "total": 786,
-            "visits": 829,
-            "pageviews": 1111
+            "total": 811,
+            "visits": 855,
+            "pageviews": 1145
           }
         ]
       },
       "docs.growthbook.io|total": {
         "day": [
-          {
-            "period": "2026-09-15",
-            "partial": false,
-            "by_channel": {
-              "Organic Search": 169,
-              "Direct": 166,
-              "Referral": 72,
-              "Organic Social": 13,
-              "AI Assistants": 2,
-              "Email": 1
-            },
-            "total": 405,
-            "visits": 472,
-            "pageviews": 1170
-          },
           {
             "period": "2026-09-16",
             "partial": false,
@@ -59192,16 +59369,30 @@
           },
           {
             "period": "2026-12-13",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 26,
-              "Organic Search": 7,
-              "Referral": 7,
+              "Direct": 66,
+              "Organic Search": 26,
+              "Referral": 22,
               "AI Assistants": 1
             },
-            "total": 41,
-            "visits": 44,
-            "pageviews": 83
+            "total": 114,
+            "visits": 121,
+            "pageviews": 248
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 103,
+              "Organic Search": 109,
+              "Referral": 38,
+              "AI Assistants": 5,
+              "Organic Social": 6
+            },
+            "total": 253,
+            "visits": 282,
+            "pageviews": 598
           }
         ],
         "week": [
@@ -59412,19 +59603,33 @@
           },
           {
             "period": "2026-12-07",
-            "partial": true,
+            "partial": false,
             "by_channel": {
-              "Direct": 990,
-              "Organic Search": 463,
-              "Referral": 221,
+              "Direct": 1030,
+              "Organic Search": 482,
+              "Referral": 236,
               "Organic Social": 34,
               "AI Assistants": 18,
               "Email": 16,
               "Paid Search": 3
             },
-            "total": 1691,
-            "visits": 1902,
-            "pageviews": 4005
+            "total": 1764,
+            "visits": 1979,
+            "pageviews": 4170
+          },
+          {
+            "period": "2026-12-14",
+            "partial": true,
+            "by_channel": {
+              "Direct": 103,
+              "Organic Search": 109,
+              "Referral": 38,
+              "AI Assistants": 5,
+              "Organic Social": 6
+            },
+            "total": 253,
+            "visits": 282,
+            "pageviews": 598
           }
         ],
         "month": [
@@ -59483,26 +59688,26 @@
             "period": "2026-12-01",
             "partial": true,
             "by_channel": {
-              "Direct": 1697,
-              "Organic Search": 915,
-              "Referral": 404,
+              "Direct": 1837,
+              "Organic Search": 1042,
+              "Referral": 457,
               "Email": 38,
-              "Organic Social": 59,
-              "AI Assistants": 34,
+              "Organic Social": 65,
+              "AI Assistants": 39,
               "Paid Search": 4
             },
-            "total": 3047,
-            "visits": 3422,
-            "pageviews": 7297
+            "total": 3366,
+            "visits": 3780,
+            "pageviews": 8060
           }
         ]
       }
     },
     "data_through": {
-      "docs.growthbook.io": "2026-12-13",
-      "growthbook.io": "2026-12-13"
+      "docs.growthbook.io": "2026-12-14",
+      "growthbook.io": "2026-12-14"
     },
-    "updated_at": "2026-12-13T17:29:06+00:00"
+    "updated_at": "2026-12-14T22:56:27+00:00"
   },
   "search_alignment": {
     "report_week": {
@@ -61180,6 +61385,11 @@
         "key": "signup_click",
         "label": "Sign-up click",
         "caveat": "a click on the sign-up CTA, not a completed sign-up"
+      },
+      {
+        "key": "self_host_click",
+        "label": "Self-host click",
+        "caveat": "a click on a self-host button, not a completed install"
       }
     ],
     "sections": [
@@ -61293,19 +61503,6 @@
     "series": {
       "growthbook.io|total": {
         "day": [
-          {
-            "period": "2026-09-11",
-            "cells": {
-              "demo_request": {
-                "Direct": 2,
-                "Paid Search": 1
-              },
-              "contact_sales": {
-                "AI Assistants": 1
-              }
-            },
-            "partial": false
-          },
           {
             "period": "2026-09-13",
             "cells": {
@@ -62753,6 +62950,9 @@
               },
               "contact_sales": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Email": 1
               }
             },
             "partial": false
@@ -62770,6 +62970,10 @@
                 "Direct": 1
               },
               "contact_sales": {
+                "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 3,
                 "Direct": 1
               }
             },
@@ -62794,6 +62998,10 @@
                 "Direct": 9,
                 "AI Assistants": 1,
                 "Referral": 1
+              },
+              "self_host_click": {
+                "Organic Search": 1,
+                "Direct": 1
               }
             },
             "partial": false
@@ -62820,6 +63028,10 @@
               },
               "live_demo": {
                 "Referral": 1
+              },
+              "self_host_click": {
+                "Direct": 1,
+                "Organic Search": 1
               }
             },
             "partial": false
@@ -62851,6 +63063,10 @@
               },
               "live_demo": {
                 "Paid Search": 1
+              },
+              "self_host_click": {
+                "Direct": 2,
+                "Paid Search": 1
               }
             },
             "partial": false
@@ -62876,6 +63092,10 @@
               },
               "live_demo": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 2,
+                "Direct": 2
               }
             },
             "partial": false
@@ -62894,6 +63114,9 @@
               },
               "other_form": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Organic Search": 3
               }
             },
             "partial": false
@@ -62915,6 +63138,11 @@
                 "Direct": 6,
                 "Paid Search": 5,
                 "Organic Social": 1
+              },
+              "self_host_click": {
+                "Organic Search": 5,
+                "Direct": 1,
+                "Paid Search": 1
               }
             },
             "partial": false
@@ -62926,6 +63154,10 @@
                 "Organic Search": 7,
                 "Direct": 3,
                 "Paid Search": 1
+              },
+              "self_host_click": {
+                "Organic Search": 1,
+                "Direct": 1
               }
             },
             "partial": false
@@ -62934,11 +63166,43 @@
             "period": "2026-12-13",
             "cells": {
               "contact_sales": {
-                "Direct": 1
+                "Direct": 2,
+                "Referral": 1
               },
               "signup_click": {
+                "Organic Search": 5,
+                "Direct": 7
+              },
+              "self_host_click": {
+                "Organic Search": 2,
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "demo_request": {
                 "Organic Search": 1,
+                "Paid Search": 1,
                 "Direct": 2
+              },
+              "contact_sales": {
+                "Organic Search": 2,
+                "AI Assistants": 1
+              },
+              "live_demo": {
+                "Organic Search": 1
+              },
+              "signup_click": {
+                "Organic Search": 8,
+                "Direct": 6,
+                "Referral": 2,
+                "Paid Search": 4
+              },
+              "self_host_click": {
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -63396,6 +63660,11 @@
               },
               "asset_download": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 4,
+                "Direct": 2,
+                "Email": 1
               }
             },
             "partial": false
@@ -63408,12 +63677,13 @@
                 "Direct": 4
               },
               "contact_sales": {
-                "Direct": 10,
-                "Organic Search": 1
+                "Direct": 11,
+                "Organic Search": 1,
+                "Referral": 1
               },
               "signup_click": {
-                "Organic Search": 67,
-                "Direct": 48,
+                "Organic Search": 71,
+                "Direct": 53,
                 "Paid Search": 21,
                 "Referral": 8,
                 "AI Assistants": 3,
@@ -63436,6 +63706,38 @@
               },
               "other_form": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Organic Search": 14,
+                "Direct": 8,
+                "Paid Search": 2
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "contact_sales": {
+                "Organic Search": 2,
+                "AI Assistants": 1
+              },
+              "demo_request": {
+                "Paid Search": 1,
+                "Organic Search": 1,
+                "Direct": 2
+              },
+              "live_demo": {
+                "Organic Search": 1
+              },
+              "signup_click": {
+                "Organic Search": 8,
+                "Direct": 6,
+                "Referral": 2,
+                "Paid Search": 4
+              },
+              "self_host_click": {
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -63577,30 +63879,32 @@
             "period": "2026-12-01",
             "cells": {
               "demo_request": {
-                "Direct": 16,
-                "Organic Search": 5,
-                "Paid Search": 4
+                "Direct": 18,
+                "Organic Search": 6,
+                "Paid Search": 5
               },
               "live_demo": {
                 "Direct": 5,
-                "Organic Search": 2,
+                "Organic Search": 3,
                 "Email": 1,
                 "Paid Search": 2,
                 "Referral": 3,
                 "Organic Social": 1
               },
               "signup_click": {
-                "Organic Search": 138,
-                "Direct": 103,
-                "Paid Search": 36,
-                "Referral": 24,
+                "Organic Search": 150,
+                "Direct": 114,
+                "Paid Search": 40,
+                "Referral": 26,
                 "Organic Social": 3,
                 "AI Assistants": 7,
                 "Email": 1
               },
               "contact_sales": {
-                "Direct": 14,
-                "Organic Search": 3
+                "Direct": 15,
+                "Organic Search": 5,
+                "AI Assistants": 1,
+                "Referral": 1
               },
               "newsletter": {
                 "Direct": 6,
@@ -63611,6 +63915,12 @@
               },
               "other_form": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Organic Search": 20,
+                "Direct": 10,
+                "Paid Search": 2,
+                "Email": 1
               }
             },
             "partial": true
@@ -63619,15 +63929,6 @@
       },
       "growthbook.io|home": {
         "day": [
-          {
-            "period": "2026-09-07",
-            "cells": {
-              "contact_sales": {
-                "Direct": 1
-              }
-            },
-            "partial": false
-          },
           {
             "period": "2026-09-08",
             "cells": {
@@ -64803,6 +65104,10 @@
                 "Organic Search": 5,
                 "Referral": 1,
                 "Direct": 4
+              },
+              "self_host_click": {
+                "Organic Search": 3,
+                "Direct": 1
               }
             },
             "partial": false
@@ -64820,6 +65125,9 @@
               },
               "contact_sales": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Direct": 1
               }
             },
             "partial": false
@@ -64839,6 +65147,9 @@
               },
               "newsletter": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 1
               }
             },
             "partial": false
@@ -64869,6 +65180,10 @@
               },
               "live_demo": {
                 "Paid Search": 1
+              },
+              "self_host_click": {
+                "Direct": 1,
+                "Paid Search": 1
               }
             },
             "partial": false
@@ -64887,6 +65202,10 @@
               },
               "contact_sales": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 2,
+                "Direct": 2
               }
             },
             "partial": false
@@ -64899,6 +65218,9 @@
                 "Referral": 3,
                 "Direct": 8,
                 "Paid Search": 3
+              },
+              "self_host_click": {
+                "Organic Search": 3
               }
             },
             "partial": false
@@ -64920,6 +65242,11 @@
                 "Direct": 6,
                 "Paid Search": 3,
                 "Organic Social": 1
+              },
+              "self_host_click": {
+                "Organic Search": 5,
+                "Direct": 1,
+                "Paid Search": 1
               }
             },
             "partial": false
@@ -64938,8 +65265,42 @@
             "period": "2026-12-13",
             "cells": {
               "signup_click": {
+                "Organic Search": 4,
+                "Direct": 5
+              },
+              "contact_sales": {
+                "Referral": 1
+              },
+              "self_host_click": {
+                "Organic Search": 2,
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "contact_sales": {
+                "AI Assistants": 1,
+                "Organic Search": 1
+              },
+              "demo_request": {
+                "Paid Search": 1,
                 "Organic Search": 1,
-                "Direct": 2
+                "Direct": 1
+              },
+              "live_demo": {
+                "Organic Search": 1
+              },
+              "signup_click": {
+                "Organic Search": 5,
+                "Direct": 4,
+                "Referral": 1,
+                "Paid Search": 4
+              },
+              "self_host_click": {
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -65304,6 +65665,10 @@
                 "Direct": 3,
                 "Organic Search": 3,
                 "Paid Search": 2
+              },
+              "self_host_click": {
+                "Organic Search": 3,
+                "Direct": 2
               }
             },
             "partial": false
@@ -65312,8 +65677,8 @@
             "period": "2026-12-07",
             "cells": {
               "signup_click": {
-                "Organic Search": 54,
-                "Direct": 38,
+                "Organic Search": 57,
+                "Direct": 41,
                 "Paid Search": 14,
                 "Referral": 7,
                 "Organic Social": 2,
@@ -65328,7 +65693,8 @@
                 "Direct": 2
               },
               "contact_sales": {
-                "Direct": 5
+                "Direct": 5,
+                "Referral": 1
               },
               "asset_download": {
                 "Direct": 2
@@ -65336,6 +65702,38 @@
               "live_demo": {
                 "Paid Search": 1,
                 "Organic Social": 1
+              },
+              "self_host_click": {
+                "Organic Search": 13,
+                "Direct": 5,
+                "Paid Search": 2
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "demo_request": {
+                "Paid Search": 1,
+                "Organic Search": 1,
+                "Direct": 1
+              },
+              "live_demo": {
+                "Organic Search": 1
+              },
+              "contact_sales": {
+                "AI Assistants": 1,
+                "Organic Search": 1
+              },
+              "signup_click": {
+                "Organic Search": 5,
+                "Direct": 4,
+                "Referral": 1,
+                "Paid Search": 4
+              },
+              "self_host_click": {
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -65453,32 +65851,40 @@
             "period": "2026-12-01",
             "cells": {
               "demo_request": {
-                "Direct": 5,
-                "Organic Search": 5,
-                "Paid Search": 4
+                "Direct": 6,
+                "Organic Search": 6,
+                "Paid Search": 5
               },
               "signup_click": {
-                "Organic Search": 112,
-                "Direct": 74,
-                "Paid Search": 25,
-                "Referral": 21,
+                "Organic Search": 120,
+                "Direct": 81,
+                "Paid Search": 29,
+                "Referral": 22,
                 "Organic Social": 3,
                 "AI Assistants": 4
               },
               "live_demo": {
                 "Paid Search": 2,
                 "Direct": 1,
-                "Organic Social": 1
+                "Organic Social": 1,
+                "Organic Search": 1
               },
               "contact_sales": {
-                "Organic Search": 1,
-                "Direct": 5
+                "Organic Search": 2,
+                "Direct": 5,
+                "AI Assistants": 1,
+                "Referral": 1
               },
               "newsletter": {
                 "Direct": 2
               },
               "asset_download": {
                 "Direct": 2
+              },
+              "self_host_click": {
+                "Organic Search": 18,
+                "Direct": 7,
+                "Paid Search": 2
               }
             },
             "partial": true
@@ -66008,7 +66414,7 @@
                 "Direct": 1
               }
             },
-            "partial": true
+            "partial": false
           }
         ],
         "month": [
@@ -66600,6 +67006,9 @@
             "cells": {
               "signup_click": {
                 "Direct": 3
+              },
+              "self_host_click": {
+                "Organic Search": 1
               }
             },
             "partial": false
@@ -66623,6 +67032,9 @@
               "signup_click": {
                 "Direct": 2,
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Direct": 1
               }
             },
             "partial": false
@@ -66648,6 +67060,38 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-12",
+            "cells": {
+              "self_host_click": {
+                "Organic Search": 1,
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-13",
+            "cells": {
+              "signup_click": {
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Direct": 1,
+                "Organic Search": 1
+              },
+              "demo_request": {
+                "Direct": 1
+              }
+            },
+            "partial": true
           }
         ],
         "week": [
@@ -66832,6 +67276,9 @@
               },
               "live_demo": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Organic Search": 1
               }
             },
             "partial": false
@@ -66840,13 +67287,30 @@
             "period": "2026-12-07",
             "cells": {
               "signup_click": {
-                "Direct": 7,
+                "Direct": 8,
                 "Organic Search": 5
               },
               "demo_request": {
                 "Direct": 1
               },
               "live_demo": {
+                "Direct": 1
+              },
+              "self_host_click": {
+                "Direct": 2,
+                "Organic Search": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Direct": 1,
+                "Organic Search": 1
+              },
+              "demo_request": {
                 "Direct": 1
               }
             },
@@ -66924,11 +67388,15 @@
                 "Direct": 2
               },
               "signup_click": {
-                "Direct": 18,
-                "Organic Search": 7
+                "Direct": 20,
+                "Organic Search": 8
               },
               "demo_request": {
-                "Direct": 1
+                "Direct": 2
+              },
+              "self_host_click": {
+                "Direct": 2,
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -67327,6 +67795,15 @@
             "partial": false
           },
           {
+            "period": "2026-12-07",
+            "cells": {
+              "self_host_click": {
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
             "period": "2026-12-09",
             "cells": {
               "signup_click": {
@@ -67364,6 +67841,24 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-13",
+            "cells": {
+              "signup_click": {
+                "Organic Search": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Organic Search": 2
+              }
+            },
+            "partial": true
           }
         ],
         "week": [
@@ -67515,10 +68010,22 @@
             "period": "2026-12-07",
             "cells": {
               "signup_click": {
-                "Organic Search": 5
+                "Organic Search": 6
               },
               "live_demo": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Organic Search": 2
               }
             },
             "partial": true
@@ -67587,11 +68094,14 @@
                 "Organic Search": 2
               },
               "signup_click": {
-                "Organic Search": 12,
+                "Organic Search": 15,
                 "AI Assistants": 1,
                 "Direct": 1
               },
               "demo_request": {
+                "Direct": 1
+              },
+              "self_host_click": {
                 "Direct": 1
               }
             },
@@ -67877,6 +68387,9 @@
             "cells": {
               "newsletter": {
                 "Direct": 1
+              },
+              "self_host_click": {
+                "Email": 1
               }
             },
             "partial": false
@@ -68075,6 +68588,9 @@
               },
               "signup_click": {
                 "Email": 1
+              },
+              "self_host_click": {
+                "Email": 1
               }
             },
             "partial": false
@@ -68093,7 +68609,7 @@
                 "Organic Search": 1
               }
             },
-            "partial": true
+            "partial": false
           }
         ],
         "month": [
@@ -68171,6 +68687,9 @@
               },
               "other_form": {
                 "Organic Search": 1
+              },
+              "self_host_click": {
+                "Email": 1
               }
             },
             "partial": true
@@ -68447,7 +68966,7 @@
                 "Paid Search": 1
               }
             },
-            "partial": true
+            "partial": false
           }
         ],
         "month": [
@@ -68742,6 +69261,15 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Referral": 1
+              }
+            },
+            "partial": true
           }
         ],
         "week": [
@@ -68887,6 +69415,15 @@
                 "Referral": 1
               }
             },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Referral": 1
+              }
+            },
             "partial": true
           }
         ],
@@ -68956,7 +69493,7 @@
                 "Referral": 3
               },
               "signup_click": {
-                "Referral": 1
+                "Referral": 2
               }
             },
             "partial": true
@@ -69077,6 +69614,15 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-13",
+            "cells": {
+              "signup_click": {
+                "Direct": 1
+              }
+            },
+            "partial": false
           }
         ],
         "week": [
@@ -69115,6 +69661,15 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-07",
+            "cells": {
+              "signup_click": {
+                "Direct": 1
+              }
+            },
+            "partial": false
           }
         ],
         "month": [
@@ -69147,6 +69702,15 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-01",
+            "cells": {
+              "signup_click": {
+                "Direct": 1
+              }
+            },
+            "partial": true
           }
         ]
       },
@@ -69847,6 +70411,15 @@
                 "Direct": 1
               }
             },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "contact_sales": {
+                "Organic Search": 1
+              }
+            },
             "partial": true
           }
         ],
@@ -70085,6 +70658,15 @@
                 "Organic Search": 1
               }
             },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "contact_sales": {
+                "Organic Search": 1
+              }
+            },
             "partial": true
           }
         ],
@@ -70161,7 +70743,7 @@
               },
               "contact_sales": {
                 "Direct": 7,
-                "Organic Search": 1
+                "Organic Search": 2
               },
               "live_demo": {
                 "Direct": 2
@@ -70635,6 +71217,24 @@
               }
             },
             "partial": false
+          },
+          {
+            "period": "2026-12-13",
+            "cells": {
+              "contact_sales": {
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
+                "Direct": 1
+              }
+            },
+            "partial": true
           }
         ],
         "week": [
@@ -70785,10 +71385,19 @@
             "period": "2026-12-07",
             "cells": {
               "contact_sales": {
-                "Direct": 1
+                "Direct": 2
               },
               "signup_click": {
                 "Paid Search": 2,
+                "Direct": 1
+              }
+            },
+            "partial": false
+          },
+          {
+            "period": "2026-12-14",
+            "cells": {
+              "signup_click": {
                 "Direct": 1
               }
             },
@@ -70851,14 +71460,14 @@
             "cells": {
               "signup_click": {
                 "Organic Search": 1,
-                "Direct": 2,
+                "Direct": 3,
                 "Paid Search": 2
               },
               "demo_request": {
                 "Direct": 1
               },
               "contact_sales": {
-                "Direct": 2
+                "Direct": 3
               },
               "newsletter": {
                 "Direct": 1
@@ -71218,7 +71827,7 @@
                 "Organic Search": 1
               }
             },
-            "partial": true
+            "partial": false
           }
         ],
         "month": [
@@ -71387,11 +71996,12 @@
       }
     },
     "caveats": {
-      "signup_click": "a click on the sign-up CTA, not a completed sign-up"
+      "signup_click": "a click on the sign-up CTA, not a completed sign-up",
+      "self_host_click": "a click on a self-host button, not a completed install"
     },
     "data_through": {
-      "docs.growthbook.io": "2026-12-13",
-      "growthbook.io": "2026-12-13"
+      "docs.growthbook.io": "2026-12-14",
+      "growthbook.io": "2026-12-14"
     }
   },
   "conversion_pages": {
@@ -71404,6 +72014,11 @@
       {
         "key": "signup_click",
         "label": "Sign-up click",
+        "high_intent": true
+      },
+      {
+        "key": "self_host_click",
+        "label": "Self-host click",
         "high_intent": true
       },
       {
@@ -71440,20 +72055,21 @@
     "totals": {
       "pages": 493,
       "visitors": 10656,
-      "high_intent": 72,
-      "per_1k": 6.8,
+      "high_intent": 73,
+      "per_1k": 6.9,
       "other_forms": 4,
       "excluded_forms": 431
     },
     "all_totals": {
       "pages": 967,
-      "converting_pages": 66,
+      "converting_pages": 67,
       "visitors": 49115,
-      "high_intent": 1404,
+      "high_intent": 1411,
       "signup_click": 1225,
+      "self_host_click": 7,
       "sales": 179,
       "other_forms": 40,
-      "per_1k": 28.6
+      "per_1k": 28.7
     },
     "sections": [
       {
@@ -71462,11 +72078,12 @@
         "pages": 1,
         "converting_pages": 1,
         "visitors": 30089,
-        "high_intent": 1008,
+        "high_intent": 1013,
         "signup_click": 930,
+        "self_host_click": 5,
         "sales": 78,
         "other_forms": 11,
-        "per_1k": 33.5,
+        "per_1k": 33.7,
         "top_page": "/"
       },
       {
@@ -71477,6 +72094,7 @@
         "visitors": 1892,
         "high_intent": 58,
         "signup_click": 56,
+        "self_host_click": 0,
         "sales": 2,
         "other_forms": 6,
         "per_1k": 30.7,
@@ -71488,11 +72106,12 @@
         "pages": 5,
         "converting_pages": 1,
         "visitors": 1735,
-        "high_intent": 95,
+        "high_intent": 96,
         "signup_click": 82,
+        "self_host_click": 1,
         "sales": 13,
         "other_forms": 0,
-        "per_1k": 54.8,
+        "per_1k": 55.3,
         "top_page": "/pricing"
       },
       {
@@ -71503,6 +72122,7 @@
         "visitors": 7490,
         "high_intent": 62,
         "signup_click": 55,
+        "self_host_click": 0,
         "sales": 7,
         "other_forms": 1,
         "per_1k": 8.3,
@@ -71512,13 +72132,14 @@
         "key": "blog",
         "label": "Blog",
         "pages": 233,
-        "converting_pages": 10,
+        "converting_pages": 11,
         "visitors": 3477,
-        "high_intent": 12,
+        "high_intent": 13,
         "signup_click": 11,
+        "self_host_click": 1,
         "sales": 1,
         "other_forms": 12,
-        "per_1k": 3.5,
+        "per_1k": 3.7,
         "top_page": "/blog/run-multiple-experiments-trustworthy-results"
       },
       {
@@ -71529,6 +72150,7 @@
         "visitors": 288,
         "high_intent": 13,
         "signup_click": 12,
+        "self_host_click": 0,
         "sales": 1,
         "other_forms": 1,
         "per_1k": 45.1,
@@ -71542,6 +72164,7 @@
         "visitors": 366,
         "high_intent": 22,
         "signup_click": 5,
+        "self_host_click": 0,
         "sales": 17,
         "other_forms": 0,
         "per_1k": 60.1,
@@ -71555,6 +72178,7 @@
         "visitors": 397,
         "high_intent": 1,
         "signup_click": 0,
+        "self_host_click": 0,
         "sales": 1,
         "other_forms": 2,
         "per_1k": 2.5,
@@ -71568,6 +72192,7 @@
         "visitors": 918,
         "high_intent": 2,
         "signup_click": 1,
+        "self_host_click": 0,
         "sales": 1,
         "other_forms": 0,
         "per_1k": 2.2,
@@ -71581,6 +72206,7 @@
         "visitors": 331,
         "high_intent": 68,
         "signup_click": 21,
+        "self_host_click": 0,
         "sales": 47,
         "other_forms": 1,
         "per_1k": 205.4,
@@ -71594,6 +72220,7 @@
         "visitors": 160,
         "high_intent": 4,
         "signup_click": 4,
+        "self_host_click": 0,
         "sales": 0,
         "other_forms": 0,
         "per_1k": 25.0,
@@ -71607,6 +72234,7 @@
         "visitors": 636,
         "high_intent": 46,
         "signup_click": 38,
+        "self_host_click": 0,
         "sales": 8,
         "other_forms": 1,
         "per_1k": 72.3,
@@ -71620,6 +72248,7 @@
         "visitors": 1336,
         "high_intent": 13,
         "signup_click": 10,
+        "self_host_click": 0,
         "sales": 3,
         "other_forms": 5,
         "per_1k": 9.7,
@@ -71635,6 +72264,7 @@
         "visitors": 642,
         "high_intent": 20,
         "signup_click": 19,
+        "self_host_click": 0,
         "sales": 1,
         "other_forms": 0,
         "per_1k": 31.2,
@@ -71651,6 +72281,7 @@
         "visitors": 732,
         "high_intent": 5,
         "signup_click": 5,
+        "self_host_click": 0,
         "sales": 0,
         "other_forms": 1,
         "per_1k": 6.8,
@@ -71667,6 +72298,7 @@
         "visitors": 6398,
         "high_intent": 38,
         "signup_click": 33,
+        "self_host_click": 0,
         "sales": 5,
         "other_forms": 1,
         "per_1k": 5.9,
@@ -71679,17 +72311,18 @@
         "key": "blog_other",
         "label": "Other blog posts (product, customers, how-tos)",
         "pages": 213,
-        "converting_pages": 7,
+        "converting_pages": 8,
         "visitors": 2884,
-        "high_intent": 9,
+        "high_intent": 10,
         "signup_click": 8,
+        "self_host_click": 1,
         "sales": 1,
         "other_forms": 2,
-        "per_1k": 3.1,
+        "per_1k": 3.5,
         "top_page": "/blog/run-multiple-experiments-trustworthy-results",
-        "top_page_share": 22,
-        "per_1k_ex_top": 2.5,
-        "small": true
+        "top_page_share": 20,
+        "per_1k_ex_top": 2.8,
+        "small": false
       }
     ],
     "pages": [
@@ -71700,15 +72333,16 @@
         "type": null,
         "visitors": 30089,
         "signup_click": 930,
+        "self_host_click": 5,
         "demo_request": 48,
         "contact_sales": 19,
         "live_demo": 11,
         "newsletter": 6,
         "asset_download": 0,
         "other_form": 5,
-        "high_intent": 1008,
+        "high_intent": 1013,
         "other_forms": 11,
-        "per_1k": 33.5
+        "per_1k": 33.7
       },
       {
         "url": "/pricing",
@@ -71717,15 +72351,16 @@
         "type": null,
         "visitors": 1727,
         "signup_click": 82,
+        "self_host_click": 1,
         "demo_request": 8,
         "contact_sales": 2,
         "live_demo": 3,
         "newsletter": 0,
         "asset_download": 0,
         "other_form": 0,
-        "high_intent": 95,
+        "high_intent": 96,
         "other_forms": 0,
-        "per_1k": 55.0
+        "per_1k": 55.6
       },
       {
         "url": "",
@@ -71734,6 +72369,7 @@
         "type": null,
         "visitors": 636,
         "signup_click": 38,
+        "self_host_click": 0,
         "demo_request": 5,
         "contact_sales": 2,
         "live_demo": 1,
@@ -71751,6 +72387,7 @@
         "type": null,
         "visitors": 173,
         "signup_click": 10,
+        "self_host_click": 0,
         "demo_request": 22,
         "contact_sales": 0,
         "live_demo": 6,
@@ -71768,6 +72405,7 @@
         "type": "explainers",
         "visitors": 1141,
         "signup_click": 27,
+        "self_host_click": 0,
         "demo_request": 3,
         "contact_sales": 0,
         "live_demo": 1,
@@ -71785,6 +72423,7 @@
         "type": null,
         "visitors": 105,
         "signup_click": 4,
+        "self_host_click": 0,
         "demo_request": 3,
         "contact_sales": 0,
         "live_demo": 14,
@@ -71802,6 +72441,7 @@
         "type": null,
         "visitors": 73,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 19,
         "live_demo": 0,
@@ -71819,6 +72459,7 @@
         "type": null,
         "visitors": 599,
         "signup_click": 17,
+        "self_host_click": 0,
         "demo_request": 1,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71836,6 +72477,7 @@
         "type": null,
         "visitors": 207,
         "signup_click": 18,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71853,6 +72495,7 @@
         "type": "lists",
         "visitors": 107,
         "signup_click": 14,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71870,6 +72513,7 @@
         "type": null,
         "visitors": 85,
         "signup_click": 11,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71887,6 +72531,7 @@
         "type": null,
         "visitors": 71,
         "signup_click": 5,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71904,6 +72549,7 @@
         "type": null,
         "visitors": 60,
         "signup_click": 5,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71921,6 +72567,7 @@
         "type": null,
         "visitors": 188,
         "signup_click": 4,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71938,6 +72585,7 @@
         "type": null,
         "visitors": 116,
         "signup_click": 4,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71955,6 +72603,7 @@
         "type": null,
         "visitors": 116,
         "signup_click": 3,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71972,6 +72621,7 @@
         "type": null,
         "visitors": 32,
         "signup_click": 3,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -71989,6 +72639,7 @@
         "type": null,
         "visitors": 36,
         "signup_click": 3,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72006,6 +72657,7 @@
         "type": null,
         "visitors": 26,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 1,
         "live_demo": 0,
@@ -72023,6 +72675,7 @@
         "type": null,
         "visitors": 244,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72040,6 +72693,7 @@
         "type": "explainers",
         "visitors": 155,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72057,6 +72711,7 @@
         "type": null,
         "visitors": 93,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72074,6 +72729,7 @@
         "type": "blog_other",
         "visitors": 73,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72091,6 +72747,7 @@
         "type": null,
         "visitors": 64,
         "signup_click": 2,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72108,6 +72765,7 @@
         "type": "blog_other",
         "visitors": 42,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 1,
@@ -72125,6 +72783,7 @@
         "type": null,
         "visitors": 19,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 1,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72142,6 +72801,7 @@
         "type": null,
         "visitors": 13,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 2,
         "live_demo": 0,
@@ -72159,6 +72819,7 @@
         "type": null,
         "visitors": 85,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 1,
@@ -72176,6 +72837,7 @@
         "type": "alternatives",
         "visitors": 49,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72193,6 +72855,7 @@
         "type": null,
         "visitors": 44,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72210,6 +72873,7 @@
         "type": "explainers",
         "visitors": 1089,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72227,6 +72891,7 @@
         "type": null,
         "visitors": 563,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72244,6 +72909,7 @@
         "type": "blog_other",
         "visitors": 262,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72261,6 +72927,7 @@
         "type": "blog_other",
         "visitors": 196,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72278,6 +72945,7 @@
         "type": null,
         "visitors": 119,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72295,6 +72963,7 @@
         "type": "explainers",
         "visitors": 85,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72312,6 +72981,7 @@
         "type": "alternatives",
         "visitors": 83,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72329,6 +72999,7 @@
         "type": "lists",
         "visitors": 65,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72346,6 +73017,7 @@
         "type": null,
         "visitors": 60,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72363,6 +73035,7 @@
         "type": null,
         "visitors": 60,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 1,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72380,6 +73053,7 @@
         "type": null,
         "visitors": 59,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72391,12 +73065,31 @@
         "per_1k": 16.9
       },
       {
+        "url": "/blog/building-a-type-safe-sdk-with-the-register-pattern",
+        "section": "blog",
+        "article": true,
+        "type": "blog_other",
+        "visitors": 55,
+        "signup_click": 0,
+        "self_host_click": 1,
+        "demo_request": 0,
+        "contact_sales": 0,
+        "live_demo": 0,
+        "newsletter": 0,
+        "asset_download": 0,
+        "other_form": 0,
+        "high_intent": 1,
+        "other_forms": 0,
+        "per_1k": 18.2
+      },
+      {
         "url": "/blog/cap-outliers-winsorization-ab-testing",
         "section": "blog",
         "article": true,
         "type": "blog_other",
         "visitors": 53,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72414,6 +73107,7 @@
         "type": "lists",
         "visitors": 47,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 1,
         "live_demo": 0,
@@ -72431,6 +73125,7 @@
         "type": "lists",
         "visitors": 45,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72448,6 +73143,7 @@
         "type": null,
         "visitors": 36,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72465,6 +73161,7 @@
         "type": "lists",
         "visitors": 31,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72482,6 +73179,7 @@
         "type": "explainers",
         "visitors": 28,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 1,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72499,6 +73197,7 @@
         "type": null,
         "visitors": 28,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72516,6 +73215,7 @@
         "type": null,
         "visitors": 22,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72533,6 +73233,7 @@
         "type": "alternatives",
         "visitors": 21,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72550,6 +73251,7 @@
         "type": "lists",
         "visitors": 20,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72567,6 +73269,7 @@
         "type": "alternatives",
         "visitors": 19,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72584,6 +73287,7 @@
         "type": "explainers",
         "visitors": 18,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72601,6 +73305,7 @@
         "type": "explainers",
         "visitors": 17,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72618,6 +73323,7 @@
         "type": "blog_other",
         "visitors": 16,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72635,6 +73341,7 @@
         "type": "alternatives",
         "visitors": 16,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72652,6 +73359,7 @@
         "type": null,
         "visitors": 11,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72669,6 +73377,7 @@
         "type": null,
         "visitors": 8,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 1,
         "live_demo": 0,
@@ -72686,6 +73395,7 @@
         "type": "blog_other",
         "visitors": 7,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72703,6 +73413,7 @@
         "type": null,
         "visitors": 6,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72720,6 +73431,7 @@
         "type": "lists",
         "visitors": 3,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72737,6 +73449,7 @@
         "type": null,
         "visitors": 3,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72754,6 +73467,7 @@
         "type": null,
         "visitors": 2,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 1,
         "live_demo": 0,
@@ -72771,6 +73485,7 @@
         "type": null,
         "visitors": 2,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72788,6 +73503,7 @@
         "type": null,
         "visitors": 1,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72805,6 +73521,7 @@
         "type": null,
         "visitors": 1,
         "signup_click": 1,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72822,6 +73539,7 @@
         "type": null,
         "visitors": 285,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72839,6 +73557,7 @@
         "type": null,
         "visitors": 7,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72856,6 +73575,7 @@
         "type": "blog_other",
         "visitors": 9,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72873,6 +73593,7 @@
         "type": null,
         "visitors": 6,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72890,6 +73611,7 @@
         "type": "blog_other",
         "visitors": 5,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72907,6 +73629,7 @@
         "type": null,
         "visitors": 4,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72924,6 +73647,7 @@
         "type": "explainers",
         "visitors": 4,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72941,6 +73665,7 @@
         "type": null,
         "visitors": 4,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72958,6 +73683,7 @@
         "type": null,
         "visitors": 1,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72975,6 +73701,7 @@
         "type": "explainers",
         "visitors": 529,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
@@ -72992,6 +73719,7 @@
         "type": null,
         "visitors": 316,
         "signup_click": 0,
+        "self_host_click": 0,
         "demo_request": 0,
         "contact_sales": 0,
         "live_demo": 0,
