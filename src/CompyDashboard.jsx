@@ -1711,7 +1711,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
   // Section figures for the chosen period come from the weekly entry-page
   // series the Conversions and Web Traffic tabs use, so they match those tabs
   // and can follow any run of complete weeks. Per-page data (below) is fetched
-  // for the whole history only.
+  // for the whole span since sign-up tracking began only.
   const cvS = (cv && cv.series) || {};
   const tcS = (tc && tc.series) || {};
   // Sign-up click tracking started on 2026-10-21; demo and sales forms go
@@ -1881,7 +1881,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
 
     <Section title="By article type">
       <p style={{ fontSize: 12, color: C.primary, marginTop: 0, textAlign: "left", lineHeight: 1.6 }}>
-        Blog and Insights articles only, {cdDay(P.start)} – {cdDay(P.end)}: all of Plausible's history,
+        Blog and Insights articles only, {cdDay(P.start)} – {cdDay(P.end)}: everything since sign-up tracking began,
         because a single week gives most articles 0 or 1 conversions. {(T.pages || 0).toLocaleString()}{" "}
         articles, {(T.visitors || 0).toLocaleString()} visitors who landed on one,{" "}
         {(T.high_intent || 0).toLocaleString()} conversions ({cdRate(T.per_1k)} per 1,000).
@@ -1994,7 +1994,7 @@ function ConversionDetailsPanel({ cp, cv, tc }) {
         </span>}
       </div>
       <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left", lineHeight: 1.5 }}>
-        <b>{cdDay(P.start)} – {cdDay(P.end)}</b>, all of Plausible's history, whatever period is chosen
+        <b>{cdDay(P.start)} – {cdDay(P.end)}</b>, everything since sign-up tracking began, whatever period is chosen
         at the top: per-page figures are not split by week. A conversion is credited to the page the
         visitor <b>entered</b> on, even if they read other pages first. Type applies only to blog and Insights articles. A sign-up click is a click on the sign-up button, not a finished sign-up: the
         sign-up itself happens on app.growthbook.io, where Plausible can't follow. A per-1,000 rate on
