@@ -3905,20 +3905,22 @@ export default function CompyDashboard() {
                     <div style={{ fontSize: 11, marginBottom: 10, textAlign: "left",
                                   background: "#FFF8E1", border: "1px solid #FFE082",
                                   borderRadius: 6, padding: "8px 10px", color: "#5D4037" }}>
-                      <b>App visits are not signups.</b> Every app link points at the bare root, so a
-                      signup cannot be told apart from a login, and no new-vs-returning dimension is
+                      <b>App visits are not signups.</b> An app visit is a click on the Log in or Sign up
+                      button (Plausible's Log In Click and Sign Up Click goals, recorded since Oct 21, 2026;
+                      before that, any outbound click to app.growthbook.io, which those buttons stopped
+                      sending when the goals were added). A sign-up click is still only a click: the
+                      sign-up itself happens on app.growthbook.io, and no new-vs-returning dimension is
                       available. Measured against real signup counts, at most <b>~7%</b> of app visits
                       became a signup — the large majority are existing users logging in. Product and
                       feature pages sit on the path existing users take to reach the app, which inflates
                       their rate relative to blog content that draws first-time visitors from search.
-                      {" "}To separate the two, point "Get started" and "Log in" at distinct URLs.
                     </div>
                   )}
                   <div style={{ fontSize: 11, color: C.muted, marginBottom: 10, textAlign: "left" }}>
                     ★ = high-intent. Conversions are defined by filter, not by raw Plausible goal:
-                    the site's only two goals are "any outbound click" and "any form submit", so
-                    unfiltered they count clicks to the careers page and Steam Deck giveaway entries
-                    as conversions. <b>App signup click</b> is outbound traffic to app.growthbook.io;
+                    Plausible's broad goals, "any outbound click" and "any form submit", would
+                    unfiltered count clicks to the careers page and Steam Deck giveaway entries
+                    as conversions. <b>App visit</b> is a click on the Log in or Sign up button;
                     <b> Demo request</b> and <b>Contact form</b> are form submits on those specific
                     pages. Giveaway and event-registration forms are excluded deliberately.
                     {!anyReliable && (
