@@ -1437,6 +1437,8 @@ function SaPct({ p }) {
 function SearchAlignmentPanel({ sa }) {
   const [site, setSite] = useState("all");
   const [showTotal, setShowTotal] = useState(false);
+  // Chart metric: GSC clicks (with Plausible alongside) or GSC impressions.
+  const [saMetric, setSaMetric] = useState("clicks");
   // Last 4 weeks by default: one week is noisy, four is the comparison worth
   // reading first. Reports without 4-week data fall back to the week (is4w).
   const [span, setSpan] = useState("4w");   // week | 4w
@@ -1459,7 +1461,11 @@ function SearchAlignmentPanel({ sa }) {
 
   const chart = weeklyRows.map(r => ({
     week: saDay(r.week_start), gsc: r.gsc_clicks, plg: r.pl_google_organic, plt: r.pl_total,
+    imp: r.gsc_impressions ?? null,
   }));
+  const isImp = saMetric === "impressions";
+  const hasImp = chart.some(r => r.imp != null);
+  const fmtAxis = v => v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : v;
   const table = rows.map((r, i) => {
     const p = rows[i - 1] || {};
     const wg = saPct(r.gsc_clicks, p.gsc_clicks), wp = saPct(r.pl_google_organic, p.pl_google_organic);
@@ -1530,12 +1536,42 @@ function SearchAlignmentPanel({ sa }) {
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)", gap: 16, marginBottom: 16 }}>
         <div style={{ ...card({ padding: "12px 12px 4px" }) }}>
           <div style={{ display: "flex", alignItems: "center", marginBottom: 6 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: C.primary }}>Weekly: GSC clicks vs Plausible Google organic</div>
-            <label style={{ marginLeft: "auto", fontSize: 12, color: C.muted, cursor: "pointer" }}>
-              <input type="checkbox" checked={showTotal} onChange={e => setShowTotal(e.target.checked)} style={{ marginRight: 4 }} />
-              Plausible all traffic (right axis)
-            </label>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.primary }}>
+              {isImp ? "Weekly: GSC impressions" : "Weekly: GSC clicks vs Plausible Google organic"}
+            </div>
+            <div style={{ marginLeft: 12 }}>
+              <button style={btn(!isImp)} onClick={() => setSaMetric("clicks")}>Clicks</button>
+              <button style={btn(isImp)} onClick={() => setSaMetric("impressions")}>Impressions</button>
+            </div>
+            {!isImp && (
+              <label style={{ marginLeft: "auto", fontSize: 12, color: C.muted, cursor: "pointer" }}>
+                <input type="checkbox" checked={showTotal} onChange={e => setShowTotal(e.target.checked)} style={{ marginRight: 4 }} />
+                Plausible all traffic (right axis)
+              </label>
+            )}
           </div>
+          {isImp && !hasImp ? (
+            <div style={{ height: 240, display: "flex", alignItems: "center", justifyContent: "center",
+                          fontSize: 12, color: C.muted, fontStyle: "italic" }}>
+              No impressions in this data file; they are collected from the 2026-12-19 run on.
+            </div>
+          ) : isImp ? (
+          // Plausible has no impressions, so this view is GSC only. Clicks
+          // ride on a right axis (hundreds of times smaller) so a week where
+          // impressions move and clicks don't is visible at a glance.
+          <ResponsiveContainer width="100%" height={240}>
+            <LineChart data={chart} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#EEE" />
+              <XAxis dataKey="week" tick={{ fontSize: 11 }} />
+              <YAxis yAxisId="l" tick={{ fontSize: 11 }} width={48} tickFormatter={fmtAxis} />
+              <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 11 }} width={48} tickFormatter={fmtAxis} />
+              <RTooltip formatter={(val, name) => [val == null ? "–" : val.toLocaleString(), name]} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Line yAxisId="l" type="monotone" dataKey="imp" name="GSC impressions" stroke="#34A853" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+              <Line yAxisId="r" type="monotone" dataKey="gsc" name="GSC clicks (right axis)" stroke="#4285F4" strokeDasharray="4 3" strokeWidth={1.5} dot={false} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer>
+          ) : (
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={chart} margin={{ top: 6, right: showTotal ? 8 : 16, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#EEE" />
@@ -1549,6 +1585,7 @@ function SearchAlignmentPanel({ sa }) {
               {showTotal && <Line yAxisId="r" type="monotone" dataKey="plt" name="Plausible all traffic" stroke="#8E9BAA" strokeDasharray="4 3" strokeWidth={1.5} dot={false} isAnimationActive={false} />}
             </LineChart>
           </ResponsiveContainer>
+          )}
         </div>
 
         <div style={{ ...card({ padding: "12px 14px" }) }}>
@@ -4187,7 +4224,7 @@ export default function CompyDashboard() {
                 <Section title="\ud83d\udcf9 Content Output \u2014 what each channel ships, and how it lands">
                   <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 14, textAlign: "left" }}>
                     <b>Total views</b> earned by videos <b>published</b> in each month, one line per vendor.
-                    Advertised videos are excluded. Note this counts output as well as performance \u2014 a
+                    Advertised videos are excluded. Note this counts output as well as performance — a
                     higher line can mean a vendor shipped more, not that each video did better; hover a point
                     for the exact figure. Gaps are months with no upload.
                     {cal && (<> <b>Shorts and long-form are listed apart on purpose:</b> on our own channel, where
@@ -4211,27 +4248,54 @@ export default function CompyDashboard() {
                     <div style={{ fontSize: 13, fontWeight: 700, color: C.primary }}>Back-catalogue growth</div>
                     {vo.incremental_available ? (
                       <div style={{ overflowX: "auto" }}>
+                        {(() => {
+                          // Columns are the union of months, and cells are looked up by
+                          // month, so a channel missing a month leaves a gap instead of
+                          // sliding its numbers under the wrong heading.
+                          const incMonths = [...new Set(Object.values(vo.incremental)
+                            .flatMap(sr => sr.map(pt => pt.month)))].sort();
+                          const monthName = (m) => new Date(`${m}-01T00:00:00Z`)
+                            .toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+                          const th = { padding: "6px 8px", fontSize: 11, fontWeight: 700, color: C.muted,
+                                       borderBottom: `1px solid ${C.border}`, verticalAlign: "bottom" };
+                          return (
                         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+                          <thead>
+                            <tr>
+                              <th style={{ ...th, textAlign: "left" }}>Channel</th>
+                              {incMonths.map(m => (
+                                <th key={m} style={{ ...th, textAlign: "right" }}>
+                                  Views gained by {monthName(m)}
+                                  <div style={{ fontWeight: 400 }}>/ older videos tracked</div>
+                                </th>))}
+                            </tr>
+                          </thead>
                           <tbody>
                             {Object.entries(vo.incremental).map(([c, series]) => (
                               <tr key={c}>
                                 <td style={{ padding: "5px 8px", fontWeight: 600, textAlign: "left" }}>{c}</td>
-                                {series.map(pt => (
-                                  <td key={pt.month} style={{ padding: "5px 8px", textAlign: "right",
-                                       fontVariantNumeric: "tabular-nums" }}>{pt.views.toLocaleString()}
-                                    <span style={{ color: C.muted, fontSize: 10 }}> /{pt.videos}</span></td>))}
+                                {incMonths.map(m => {
+                                  const pt = series.find(x => x.month === m);
+                                  return (
+                                  <td key={m} style={{ padding: "5px 8px", textAlign: "right",
+                                       fontVariantNumeric: "tabular-nums" }}>
+                                    {pt ? <>{pt.views.toLocaleString()}
+                                      <span style={{ color: C.muted, fontSize: 10 }}> /{pt.videos}</span></> : "–"}</td>);
+                                })}
                               </tr>))}
                           </tbody>
-                        </table>
+                        </table>);
+                        })()}
                       </div>
                     ) : (
                       <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic", textAlign: "left", marginTop: 4 }}>
-                        Needs two consecutive monthly captures. Collection started 2026-10 \u2014 the first
+                        Needs two consecutive monthly captures. Collection started 2026-10 — the first
                         figures appear with the November run, then build from there.
                       </div>)}
                     <div style={{ fontSize: 11, color: C.muted, marginTop: 6, textAlign: "left" }}>
-                      Views gained month over month on videos already tracked \u2014 the only way to see whether an
-                      older video is still earning attention. Same-video basis only.
+                      Each month column is the views that channel's videos gained since the previous
+                      month's snapshot, counting only videos tracked in both months (the "/" number) — the
+                      only way to see whether an older video is still earning attention.
                     </div>
                   </div>
                 </Section>);
