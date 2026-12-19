@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import ConversionsChart from "./ConversionsChart.jsx";
 import { useConversionView, eventsFromSeries } from "./conversionsView.js";
+import WebTrafficChart from "./WebTrafficChart.jsx";
+import { useWebTrafficView } from "./webTrafficView.js";
+import { readTabParam, writeTabParam } from "./viewState.js";
 import ReactMarkdown from "react-markdown";
 import {
   BarChart, Bar as RBar, XAxis, YAxis, Tooltip as RTooltip, Legend,
@@ -2287,20 +2290,12 @@ function AdviceCell({ item, context, fallback }) {
 }
 
 export default function CompyDashboard() {
-  const [tab, setTab] = useState("conversions");
-  // Traffic Channels tab controls. Week is the default grain because it is the
-  // grain the weekly brief and the rest of the dashboard speak in.
-  const [tcGrain, setTcGrain] = useState("week");
-  const [tcSection, setTcSection] = useState("growthbook.io|total");
-  // Lock the Y axis to the All-Pages maximum so section charts are read at the
-  // same scale — otherwise every section auto-scales to fill the panel and
-  // Pricing (hundreds) looks the same height as Home (thousands).
-  const [tcLockY, setTcLockY] = useState(false);
-  // Channels hidden from the Web Traffic chart. Hidden rather than "shown" so
-  // a channel that only appears in later data is visible by default.
-  const [tcHidden, setTcHidden] = useState([]);
-  const [tcStackBy, setTcStackBy] = useState("channel");   // channel | section
-  const [tcHiddenSec, setTcHiddenSec] = useState([]);
+  // The tab lives in the URL too, so a shared filtered view opens on its tab.
+  const [tab, setTab] = useState(() => readTabParam(TABS.map(t => t.id), "conversions"));
+  useEffect(() => { writeTabParam(tab); }, [tab]);
+  // Web Traffic chart: same {x, stack, filters} view object as Conversions,
+  // under its own URL parameters.
+  const [wtView, setWtView] = useWebTrafficView();
   // Conversions chart: one view object {x, stack, filters}, kept in the URL
   // so a filtered view can be shared and survives a refresh.
   const [cvView, setCvView] = useConversionView();
@@ -2680,325 +2675,25 @@ export default function CompyDashboard() {
                 No Plausible channel history yet — run plausible_channels.py --backfill.
               </div></Section>;
           }
-          const CH_COLORS = {
-            "Direct": "#4285F4", "Organic Search": "#F5A15C", "Referral": "#A77BE3",
-            "Paid Search": "#A3C759", "Organic Social": "#1FBFC4", "AI Assistants": "#F2C230",
-            "Email": "#EE7BA8", "Paid Social": "#E8705A", "Organic Video": "#8E9BAA",
-          };
-          const SEC_COLORS = {
-            "growthbook.io|home": "#4285F4", "growthbook.io|product": "#7E57C2",
-            "growthbook.io|pricing": "#E8705A", "growthbook.io|insights": "#F5A15C",
-            "growthbook.io|blog": "#A77BE3", "growthbook.io|compare": "#1FBFC4",
-            "growthbook.io|events": "#D9739B", "growthbook.io|podcast": "#5B8DEF",
-            "growthbook.io|company": "#6B8E6B", "growthbook.io|unknown": "#B0B7BF",
-            "growthbook.io|conversion_pages": "#C0392B", "growthbook.io|campaign": "#E0B43A",
-            "growthbook.io|other": "#8E9BAA", "docs.growthbook.io|total": "#2E9E83",
-          };
-          const series = tc.series[tcSection] || {};
-          const pts = series[tcGrain] || [];
-          // Only draw channels this section actually has — otherwise every
-          // chart carries nine legend entries, most of them flat zero.
-          const present = (tc.channels || []).filter(c =>
-            pts.some(p => (p.by_channel || {})[c]));
-          const fmtPeriod = (iso) => {
-            const [y, m, dd] = iso.split("-");
-            if (tcGrain === "month") return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]} ${y}`;
-            return `${m}/${dd}`;
-          };
-          const isHidden = (c) => tcHidden.includes(c);
-          const visible = present.filter(c => !isHidden(c));
-          const bySection = tcStackBy === "section";
-
-          // "All pages" is the aggregate of the rest, so stacking it beside
-          // them would double every bar. Docs is a separate site and belongs.
-          const stackSections = (tc.sections || [])
-            .filter(x => x.key !== "growthbook.io|total");
-          const secOn = (k) => !tcHiddenSec.includes(k);
-          const visibleSections = stackSections.filter(x => secOn(x.key));
-          const secLabel = (k) => {
-            const x = (tc.sections || []).find(y => y.key === k);
-            return !x ? k : (x.site === "docs.growthbook.io" ? "Docs" : x.label);
-          };
-          // Channel filter applies in BOTH modes: a hidden channel must drop
-          // out of a section stack exactly as it does from a channel stack.
-          const sumChans = (p) => visible.reduce(
-            (n, c) => n + ((p.by_channel || {})[c] || 0), 0);
-
-          const secSeries = Object.fromEntries(visibleSections.map(x =>
-            [x.key, (tc.series[x.key] || {})[tcGrain] || []]));
-          // Union of periods — a sparse section may lack a period another has.
-          const sectionPeriods = [...new Set(
-            Object.values(secSeries).flat().map(p => p.period))].sort();
-
-          const seriesKeys = bySection
-            ? visibleSections.map(x => x.key)
-                .filter(k => (secSeries[k] || []).some(p => sumChans(p) > 0))
-            : visible;
-          const labelFor = (k) => bySection ? secLabel(k) : k;
-          const colorFor = (k) => bySection
-            ? (SEC_COLORS[k] || C.muted) : (CH_COLORS[k] || C.muted);
-
-          const rows = (bySection ? sectionPeriods : pts.map(p => p.period)).map(pd => {
-            const vals = Object.fromEntries(seriesKeys.map(k => {
-              if (bySection) {
-                const q = (secSeries[k] || []).find(x => x.period === pd);
-                return [labelFor(k), q ? sumChans(q) : 0];
-              }
-              const q = pts.find(x => x.period === pd);
-              return [labelFor(k), q ? ((q.by_channel || {})[k] || 0) : 0];
-            }));
-            const src = bySection
-              ? Object.values(secSeries).flat().find(x => x.period === pd)
-              : pts.find(x => x.period === pd);
-            return {
-              label: fmtPeriod(pd) + (src && src.partial ? "*" : ""),
-              period: pd, _total: (!bySection && src) ? src._total ?? src.total : null,
-              _partial: !!(src && src.partial),
-              // Sum of the DRAWN segments, so the label always matches the bar.
-              _stack: Object.values(vals).reduce((n, v) => n + v, 0),
-              ...vals,
-            };
-          });
-
-          // Reference scale: the All-Pages series at the same grain. Bars are
-          // stacked, so the ceiling is the largest stack, not the largest
-          // single channel.
-          const refPts = (tc.series["growthbook.io|total"] || {})[tcGrain] || [];
-          const stackMax = (arr) => arr.reduce((mx, p) => Math.max(mx,
-            Object.values(p.by_channel || {}).reduce((n, v) => n + v, 0)), 0);
-          const refMax = stackMax(refPts);
-          // Never below this section's own peak. Every main-site section is a
-          // subset of All pages so the ceiling is normally the All-pages max,
-          // but docs is a SEPARATE site and is not bounded by it — clamping to
-          // a smaller ceiling would silently cut the tops off its bars.
-          const lockMax = Math.max(refMax, stackMax(pts));
-          const yDomain = (tcLockY && lockMax) ? [0, Math.ceil(lockMax * 1.08)] : [0, "auto"];
-
-          // Daily is 90 bars; a number above each one is unreadable, so the
-          // labels appear on the grains where they fit.
-          const showBarTotals = rows.length <= 26;
-
-          // The stack total is drawn by one segment's LabelList, and a segment
-          // with no value in a given week renders no label. Anchoring it to the
-          // last CONFIGURED channel meant Organic Video — zero most weeks — so
-          // totals vanished on those bars and sat mid-stack on others.
-          // Anchor instead to whichever present channel is non-zero in the most
-          // bars, and render it last so "top" really is the top of the stack.
-          const anchorCh = [...seriesKeys].sort((a, b) =>
-            rows.filter(r => r[labelFor(b)] > 0).length
-            - rows.filter(r => r[labelFor(a)] > 0).length)[0];
-          const stackOrder = seriesKeys.length
-            ? [...seriesKeys.filter(k => k !== anchorCh), anchorCh] : [];
-          // Compare like with like: the newest period is still accruing, so a
-          // part-week against a full week reads as a crash (-27.4% for a month
-          // that was 21 days in). Headline uses the last COMPLETE period and
-          // the in-progress one is reported separately.
-          // In section mode the headline must describe the whole stack, not
-          // whichever single section the picker happens to hold. Built from
-          // `rows`, which already honours both filters.
-          const headlineRows = rows.map(r => ({
-            period: r.period, partial: r._partial,
-            total: bySection ? r._stack : r._total,
-            pageviews: null, visits: null,
-          }));
-          const srcPts = bySection ? headlineRows : pts;
-          const inProgress = srcPts.length && srcPts[srcPts.length - 1].partial
-            ? srcPts[srcPts.length - 1] : null;
-          const done = srcPts.filter(p => !p.partial);
-          const latest = done.length ? done[done.length - 1] : null;
-          const prior  = done.length > 1 ? done[done.length - 2] : null;
-          const pct = (latest?.total != null && prior?.total)
-            ? ((latest.total - prior.total) / prior.total * 100) : null;
-          const btn = (active) => ({
-            ...card({ padding: "5px 11px", marginRight: 6, cursor: "pointer",
-                      display: "inline-block", fontSize: 12,
-                      background: active ? C.primary : "transparent",
-                      color: active ? "#fff" : C.muted,
-                      fontWeight: active ? 700 : 400 }),
-          });
-          return (<>
+          return (
             <Section title="Web Traffic">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
                 Plausible visitors by acquisition channel, refreshed daily. Sections are
                 measured by <b>entry page</b> — the page the visit landed on — so the channel
                 beside it describes how that visitor actually arrived. A visitor who lands on
                 the blog and then clicks to Pricing counts under Blog, not Pricing.
-                Each grain is fetched from Plausible at that grain rather than summed up from
-                days, because visitors are deduplicated per period: a week is not the sum of
-                its days. For the same reason the stacked bars total slightly more than the
-                headline figure, and the sections total slightly more than All pages — one
-                person can arrive twice, by different routes.
+                Each X-axis setting is fetched from Plausible at that grain rather than summed
+                up from days, because visitors are deduplicated per period: a week is not the
+                sum of its days. For the same reason the headline is the last complete period,
+                not a total across periods. With every growthbook.io section selected (the
+                default) it is the site's own deduplicated figure; any other selection adds
+                sections or channels together, which runs slightly high — one person can
+                arrive twice, by different routes. Docs is a separate site.
                 {tc.updated_at && <> Last updated <b>{tc.updated_at.slice(0, 16).replace("T", " ")} UTC</b>.</>}
               </p>
-              <div style={{ marginBottom: 12 }}>
-                <div style={{ marginBottom: 7 }}>
-                  {(tc.grains || []).map(g =>
-                    <span key={g} style={btn(g === tcGrain)} onClick={() => setTcGrain(g)}>
-                      {({ day: "Daily", week: "Weekly", month: "Monthly" })[g] || g}
-                    </span>)}
-                </div>
-                <div>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 6 }}>Stack</span>
-                  {[["channel", "By Channel"], ["section", "By Section"]].map(([v, lbl]) =>
-                    <span key={v} style={btn(tcStackBy === v)} onClick={() => setTcStackBy(v)}>
-                      {lbl}
-                    </span>)}
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 1 }}>
-                    {bySection ? "Sections stacked" : "Entry page"}
-                  </span>
-                  {bySection
-                    ? <>
-                        <span style={btn(false)} onClick={() => setTcHiddenSec(
-                                visibleSections.length ? stackSections.map(x => x.key) : [])}>
-                          {visibleSections.length ? "None" : "All"}
-                        </span>
-                        {stackSections.map(sec => {
-                          const on = secOn(sec.key);
-                          return (
-                            <span key={sec.key}
-                                  onClick={() => setTcHiddenSec(on
-                                    ? [...tcHiddenSec, sec.key]
-                                    : tcHiddenSec.filter(x => x !== sec.key))}
-                                  style={{ ...card({ padding: "4px 9px", cursor: "pointer",
-                                                     display: "inline-flex", alignItems: "center",
-                                                     gap: 5, fontSize: 11, opacity: on ? 1 : 0.4,
-                                                     fontWeight: on ? 600 : 400,
-                                                     color: on ? C.primary : C.muted }) }}>
-                              <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0,
-                                             background: on ? (SEC_COLORS[sec.key] || C.muted) : "transparent",
-                                             border: `1px solid ${SEC_COLORS[sec.key] || C.muted}` }} />
-                              {secLabel(sec.key)}
-                            </span>);
-                        })}
-                      </>
-                    : (tc.sections || []).map(sec =>
-                        <span key={sec.key} style={btn(sec.key === tcSection)}
-                              onClick={() => setTcSection(sec.key)}>
-                          {secLabel(sec.key)}
-                        </span>)}
-                </div>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: 6,
-                                marginTop: 9, fontSize: 11, color: C.muted, cursor: "pointer" }}>
-                  <input type="checkbox" checked={tcLockY}
-                         onChange={e => setTcLockY(e.target.checked)} />
-                  Fixed Y axis (scaled to All pages) — compare sections at the same scale
-                </label>
-                <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap",
-                              gap: 5, alignItems: "center" }}>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 4 }}>Channels</span>
-                  <span style={btn(false)} onClick={() => setTcHidden(
-                          visible.length ? (tc.channels || []) : [])}>
-                    {visible.length ? "None" : "All"}
-                  </span>
-                  {present.map(c => {
-                    const on = !isHidden(c);
-                    return (
-                      <span key={c}
-                            onClick={() => setTcHidden(on ? [...tcHidden, c]
-                                                          : tcHidden.filter(x => x !== c))}
-                            style={{ ...card({ padding: "4px 9px", cursor: "pointer",
-                                               display: "inline-flex", alignItems: "center",
-                                               gap: 5, fontSize: 11,
-                                               opacity: on ? 1 : 0.4,
-                                               fontWeight: on ? 600 : 400,
-                                               color: on ? C.primary : C.muted }) }}>
-                        <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0,
-                                       background: on ? (CH_COLORS[c] || C.muted) : "transparent",
-                                       border: `1px solid ${CH_COLORS[c] || C.muted}` }} />
-                        {c}
-                      </span>
-                    );
-                  })}
-                </div>
-                {rows.some(r => r._partial) && (
-                  <div style={{ fontSize: 10, color: C.muted, marginTop: 5 }}>
-                    * {fmtPeriod(rows[rows.length - 1].period)} is still in progress — shown
-                    faded and excluded from the comparison above.
-                  </div>
-                )}
-                {!showBarTotals && (
-                  <div style={{ fontSize: 10, color: C.muted, marginTop: 5 }}>
-                    Bar totals are hidden on the daily view — {rows.length} bars is too many to label.
-                    Switch to Weekly or Monthly to see them.
-                  </div>
-                )}
-              </div>
-              {latest && (
-                <div style={{ display: "flex", gap: 22, alignItems: "baseline", marginBottom: 10 }}>
-                  <div>
-                    <div style={{ fontSize: 10, color: C.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>
-                      Last complete {tcGrain} — {fmtPeriod(latest.period)}
-                      {bySection ? " · all sections" : ""}
-                    </div>
-                    <div style={{ fontSize: 23, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
-                      {latest.total != null ? latest.total.toLocaleString() : "\u2014"}
-                      <span style={{ fontSize: 11, color: C.muted, fontWeight: 400 }}> visitors</span>
-                    </div>
-                  </div>
-                  {pct != null && (
-                    <div style={{ fontSize: 13, fontWeight: 700, color: pct >= 0 ? C.success : C.danger }}>
-                      {pct >= 0 ? "\u25b2 " : "\u25bc "}{Math.abs(pct).toFixed(1)}%
-                      <span style={{ color: C.muted, fontWeight: 400 }}> vs prior {tcGrain}</span>
-                    </div>
-                  )}
-                  {latest.pageviews != null && (
-                    <div style={{ fontSize: 12, color: C.muted }}>
-                      {latest.pageviews.toLocaleString()} pageviews · {(latest.visits || 0).toLocaleString()} visits
-                    </div>
-                  )}
-                  {inProgress && (
-                    <div style={{ fontSize: 12, color: C.muted }}>
-                      {fmtPeriod(inProgress.period)} in progress:{" "}
-                      <b>{(inProgress.total ?? 0).toLocaleString()}</b> so far
-                    </div>
-                  )}
-                </div>
-              )}
-              {!seriesKeys.length ? (
-                <div style={{ height: 380, display: "flex", alignItems: "center",
-                              justifyContent: "center", fontSize: 12, color: C.muted,
-                              fontStyle: "italic" }}>
-                  All channels hidden — turn one back on above.
-                </div>
-              ) : (
-              <ResponsiveContainer width="100%" height={380}>
-                <BarChart data={rows} margin={{ top: 8, right: 14, bottom: 4, left: 4 }}>
-                  <CartesianGrid stroke={C.border} strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: C.muted }}
-                         axisLine={{ stroke: C.border }} tickLine={false}
-                         interval={tcGrain === "day" ? 6 : 0} />
-                  <YAxis tick={{ fontSize: 10, fill: C.muted }} axisLine={{ stroke: C.border }}
-                         tickLine={false} domain={yDomain} allowDataOverflow={tcLockY}
-                         tickFormatter={v => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v} />
-                  <RTooltip content={<StackTooltip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
-                  {/* in-progress period drawn translucent so a short bar reads
-                      as "not finished", not "fell off a cliff" */}
-                  {stackOrder.map(c =>
-                    <RBar key={c} dataKey={labelFor(c)} stackId="ch" fill={colorFor(c)}
-                          shape={(props) => (
-                            <rect x={props.x} y={props.y} width={props.width}
-                                  height={props.height} fill={props.fill}
-                                  opacity={props.payload && props.payload._partial ? 0.45 : 1} />
-                          )}>
-                      {/* Only the anchor segment carries the label, so it sits
-                          above the whole stack rather than inside it. */}
-                      {showBarTotals && c === anchorCh && (
-                        <LabelList dataKey="_stack" position="top" offset={6}
-                                   style={{ fontSize: 9, fill: C.muted, fontWeight: 600 }}
-                                   formatter={v => v >= 10000 ? `${(v / 1000).toFixed(1)}k`
-                                                              : v.toLocaleString()} />
-                      )}
-                    </RBar>)}
-                </BarChart>
-              </ResponsiveContainer>
-              )}
+              <WebTrafficChart tc={tc} view={wtView} setView={setWtView} />
             </Section>
-          </>);
+          );
         })()}
 
 
