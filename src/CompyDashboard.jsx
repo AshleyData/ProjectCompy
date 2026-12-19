@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import ConversionsChart from "./ConversionsChart.jsx";
+import { useConversionView, eventsFromSeries } from "./conversionsView.js";
 import ReactMarkdown from "react-markdown";
 import {
   BarChart, Bar as RBar, XAxis, YAxis, Tooltip as RTooltip, Legend,
@@ -2299,15 +2301,9 @@ export default function CompyDashboard() {
   const [tcHidden, setTcHidden] = useState([]);
   const [tcStackBy, setTcStackBy] = useState("channel");   // channel | section
   const [tcHiddenSec, setTcHiddenSec] = useState([]);
-  const [cvGrain, setCvGrain] = useState("week");
-  const [cvSection, setCvSection] = useState("growthbook.io|total");
-  // "__nosignup__" is a PRESET, not a key list: resolved against the live
-  // taxonomy at render, so a conversion added later is handled without a
-  // stale default silently excluding it.
-  const [cvPick, setCvPick] = useState("__nosignup__");
-  const [cvHiddenSec, setCvHiddenSec] = useState([]);
-  const [cvStackBy, setCvStackBy] = useState("section");   // section | channel | conversion
-  const [cvHiddenCh, setCvHiddenCh] = useState([]);
+  // Conversions chart: one view object {x, stack, filters}, kept in the URL
+  // so a filtered view can be shared and survives a refresh.
+  const [cvView, setCvView] = useConversionView();
   const [moreOpen, setMoreOpen] = useState(false);
   // Recently-Shipped track filter: null = show all; else "AI (Insights)" | "Editorial".
   const [ncvTrack, setNcvTrack] = useState(null);
@@ -3014,165 +3010,26 @@ export default function CompyDashboard() {
                 No conversion history yet — run plausible_channels.py --backfill.
               </div></Section>;
           }
-          const CH_COLORS = {
-            "Direct": "#4285F4", "Organic Search": "#F5A15C", "Referral": "#A77BE3",
-            "Paid Search": "#A3C759", "Organic Social": "#1FBFC4", "AI Assistants": "#F2C230",
-            "Email": "#EE7BA8", "Paid Social": "#E8705A", "Organic Video": "#8E9BAA",
-          };
-          // Distinct from the channel palette — the two stack dimensions must
-          // not share colours or a stack looks like the same series re-cut.
-          // One colour per section. Every section needs an entry — an unmapped
-          // key falls back to grey, and in a stacked chart several grey bands
-          // are indistinguishable.
-          const SEC_COLORS = {
-            "growthbook.io|home": "#4285F4", "growthbook.io|product": "#7E57C2",
-            "growthbook.io|pricing": "#E8705A",
-            "growthbook.io|insights": "#F5A15C", "growthbook.io|blog": "#A77BE3",
-            "growthbook.io|compare": "#1FBFC4",
-            "growthbook.io|events": "#D9739B", "growthbook.io|podcast": "#5B8DEF",
-            "growthbook.io|company": "#6B8E6B", "growthbook.io|unknown": "#B0B7BF",
-            "growthbook.io|conversion_pages": "#C0392B", "growthbook.io|campaign": "#E0B43A",
-            "growthbook.io|other": "#8E9BAA", "docs.growthbook.io|total": "#2E9E83",
-          };
-          const CV_COLORS = {
-            demo_request: "#2E6FD6", contact_sales: "#C2553D", live_demo: "#7E57C2",
-            asset_download: "#2E9E83", newsletter: "#D99A1E", other_form: "#8E9BAA",
-            signup_click: "#B0457B", self_host_click: "#3E8E9E",
-          };
-          const btn = (active, disabled) => ({
-            ...card({ padding: "5px 11px", marginRight: 6, marginBottom: 5,
-                      cursor: disabled ? "default" : "pointer",
-                      display: "inline-block", fontSize: 12,
-                      opacity: disabled ? 0.35 : 1,
-                      background: active && !disabled ? C.primary : "transparent",
-                      color: active && !disabled ? "#fff" : C.muted,
-                      fontWeight: active && !disabled ? 700 : 400 }),
-          });
-          const fmtPeriod = (iso) => {
-            const [y, m, dd] = iso.split("-");
-            if (cvGrain === "month") return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]} ${y.slice(2)}`;
-            return `${m}/${dd}`;
-          };
-          const pts = (cv.series[cvSection] || {})[cvGrain] || [];
-          const byConversion = cvStackBy === "conversion";
-          const convKeys = cv.conversions.map(c => c.key);
-
-          // The picker is a FILTER over conversions, not a stack selector, so
-          // it stays live in both modes: By Channel sums the selection into
-          // each channel, By Conversion shows the selection as the series.
-          // null means "everything", so a conversion added later is included
-          // by default rather than silently missing from a stored list.
-          const NO_SIGNUP = "__nosignup__";
-          const noSignupSet = convKeys.filter(k => k !== "signup_click");
-          const wanted = cvPick === null ? convKeys
-            : cvPick === NO_SIGNUP ? noSignupSet
-            : cvPick.filter(k => convKeys.includes(k));
-          const isAll = cvPick === null || wanted.length === convKeys.length;
-          const isNoSignup = !isAll && wanted.length === noSignupSet.length
-            && noSignupSet.every(k => wanted.includes(k));
-          const label = isAll ? "All"
-            : isNoSignup ? "All except sign-ups"
-            : wanted.length === 1
-              ? (cv.conversions.find(c => c.key === wanted[0])?.label || wanted[0])
-              : `${wanted.length} conversions`;
-          const picked = { label };
-          // Caveats for whatever is selected — several can apply at once.
+          // The table below follows the chart's filters: Conversion and
+          // Channel narrow it (empty = all), and stacking by Channel turns
+          // its rows into channels, as before.
+          const grain = cvView.x;
+          const convByLabel = Object.fromEntries(cv.conversions.map(c => [c.label, c.key]));
+          const cvSel = cvView.filters.cv;
+          const wanted = (cvSel && cvSel.length)
+            ? cvSel.map(l => convByLabel[l]).filter(Boolean)
+            : cvSel === null
+              ? cv.conversions.map(c => c.key).filter(k => k !== "signup_click" && k !== "self_host_click")
+              : cv.conversions.map(c => c.key);
+          const chSel = cvView.filters.ch || [];
+          const visibleChans = (cv.channels || []).filter(c => !chSel.length || chSel.includes(c));
           const activeCaveats = wanted
             .map(k => cv.conversions.find(c => c.key === k))
             .filter(c => c?.caveat);
-          const toggleConv = (k) => {
-            const next = wanted.includes(k) ? wanted.filter(x => x !== k) : [...wanted, k];
-            setCvPick(next.length === convKeys.length ? null : next);   // presets collapse to a list
-          };
+          const events = cv.events || eventsFromSeries(cv);
 
-          const chanOn = (c) => !cvHiddenCh.includes(c);
-          const visibleChans = (cv.channels || []).filter(chanOn);
-          const bySection = cvStackBy === "section";
-
-          // Sections that partition the traffic. "All pages" is the aggregate
-          // of the others, so stacking it alongside them would double every
-          // bar; docs is a separate site and belongs in the stack.
-          const stackSections = (cv.sections || [])
-            .filter(x => x.key !== "growthbook.io|total");
-          const secOn = (k) => !cvHiddenSec.includes(k);
-          const visibleSections = stackSections.filter(x => secOn(x.key));
-          const secLabel = (k) => {
-            const x = (cv.sections || []).find(y => y.key === k);
-            return !x ? k : (x.site === "docs.growthbook.io" ? "Docs" : x.label);
-          };
-
-          // One accessor for both stack dimensions, with the channel filter
-          // applied in each — a hidden channel must drop out of a conversion
-          // stack just as it does from a channel stack.
-          // Sum the selected conversions x visible channels out of one period
-          // blob. Used directly in section mode (one blob per section) and as
-          // the inner sum for the other two.
-          const sumCells = (cells, onlyConv) => wanted.reduce((n, ck) => {
-            if (onlyConv && ck !== onlyConv) return n;
-            return n + Object.entries((cells || {})[ck] || {})
-              .reduce((m, [ch, v]) => m + (chanOn(ch) ? v : 0), 0);
-          }, 0);
-
-          const valueFor = (p, seriesKey) => {
-            const cells = p.cells || {};
-            if (byConversion) return sumCells(cells, seriesKey);
-            return wanted.reduce((n, ck) => n + ((cells[ck] || {})[seriesKey] || 0), 0);
-          };
-
-          const candidates = byConversion ? wanted : visibleChans;
-          // Section mode reads across sections, so periods come from the union
-          // of their series — a sparse section may be missing a period that
-          // another one has, and indexing off a single section would drop it.
-          const secSeries = Object.fromEntries(visibleSections.map(x =>
-            [x.key, (cv.series[x.key] || {})[cvGrain] || []]));
-          const sectionPeriods = [...new Set(
-            Object.values(secSeries).flat().map(p => p.period))].sort();
-
-          const seriesKeys = bySection
-            ? visibleSections.map(x => x.key)
-                .filter(k => (secSeries[k] || []).some(p => sumCells(p.cells) > 0))
-            : candidates.filter(k => pts.some(p => valueFor(p, k) > 0));
-          const labelFor = (k) => bySection ? secLabel(k)
-            : byConversion ? (cv.conversions.find(c => c.key === k)?.label || k) : k;
-          const colorFor = (k) => bySection ? (SEC_COLORS[k] || C.muted)
-            : byConversion ? (CV_COLORS[k] || C.muted) : (CH_COLORS[k] || C.muted);
-
-          const rows = (bySection ? sectionPeriods : pts.map(p => p.period)).map(pd => {
-            const vals = Object.fromEntries(seriesKeys.map(k => {
-              if (bySection) {
-                const p = (secSeries[k] || []).find(x => x.period === pd);
-                return [labelFor(k), p ? sumCells(p.cells) : 0];
-              }
-              const p = pts.find(x => x.period === pd);
-              return [labelFor(k), p ? valueFor(p, k) : 0];
-            }));
-            // A period is in progress if ANY contributing series says so —
-            // they all share one calendar, so one flag is enough.
-            const isPartial = bySection
-              ? Object.values(secSeries).some(arr =>
-                  arr.some(x => x.period === pd && x.partial))
-              : !!(pts.find(x => x.period === pd) || {}).partial;
-            return { label: fmtPeriod(pd) + (isPartial ? "*" : ""), _partial: isPartial,
-                     _stack: Object.values(vals).reduce((n, v) => n + v, 0), ...vals };
-          });
-          const anchorKey = [...seriesKeys].sort((a, b) =>
-            rows.filter(r => r[labelFor(b)] > 0).length
-            - rows.filter(r => r[labelFor(a)] > 0).length)[0];
-          const stackOrder = seriesKeys.length
-            ? [...seriesKeys.filter(k => k !== anchorKey), anchorKey] : [];
-          const doneRows = rows.filter(r => !r._partial);
-          const grand = doneRows.reduce((n, r) => n + r._stack, 0);
-          const openRow = rows.find(r => r._partial);
-
-          // Matrix: every conversion x every section, summed over the periods
-          // shown. The per-period chart is too sparse to read at these volumes,
-          // so the table is where the cross-tab actually lives.
-          // By Channel turns the rows into channels so the table reads the same
-          // way as the chart above it. Channel rows sum only the conversions the
-          // picker selects, again to match the chart; conversion rows show every
-          // conversion, as before. Hidden channels drop out of both.
-          const tableByChannel = cvStackBy === "channel";
-          const sumSec = (sec, pick) => ((cv.series[sec.key] || {})[cvGrain] || [])
+          const tableByChannel = cvView.stack === "ch";
+          const sumSec = (sec, pick) => ((cv.series[sec.key] || {})[grain] || [])
             .reduce((n, p) => n + pick(p.cells || {}), 0);
           const matrix = tableByChannel
             ? visibleChans.map(ch => ({
@@ -3189,180 +3046,29 @@ export default function CompyDashboard() {
           return (<>
             <Section title="Conversions">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
-                Plausible conversions by <b>entry page</b> and channel — where the visit
-                started, not where it converted. Plausible has a single generic form goal, so
-                these are split apart by the form's path. Volumes are small (single digits per
-                week for most), so the table below carries the cross-tab and the chart is
-                indicative. Two kinds of form are excluded as not web-driven: giveaway and contest
-                entries, and field-marketing registrations under /events/ — exec dinners,
-                conferences and meetups, which merely use a web sign-up page. The live group
-                demo is the one /events/ form kept, since that one is inbound.
+                Plausible conversions, by where the visit started (<b>Section (EP)</b>), where
+                it converted (<b>Section (CP)</b> and <b>Page Location</b>), channel and
+                conversion type. Plausible has a single generic form goal, so forms are split
+                apart by the form's path. Two kinds of form are excluded as not web-driven:
+                giveaway and contest entries, and field-marketing registrations under /events/
+                (exec dinners, conferences and meetups, which merely use a web sign-up page).
+                The live group demo is the one /events/ form kept, since that one is inbound.
+                Counts are visitors per day, summed into weeks and months.
+                {!cv.events && " This week's file predates conversion-page tracking, so Section (CP) and Page Location read “Not recorded”."}
               </p>
-              <div style={{ marginBottom: 10 }}>
-                <div>{(cv.grains || []).map(g =>
-                  <span key={g} style={btn(g === cvGrain)} onClick={() => setCvGrain(g)}>
-                    {({ day: "Daily", week: "Weekly", month: "Monthly" })[g] || g}
-                  </span>)}</div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 1 }}>
-                    {bySection ? "Sections stacked" : "Entry page"}
-                  </span>
-                  {bySection
-                    ? <>
-                        <span style={btn(false)} onClick={() => setCvHiddenSec(
-                                visibleSections.length ? stackSections.map(x => x.key) : [])}>
-                          {visibleSections.length ? "None" : "All"}
-                        </span>
-                        {stackSections.map(sec => {
-                          const on = secOn(sec.key);
-                          return (
-                            <span key={sec.key}
-                                  onClick={() => setCvHiddenSec(on
-                                    ? [...cvHiddenSec, sec.key]
-                                    : cvHiddenSec.filter(x => x !== sec.key))}
-                                  style={{ ...card({ padding: "4px 9px", cursor: "pointer",
-                                                     display: "inline-flex", alignItems: "center",
-                                                     gap: 5, fontSize: 11, opacity: on ? 1 : 0.4,
-                                                     fontWeight: on ? 600 : 400,
-                                                     color: on ? C.primary : C.muted }) }}>
-                              <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0,
-                                             background: on ? (SEC_COLORS[sec.key] || C.muted) : "transparent",
-                                             border: `1px solid ${SEC_COLORS[sec.key] || C.muted}` }} />
-                              {secLabel(sec.key)}
-                            </span>);
-                        })}
-                      </>
-                    : (cv.sections || []).map(sec =>
-                        <span key={sec.key} style={btn(sec.key === cvSection)}
-                              onClick={() => setCvSection(sec.key)}>
-                          {secLabel(sec.key)}
-                        </span>)}
-                </div>
-                <div>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 6 }}>Stack</span>
-                  {[["section", "By Section"], ["channel", "By Channel"],
-                    ["conversion", "By Conversion"]].map(([v, lbl]) =>
-                    <span key={v} style={btn(cvStackBy === v)} onClick={() => setCvStackBy(v)}>
-                      {lbl}
-                    </span>)}
-                </div>
-                <div>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 6 }}>Conversion</span>
-                  <span style={btn(isAll)} onClick={() => setCvPick(null)}>All</span>
-                  <span style={btn(isNoSignup)} onClick={() => setCvPick(noSignupSet)}>
-                    No Sign-ups
-                  </span>
-                  <span style={{ color: C.border, margin: "0 4px" }}>|</span>
-                  {cv.conversions.map(c => {
-                    const on = wanted.includes(c.key);
-                    return (
-                      <span key={c.key} onClick={() => toggleConv(c.key)}
-                            style={{ ...card({ padding: "4px 9px", marginRight: 5,
-                                               marginBottom: 5, cursor: "pointer",
-                                               display: "inline-flex", alignItems: "center",
-                                               gap: 5, fontSize: 11, opacity: on ? 1 : 0.4,
-                                               fontWeight: on ? 600 : 400,
-                                               color: on ? C.primary : C.muted }) }}>
-                        <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0,
-                                       background: on ? (CV_COLORS[c.key] || C.muted) : "transparent",
-                                       border: `1px solid ${CV_COLORS[c.key] || C.muted}` }} />
-                        {c.label}{c.caveat ? " ⚠" : ""}
-                      </span>);
-                  })}
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5,
-                              alignItems: "center", marginTop: 3 }}>
-                  <span style={{ fontSize: 10, color: C.muted, textTransform: "uppercase",
-                                 letterSpacing: 0.5, marginRight: 1 }}>Channels</span>
-                  <span style={btn(false)} onClick={() => setCvHiddenCh(
-                          visibleChans.length ? (cv.channels || []) : [])}>
-                    {visibleChans.length ? "None" : "All"}
-                  </span>
-                  {(cv.channels || []).map(ch => {
-                    const on = chanOn(ch);
-                    return (
-                      <span key={ch}
-                            onClick={() => setCvHiddenCh(on ? [...cvHiddenCh, ch]
-                                                            : cvHiddenCh.filter(x => x !== ch))}
-                            style={{ ...card({ padding: "4px 9px", cursor: "pointer",
-                                               display: "inline-flex", alignItems: "center",
-                                               gap: 5, fontSize: 11, opacity: on ? 1 : 0.4,
-                                               fontWeight: on ? 600 : 400,
-                                               color: on ? C.primary : C.muted }) }}>
-                        <span style={{ width: 9, height: 9, borderRadius: 2, flexShrink: 0,
-                                       background: on ? (CH_COLORS[ch] || C.muted) : "transparent",
-                                       border: `1px solid ${CH_COLORS[ch] || C.muted}` }} />
-                        {ch}
-                      </span>);
-                  })}
-                </div>
-              </div>
               {activeCaveats.length > 0 && (
                 <div style={{ ...card({ padding: "7px 11px", marginBottom: 10,
                                         background: "#FFF8E1" }),
-                              fontSize: 11, color: "#7A6000" }}>
+                              fontSize: 11, color: "#7A6000", textAlign: "left" }}>
                   {activeCaveats.map(c =>
                     <div key={c.key}><b>{c.label}:</b> {c.caveat}</div>)}
                 </div>
               )}
-              <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 2 }}>
-                {grand.toLocaleString()}
-                <span style={{ fontSize: 11, color: C.muted, fontWeight: 400 }}>
-                  {" "}{picked?.label}{bySection ? " across all sections" : ""} over the {doneRows.length} complete {cvGrain}s
-                  {wanted.length > 1
-                    ? " — conversion types added together, so one visitor doing two counts twice"
-                    : ""}
-                  {cvHiddenCh.length ? ` · ${cvHiddenCh.length} channel(s) hidden` : ""}
-                </span>
-                {openRow && (
-                  <div style={{ fontSize: 11, color: C.muted, fontWeight: 400, marginTop: 2 }}>
-                    {openRow.label.replace("*", "")} in progress: <b>{openRow._stack}</b> so far
-                    — shown faded, excluded from the total above.
-                  </div>
-                )}
-              </div>
-              {!wanted.length ? (
-                <div style={{ height: 200, display: "flex", alignItems: "center",
-                              justifyContent: "center", fontSize: 12, color: C.muted,
-                              fontStyle: "italic" }}>
-                  No conversions selected — pick one above.
-                </div>
-              ) : !seriesKeys.length ? (
-                <div style={{ height: 200, display: "flex", alignItems: "center",
-                              justifyContent: "center", fontSize: 12, color: C.muted,
-                              fontStyle: "italic" }}>
-                  No {picked?.label} recorded{bySection ? "" : " for this entry page"} with the current filters.
-                </div>
-              ) : (
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={rows} margin={{ top: 14, right: 14, bottom: 4, left: 4 }}>
-                  <CartesianGrid stroke={C.border} strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: C.muted }}
-                         axisLine={{ stroke: C.border }} tickLine={false}
-                         interval={cvGrain === "day" ? 6 : 0} />
-                  <YAxis tick={{ fontSize: 10, fill: C.muted }} axisLine={{ stroke: C.border }}
-                         tickLine={false} allowDecimals={false} />
-                  <RTooltip content={<StackTooltip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  {stackOrder.map(k =>
-                    <RBar key={k} dataKey={labelFor(k)} stackId="cv" fill={colorFor(k)}
-                          shape={(props) => (
-                            <rect x={props.x} y={props.y} width={props.width}
-                                  height={props.height} fill={props.fill}
-                                  opacity={props.payload && props.payload._partial ? 0.45 : 1} />
-                          )}>
-                      {k === anchorKey && (
-                        <LabelList dataKey="_stack" position="top" offset={6}
-                                   style={{ fontSize: 9, fill: C.muted, fontWeight: 600 }}
-                                   formatter={v => v || ""} />
-                      )}
-                    </RBar>)}
-                </BarChart>
-              </ResponsiveContainer>
-              )}
+              {events
+                ? <ConversionsChart events={events} view={cvView} setView={setCvView} />
+                : <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic" }}>
+                    No daily conversion data in this file.
+                  </div>}
             </Section>
 
             <Section title="Conversions by entry page">
@@ -3420,8 +3126,9 @@ export default function CompyDashboard() {
               </div>
               <div style={{ fontSize: 10, color: C.muted, marginTop: 7, textAlign: "left" }}>
                 {tableByChannel
-                  ? <>Rows are channels, counting {isAll ? "every conversion" : <>only the
-                    conversions picked above ({label})</>}. </>
+                  ? <>Rows are channels, counting {wanted.length === cv.conversions.length
+                      ? "every conversion" : <>only the conversions in the Conversion filter
+                      above ({wanted.length} of {cv.conversions.length})</>}. </>
                   : null}
                 The total row adds the conversion types together, so one visitor who both
                 requested a demo and subscribed counts twice. "All pages" is Plausible's own
