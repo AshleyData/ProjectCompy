@@ -1521,9 +1521,10 @@ function SearchAlignmentPanel({ sa }) {
           sub="Adds Bing, DuckDuckGo, Ecosia…" />
         <MetricCard label="Plausible · all traffic" value={fmtN(cur.pl_total)} change={wow.pl_total ?? undefined} periodLabel={per}
           sub="Every channel: direct, referral, AI, paid…" />
-        <MetricCard label="Capture rate" value={diag.capture_pct != null ? `${diag.capture_pct}%` : "–"}
-          sub={diag.capture_baseline_pct != null ? `usual ${diag.capture_baseline_pct}%` : "Plausible Google ÷ GSC"}
-          hint="Plausible Google-organic visits as a share of GSC clicks. Ad blockers and repeat clicks keep it below 100%. It should be steady; a sudden move means tracking changed, not traffic." />
+        {/* Data files from before 2026-12-19 have no impressions: the card shows a dash. */}
+        <MetricCard label="GSC impressions" value={fmtN(cur.gsc_impressions)} change={wow.gsc_impressions ?? undefined} periodLabel={per}
+          sub="Times Google showed these pages"
+          hint="Search Console impressions for www.growthbook.io / docs.growthbook.io pages, the same hosts as GSC clicks. Counted per page, so a search showing two of our pages counts twice; that runs about 10% above the property-wide total. Impressions moving while clicks hold usually means ranking for new queries (or losing them), not a change in traffic." />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)", gap: 16, marginBottom: 16 }}>
