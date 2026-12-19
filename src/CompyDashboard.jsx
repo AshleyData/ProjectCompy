@@ -2334,6 +2334,8 @@ export default function CompyDashboard() {
   // Web Traffic chart: same {x, stack, filters} view object as Conversions,
   // under its own URL parameters.
   const [wtView, setWtView] = useWebTrafficView();
+  // GrowthBook tab, Clicks vs Position: which section the scatter shows.
+  const [gbScatterSec, setGbScatterSec] = useState("all");
   // Conversions chart: one view object {x, stack, filters}, kept in the URL
   // so a filtered view can be shared and survives a refresh.
   const [cvView, setCvView] = useConversionView();
@@ -4690,6 +4692,13 @@ export default function CompyDashboard() {
             { key: "insights", title: "Insights (/insights)", color: "#7c45ea" },
             { key: "other", title: "All other pages", color: "#1d63ea" },
           ].map(g => ({ ...g, points: scatterData.filter(pt => sectionOf(pt.url) === g.key) }));
+          // "All" draws every group, each in its own colour; a section shows alone.
+          const shownGroups = gbScatterSec === "all"
+            ? scatterGroups : scatterGroups.filter(g => g.key === gbScatterSec);
+          const shownCount = shownGroups.reduce((n, g) => n + g.points.length, 0);
+          const secBtn = (on) => ({ padding: "4px 12px", marginRight: 4, borderRadius: 14, cursor: "pointer",
+            fontSize: 12, fontWeight: on ? 700 : 400, border: `1px solid ${on ? C.accent : C.border}`,
+            background: on ? C.accent : C.white, color: on ? C.white : C.primary });
 
           return (
             <>
@@ -4750,60 +4759,64 @@ export default function CompyDashboard() {
               <Section title="GrowthBook Pages: Clicks vs Position">
                 <p style={{ fontSize: 12, color: C.muted, fontStyle: "italic", marginBottom: 8, marginTop: 0 }}>
                   Homepage and /pricing excluded. Dot size = impressions. Pages in the top-left quadrant (low position, high clicks) are your strongest performers.
-                  One chart per section so each gets its own scale: Blog, Insights, then every other page.
+                  Pick a section to see it on its own scale; on All, a few very large Insights pages squash Blog and Other pages into the corner.
                 </p>
                 {scatterData.length === 0 ? (
                   <div style={{ ...card({ padding: "16px 20px", color: C.muted }) }}>
                     No GrowthBook page points available yet.
                   </div>
-                ) : scatterGroups.map(grp => (
-                  <div key={grp.key} style={{ marginBottom: 18 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: C.primary, textAlign: "left", margin: "4px 0 2px" }}>
-                      {grp.title} <span style={{ fontWeight: 400, color: C.muted }}>· {grp.points.length} pages</span>
+                ) : (
+                  <>
+                    <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, marginBottom: 8 }}>
+                      {[["all", "All"], ["blog", "Blog"], ["insights", "Insights"], ["other", "Other pages"]].map(([k, lbl]) => (
+                        <button key={k} style={secBtn(gbScatterSec === k)} onClick={() => setGbScatterSec(k)}>{lbl}</button>))}
+                      <span style={{ fontSize: 12, color: C.muted, marginLeft: 6 }}>{shownCount} pages</span>
                     </div>
-                    {grp.points.length === 0 ? (
-                      <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic", textAlign: "left" }}>No pages with 2+ clicks.</div>
+                    {shownCount === 0 ? (
+                      <div style={{ fontSize: 12, color: C.muted, fontStyle: "italic", textAlign: "left" }}>No pages with 2+ clicks in this section.</div>
                     ) : (
-                      <ResponsiveContainer width="100%" height={440}>
-                        <ScatterChart margin={{ left: 20, right: 30, top: 10, bottom: 20 }}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis
-                            type="number"
-                            dataKey="x"
-                            name="Avg Position (lower = better)"
-                            domain={[20, 1]}
-                            label={{ value: "Avg Position (lower = better)", position: "insideBottom", offset: -10, fontSize: 12 }}
-                            tick={{ fontSize: 11 }}
-                          />
-                          <YAxis
-                            type="number"
-                            dataKey="y"
-                            name="Clicks (28d)"
-                            label={{ value: "Clicks (28d)", angle: -90, position: "insideLeft", fontSize: 12 }}
-                            tick={{ fontSize: 11 }}
-                          />
-                          <ZAxis type="number" dataKey="z" range={[40, 200]} name="Impressions" />
-                          <RTooltip
-                            cursor={{ strokeDasharray: "3 3" }}
-                            content={({ payload }) => {
-                              if (!payload || !payload.length) return null;
-                              const p = payload[0].payload || {};
-                              const shown = (p.shortUrl || "").length > 80 ? `${p.shortUrl.slice(0, 80)}...` : (p.shortUrl || "");
-                              return (
-                                <div style={{ background: "#fff", border: `1px solid ${C.border}`, padding: "8px 12px", fontSize: 12, maxWidth: 300 }}>
-                                  <div style={{ fontWeight: 700, marginBottom: 4 }}>{shown}</div>
-                                  <div>Clicks: <strong>{Number(p.y || 0).toLocaleString()}</strong></div>
-                                  <div>Position: <strong>{Number(p.x || 0).toFixed(2)}</strong></div>
-                                </div>
-                              );
-                            }}
-                          />
-                          <Scatter data={grp.points} fill={grp.color} />
-                        </ScatterChart>
-                      </ResponsiveContainer>
+                  <ResponsiveContainer width="100%" height={440}>
+                    <ScatterChart margin={{ left: 20, right: 30, top: 10, bottom: 20 }}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis
+                        type="number"
+                        dataKey="x"
+                        name="Avg Position (lower = better)"
+                        domain={[20, 1]}
+                        label={{ value: "Avg Position (lower = better)", position: "insideBottom", offset: -10, fontSize: 12 }}
+                        tick={{ fontSize: 11 }}
+                      />
+                      <YAxis
+                        type="number"
+                        dataKey="y"
+                        name="Clicks (28d)"
+                        label={{ value: "Clicks (28d)", angle: -90, position: "insideLeft", fontSize: 12 }}
+                        tick={{ fontSize: 11 }}
+                      />
+                      <ZAxis type="number" dataKey="z" range={[40, 200]} name="Impressions" />
+                      <RTooltip
+                        cursor={{ strokeDasharray: "3 3" }}
+                        content={({ payload }) => {
+                          if (!payload || !payload.length) return null;
+                          const p = payload[0].payload || {};
+                          const shown = (p.shortUrl || "").length > 80 ? `${p.shortUrl.slice(0, 80)}...` : (p.shortUrl || "");
+                          return (
+                            <div style={{ background: "#fff", border: `1px solid ${C.border}`, padding: "8px 12px", fontSize: 12, maxWidth: 300 }}>
+                              <div style={{ fontWeight: 700, marginBottom: 4 }}>{shown}</div>
+                              <div>Clicks: <strong>{Number(p.y || 0).toLocaleString()}</strong></div>
+                              <div>Position: <strong>{Number(p.x || 0).toFixed(2)}</strong></div>
+                            </div>
+                          );
+                        }}
+                      />
+                      {shownGroups.map(g => (
+                  <Scatter key={g.key} name={g.title} data={g.points} fill={g.color} />))}
+                {gbScatterSec === "all" && <Legend wrapperStyle={{ fontSize: 12, paddingTop: 18 }} />}
+                    </ScatterChart>
+                  </ResponsiveContainer>
                     )}
-                  </div>
-                ))}
+                  </>
+                )}
               </Section>
 
               <Section title="GrowthBook Pages — Full GSC Data">
