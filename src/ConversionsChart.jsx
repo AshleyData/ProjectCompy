@@ -65,7 +65,7 @@ const linkBtn = {
   fontSize: 13, fontWeight: 500, color: T.violetText, cursor: "pointer", fontFamily: FONT,
 };
 
-function FilterDropdown({ dim, options, selected, open, onToggle, onChange, onClose }) {
+function FilterDropdown({ dim, options, selected, open, onToggle, onChange, onClose, alignRight }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return undefined;
@@ -110,7 +110,9 @@ function FilterDropdown({ dim, options, selected, open, onToggle, onChange, onCl
       {open && (
         <div role="listbox" aria-multiselectable="true" aria-label={`${dim.label} filter`}
              style={{
-               position: "absolute", top: "calc(100% + 6px)", left: 0, width: 300,
+               position: "absolute", top: "calc(100% + 6px)", width: 300,
+               // The last trigger opens leftward so its panel stays inside the card.
+               ...(alignRight ? { right: 0 } : { left: 0 }),
                maxWidth: "calc(100vw - 48px)", background: "#fff", border: `1px solid ${T.border}`,
                borderRadius: 8, boxShadow: "0 12px 24px rgba(12,18,37,.14)", zIndex: 20,
                overflow: "hidden",
@@ -332,8 +334,8 @@ export default function ConversionsChart({ events, view, setView }) {
               </button>)}
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            {CV_DIMS.map((d) => (
-              <FilterDropdown key={d.id} dim={d} options={options[d.id]} selected={filters[d.id]}
+            {CV_DIMS.map((d, i) => (
+              <FilterDropdown key={d.id} dim={d} alignRight={i === CV_DIMS.length - 1} options={options[d.id]} selected={filters[d.id]}
                               open={openDim === d.id}
                               onToggle={() => setOpenDim(openDim === d.id ? null : d.id)}
                               onClose={() => setOpenDim(null)}

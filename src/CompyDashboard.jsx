@@ -3046,15 +3046,19 @@ export default function CompyDashboard() {
           return (<>
             <Section title="Conversions">
               <p style={{ fontSize: 11, color: C.muted, marginTop: 0, marginBottom: 12, textAlign: "left" }}>
-                Plausible conversions, by where the visit started (<b>Section (EP)</b>), where
-                it converted (<b>Section (CP)</b> and <b>Page Location</b>), channel and
-                conversion type. Plausible has a single generic form goal, so forms are split
+                Plausible conversions, by where the visit started (<b>Section (EP)</b>), the
+                section it converted in (<b>Section (CP)</b>), channel, conversion type, and
+                where on the page the button was (<b>Conversion Location</b>: nav, hero, plan
+                card and so on). Button placement is recorded on the home page and /pricing
+                from Dec 4 and sitewide from Dec 14; earlier clicks show as “Not tracked”,
+                later clicks outside the nav, hero and footer as “In page content”, and
+                forms as “Form”. Plausible has a single generic form goal, so forms are split
                 apart by the form's path. Two kinds of form are excluded as not web-driven:
                 giveaway and contest entries, and field-marketing registrations under /events/
                 (exec dinners, conferences and meetups, which merely use a web sign-up page).
                 The live group demo is the one /events/ form kept, since that one is inbound.
                 Counts are visitors per day, summed into weeks and months.
-                {!cv.events && " This week's file predates conversion-page tracking, so Section (CP) and Page Location read “Not recorded”."}
+                {!cv.events && " This week's file predates conversion-page tracking, so Section (CP) and Conversion Location read “Not recorded”."}
               </p>
               {activeCaveats.length > 0 && (
                 <div style={{ ...card({ padding: "7px 11px", marginBottom: 10,

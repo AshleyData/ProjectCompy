@@ -9,7 +9,9 @@ export const CV_DIMS = [
   { id: "cp", label: "Section (CP)", long: "conversion page section" },
   { id: "ch", label: "Channel", long: "channel" },
   { id: "cv", label: "Conversion", long: "conversion type" },
-  { id: "pl", label: "Page Location", long: "page location" },
+  // Where on the page the button was clicked (nav, hero, plan card...); the
+  // id stays "pl" so links shared before the rename still open.
+  { id: "pl", label: "Conversion Location", long: "conversion location" },
 ];
 export const DIM_IDS = CV_DIMS.map((d) => d.id);
 export const X_OPTS = [["day", "Day"], ["week", "Week"], ["month", "Month"]];
